@@ -8,8 +8,9 @@
    homepage layer; everything else comes from the homepage stylesheet.
 
    In the live page the --home-* layer is declared on body.home-page. They
-   are collected on :root here so any surface (including design-tokens.html)
-   can consume them. The preview page is the reference implementation.
+   are collected on :root here so any surface (including the preview page
+   at /design-token/) can consume them. Preview styles live alongside in
+   design-token-preview.css.
    ========================================================================== */
 
 /* ---------- Fonts (self-hosted, src/fonts) ------------------------------- */
@@ -18,56 +19,56 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("src/fonts/spectral-400-latin.woff2") format("woff2");
+  src: url("../fonts/spectral-400-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Spectral";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("src/fonts/spectral-400-italic-latin.woff2") format("woff2");
+  src: url("../fonts/spectral-400-italic-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Spectral";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("src/fonts/spectral-500-latin.woff2") format("woff2");
+  src: url("../fonts/spectral-500-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Spectral";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("src/fonts/spectral-600-latin.woff2") format("woff2");
+  src: url("../fonts/spectral-600-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Spectral";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("src/fonts/spectral-700-latin.woff2") format("woff2");
+  src: url("../fonts/spectral-700-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Manrope";
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url("src/fonts/manrope-var-latin.woff2") format("woff2");
+  src: url("../fonts/manrope-var-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Fira Mono";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("src/fonts/firamono-400-latin.woff2") format("woff2");
+  src: url("../fonts/firamono-400-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Fira Mono";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("src/fonts/firamono-500-latin.woff2") format("woff2");
+  src: url("../fonts/firamono-500-latin.woff2") format("woff2");
 }
 
 :root {
