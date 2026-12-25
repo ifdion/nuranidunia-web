@@ -1,0 +1,66 @@
+---
+/**
+ * Homepage document shell: head metadata, home navigation, footer, search.
+ * Every locale edition of the homepage uses this layout; interior pages keep
+ * PageLayout and remain Indonesian-only.
+ */
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import SearchDialog from "../components/SearchDialog.astro";
+import { getHomeCopy, localePaths, locales, type Locale } from "../data/home-i18n";
+
+import "../styles/site.css";
+import "../styles/home.css";
+
+import spectral400 from "../fonts/spectral-400-latin.woff2?url";
+import spectral600 from "../fonts/spectral-600-latin.woff2?url";
+import manrope from "../fonts/manrope-var-latin.woff2?url";
+
+interface Props {
+  locale?: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale = "id", title, description } = Astro.props;
+const copy = getHomeCopy(locale);
+const pageTitle = title ?? copy.title;
+const pageDescription = description ?? copy.description;
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#00679f" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <link rel="icon" href="data:," />
+    {locales.map((item) => (
+      <link rel="alternate" hreflang={getHomeCopy(item).htmlLang} href={localePaths[item]} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={localePaths.id} />
+    <link rel="preload" href={spectral400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spectral600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="home-page">
+    <a class="skip" href="#isi">{copy.skip}</a>
+
+    <HomeHeader variant="home" locale={locale} />
+
+    <main id="isi">
+      <slot />
+    </main>
+
+    <HomeFooter locale={locale} />
+    <SearchDialog locale={locale} />
+
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </body>
+</html>

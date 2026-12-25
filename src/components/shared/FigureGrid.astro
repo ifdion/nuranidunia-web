@@ -1,0 +1,24 @@
+---
+/**
+ * Activity figures: value + label, optionally with a type/period line.
+ */
+export type Figure = { value: string; label: string; type?: string };
+
+interface Props {
+  items: Figure[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="figures">
+  {
+    items.map((figure) => (
+      <div class="figure">
+        <span class="value">{figure.value}</span>
+        <span class="label">{figure.label}</span>
+        {figure.type && <span class="type">{figure.type}</span>}
+      </div>
+    ))
+  }
+</div>

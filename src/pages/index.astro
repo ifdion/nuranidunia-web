@@ -1,0 +1,78 @@
+---
+/**
+ * Homepage — the Homepage 2 art direction, with the existing published content.
+ * All styling and alternate chrome are scoped to this route. Language editions
+ * share the same components and content module under /en/, /es/, and /zh/.
+ */
+import HomeLayout from "../layouts/HomeLayout.astro";
+import ProgramsSection from "../components/shared/ProgramsSection.astro";
+import NewsSection from "../components/kabar/NewsSection.astro";
+import Cards from "../components/shared/Cards.astro";
+import Links from "../components/shared/Links.astro";
+import { getHomeCopy, homeNewsItems, homeProgramItems, homeLevelItems, homeFigureItems, homePartnerItems, homeTimelineItems, homePublicationItems } from "../data/home-i18n";
+import HomeFeatureCommunity from "../components/home/HomeFeatureCommunity.astro";
+import MapSection from "../components/shared/MapSection.astro";
+import SupportAccounts from "../components/shared/SupportAccounts.astro";
+
+const home = getHomeCopy("id");
+---
+
+<HomeLayout locale="id">
+  <ProgramsSection variant="Hero" locale="id" copy={home} />
+  <NewsSection
+    variant="compact"
+    title={home.news.title}
+    moreLabel={home.news.allCta}
+    items={homeNewsItems(home)}
+  />
+  <Cards
+    variant="Levels"
+    title={home.levels.title}
+    tag={home.levels.tag}
+    intro={home.levels.intro}
+    levelLabel={home.levels.levelLabel}
+    items={homeLevelItems(home)}
+  />
+  <Cards
+    variant="ProgramStack"
+    title={home.programs.title}
+    moreLabel={home.programs.all}
+    items={homeProgramItems(home)}
+  />
+  <HomeFeatureCommunity locale="id" />
+  <Cards
+    variant="Timeline"
+    title={home.timeline.title}
+    intro={home.timeline.intro}
+    ctaLabel={home.timeline.cta}
+    items={homeTimelineItems(home)}
+  />
+  <Cards
+    variant="Numbers"
+    title={home.figures.title}
+    intro={home.figures.intro}
+    ctaLabel={home.figures.cta}
+    source={home.figures.source}
+    items={homeFigureItems(home)}
+  />
+  <Cards
+    variant="PartnerWall"
+    title={home.partners.title}
+    intro={home.partners.intro}
+    categories={home.partners.categories}
+    logoAlt={home.partners.logoAlt}
+    moreLabel={home.partners.allCta}
+    items={homePartnerItems(home)}
+  />
+  <MapSection variant="Overview" locale="id" copy={home} />
+  <Links
+    variant="Compact"
+    title={home.publications.title}
+    moreLabel={home.publications.allCta}
+    detailLabel={home.publications.detail}
+    downloadLabel={home.publications.download}
+    archiveNote={home.publications.archiveNote}
+    items={homePublicationItems(home)}
+  />
+  <SupportAccounts variant="Compact" locale="id" copy={home} />
+</HomeLayout>

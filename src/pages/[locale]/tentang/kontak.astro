@@ -1,0 +1,30 @@
+---
+export function getStaticPaths() {
+  return ["en", "es", "zh"].map((locale) => ({ params: { locale } }));
+}
+/** Contact page, shared by all locale editions. */
+import PageLayout from "../../../layouts/PageLayout.astro";
+import PageHead from "../../../components/shared/PageHead.astro";
+import ContactGrid from "../../../components/tentang/ContactGrid.astro";
+import { localeFromPath } from "../../../lib/i18n";
+import { kontakCopy } from "../../../data/i18n/about-data";
+
+const locale = localeFromPath(Astro.url.pathname);
+const d = kontakCopy[locale];
+---
+
+<PageLayout
+  locale={locale}
+  trail={d.trail}
+  title={d.title}
+  description={d.description}
+  active="tentang"
+>
+  <PageHead
+    title={d.head.title}
+    content={d.head.content}
+    meta={d.head.meta}
+  />
+
+  <ContactGrid details={d.details} form={d.form} />
+</PageLayout>

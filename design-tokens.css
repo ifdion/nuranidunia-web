@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Yayasan Nurani Dunia — homepage design tokens
+   --------------------------------------------------------------------------
+   Extracted 25 December 2026 from the rendered homepage:
+     · src/styles/home.css  (.home-page layer, :1–592)
+     · src/styles/site.css  (:root, :61–94)
+   Values marked "inherited" are declared in site.css and consumed by the
+   homepage layer; everything else comes from the homepage stylesheet.
+
+   In the live page the --home-* layer is declared on body.home-page. They
+   are collected on :root here so any surface (including design-tokens.html)
+   can consume them. The preview page is the reference implementation.
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, src/fonts) ------------------------------- */
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("src/fonts/spectral-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("src/fonts/spectral-400-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("src/fonts/spectral-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("src/fonts/spectral-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("src/fonts/spectral-700-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("src/fonts/manrope-var-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("src/fonts/firamono-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("src/fonts/firamono-500-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Brand colours ---------------------------------------------- */
+  --home-blue: #00679f;              /* primary actions, hero field, programme band, links */
+  --home-deep: #064a6c;              /* hover state, history band, footer field */
+  --home-cyan: #09bce7;              /* signal accent: tags, keylines, active underline, focus ring */
+  --home-cyan-ink: #073e5a;          /* copy set on cyan */
+  --home-cyan-soft: #a8e5f5;         /* text selection background */
+  --home-photo-field: #3aa9d2;       /* hero photograph ground */
+  --home-photo-wash: rgba(0, 151, 210, 0.58); /* colour-blend wash over the hero photograph */
+
+  /* ---------- Surfaces & text -------------------------------------------- */
+  --home-white: #ffffff;             /* page ground, cards, nav pill */
+  --home-paper: #f5f5f0;             /* alternating section field, figure tiles, bank panel */
+  --home-text: #292d30;              /* headings and primary copy (consolidates #333a3e / #33393d) */
+  --home-text-2: #41484c;            /* running copy on white and paper (consolidates 8 near-duplicates) */
+  --home-muted: #5c656a;             /* meta, captions, secondary labels (consolidates 11 near-duplicates) */
+  --home-faint: #626a6f;             /* source and period lines */
+  --home-line: #e1e3df;              /* card and feature-head outlines */
+  --home-line-list: #dedfd9;         /* list and partner-wall dividers */
+  --home-line-inset: #d8d9d2;        /* inset separators inside paper panels */
+  --home-line-strong: #c7cacc;       /* control outline (language pill) */
+  --home-line-blue: #5f8faa;         /* level connector rule */
+
+  /* ---------- On dark (white at fixed alphas) ---------------------------- */
+  --home-on-dark: #ffffff;
+  --home-on-dark-soft: rgba(255, 255, 255, 0.85);   /* intro copy on blue and deep blue */
+  --home-on-dark-muted: rgba(255, 255, 255, 0.72);  /* footer links */
+  --home-on-dark-outline: rgba(255, 255, 255, 0.9); /* outline button on blue */
+  --home-on-dark-line: rgba(255, 255, 255, 0.65);   /* underline on the programme-band link */
+  --home-on-dark-line-soft: rgba(255, 255, 255, 0.32); /* milestone rules on deep blue */
+
+  /* ---------- Inherited :root palette (site.css) ------------------------- */
+  --paper: oklch(97.8% 0.004 250);
+  --paper-2: oklch(94.9% 0.006 250);
+  --paper-3: oklch(91.5% 0.008 250);
+  --ink: oklch(21% 0.018 250);
+  --ink-2: oklch(35% 0.018 250);
+  --muted: oklch(50% 0.012 250);
+  --rule: oklch(86% 0.006 250);
+  --rule-2: oklch(70% 0.008 250);
+  --blue: #00518b;
+  --blue-deep: #00375c;
+  --amber: oklch(52% 0.115 62);
+
+  /* ---------- Typography: families --------------------------------------- */
+  --serif: "Spectral", ui-serif, Georgia, "Times New Roman", serif;
+  --sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "Fira Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* ---------- Typography: weights ---------------------------------------- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Typography: scale ------------------------------------------ */
+  --type-hero: clamp(43px, 4.05vw, 58px); /* hero title, Spectral 500 italic uppercase */
+  --type-figure: 62px;        /* evidence numerals */
+  --type-band: 47px;          /* uppercase band headings (programmes) */
+  --type-h2: 42px;            /* section headings */
+  --type-h3: 34px;            /* level headings, milestone years */
+  --type-title: 22px;         /* card and list titles */
+  --type-deck: 17px;          /* hero deck, footer statement */
+  --type-body: 16px;          /* base copy */
+  --type-copy: 14px;          /* compact copy, buttons on paper */
+  --type-small: 13px;         /* captions, list items, nav donate */
+  --type-meta: 11px;          /* mono meta lines */
+  --type-tag: 10px;           /* mono tags and micro labels */
+
+  /* ---------- Typography: leading & tracking ----------------------------- */
+  --leading-display: 1.06;
+  --leading-heading: 1.15;
+  --leading-title: 1.22;
+  --leading-body: 1.6;
+  --leading-copy: 1.65;
+  --leading-meta: 1.5;
+
+  --track-hero: -0.032em;
+  --track-heading: -0.025em;
+  --track-title: -0.015em;
+  --track-tag: 0.06em;
+  --track-meta: 0.025em;
+
+  /* ---------- Layout ------------------------------------------------------ */
+  --home-wrap: 1280px;        /* content cap (home.css overrides site.css --wrap: 1320px) */
+  --home-pad: max(80px, calc((100vw - 1280px) / 2)); /* page gutter; 40 @1240, 28 @860, 20 @640 */
+  --nav-height: 64px;
+  --control-height: 50px;     /* pill button */
+  --measure-deck: 620px;      /* hero deck line length */
+  --measure-copy: 650px;      /* support copy line length */
+  --section-top: 96px;        /* observed 94–104px on desktop */
+  --section-bottom: 108px;    /* observed 100–112px on desktop */
+  --section-top-compact: 64px;    /* observed 64–66px at ≤640px */
+  --section-bottom-compact: 72px; /* observed 70–74px at ≤640px */
+
+  /* ---------- Spacing scale (4px base) ----------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-28: 112px;
+
+  /* ---------- Shape ------------------------------------------------------- */
+  --radius-cut: 0px;          /* tags, panels, cards: square by default */
+  --radius-soft: 7px;         /* certification stamp */
+  --radius-menu: 15px;        /* mobile menu at ≤640px */
+  --radius-menu-lg: 20px;     /* mobile menu above 640px */
+  --radius-pill: 999px;       /* buttons, tags, nav, pills */
+  --radius-round: 50%;        /* icon buttons, currency badges, milestone dots */
+
+  /* ---------- Elevation --------------------------------------------------- */
+  --shadow-lift: 0 12px 25px rgba(0, 46, 72, 0.13);       /* programme sheet, rest */
+  --shadow-lift-hover: 0 18px 32px rgba(0, 46, 72, 0.2);  /* programme sheet, hover */
+  --shadow-menu: 0 18px 35px rgba(0, 47, 71, 0.18);       /* mobile menu panel */
+
+  /* ---------- Motion ------------------------------------------------------ */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1); /* inherited; site.css primitives */
+  --ease-ui: ease;            /* curve used by homepage transitions */
+  --dur-micro: 140ms;         /* inherited; site.css primitives */
+  --dur-quick: 180ms;         /* buttons, links, image filters */
+  --dur-base: 240ms;          /* programme sheet lift */
+
+  /* ---------- Breakpoints (documented; media queries cannot read var()) --- */
+  --bp-compact: 1240px;       /* gutter 80 → 40px */
+  --bp-menu: 1020px;          /* nav collapses, hero stacks, programme deck 2-up */
+  --bp-stack: 860px;          /* gutter 40 → 28px, hero stacks */
+  --bp-mobile: 640px;         /* gutter 28 → 20px, single column */
+  --bp-tight: 380px;          /* field-note body stacks */
+}

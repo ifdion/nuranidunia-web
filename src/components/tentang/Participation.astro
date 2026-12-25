@@ -1,0 +1,38 @@
+---
+/**
+ * "Partisipasi masyarakat" block on Visi & misi: the participation principle
+ * beside the "Dukungan kerja" aside.
+ */
+import { localeFromPath, localeHref } from "../../lib/i18n";
+
+interface Props {
+  title: string;
+  text: string;
+  items: string[];
+  aside: {
+    title: string;
+    text: string;
+    link: { href: string; label: string };
+  };
+}
+
+const { title, text, items, aside } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+---
+
+<section class="section section-partisipasi" aria-labelledby="partisipasi-title">
+  <div class="principle-block">
+    <div>
+      <h2 id="partisipasi-title">{title}</h2>
+      <p>{text}</p>
+      <ul>
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <aside class="principle-aside">
+      <h2>{aside.title}</h2>
+      <p>{aside.text}</p>
+      <a class="text-link" href={localeHref(locale, aside.link.href)}>{aside.link.label}</a>
+    </aside>
+  </div>
+</section>

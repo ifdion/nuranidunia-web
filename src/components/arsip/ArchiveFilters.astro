@@ -1,0 +1,84 @@
+---
+/**
+ * "Filter arsip" on /arsip-program/: five combinable selects driven by query
+ * parameters (?level=&tema=&mitra=&tahun=&wilayah=), the live count line, and
+ * the clear-filter link. Behaviour lives in site.js ([data-archive-filters]);
+ * the selects carry the vocabulary, the rows carry the matching data attrs.
+ */
+import type { ArchiveVocabulary } from "../../data/program-archive";
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { fillUi, getUi } from "../../data/i18n/ui";
+
+interface Props {
+  vocabulary: ArchiveVocabulary;
+}
+
+const { levels, categories, partners, years, regions, places, total } =
+  Astro.props.vocabulary;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+const clearHref = localeHref(locale, "/arsip-program/");
+const initialSummary = [ui.allLevels, ui.allThemes, ui.allPartners, ui.allYears, ui.allRegions].join(" · ");
+const i18n = JSON.stringify({
+  showing: ui.archiveShowing,
+  emptyDefault: ui.archiveEmptyDefault,
+  emptyLevel: ui.archiveEmptyLevel,
+  allPrefix: ui.archiveAllPrefix,
+  prev: ui.prevPage,
+  next: ui.nextPage,
+});
+---
+
+<div
+  class="ds03-filters"
+  data-archive-filters
+  data-i18n={i18n}
+>
+  <label>
+    {ui.archiveLevel}
+    <select name="level" data-archive-filter="level" data-label={ui.archiveLevel}>
+      <option value="">{ui.allLevels}</option>
+      {levels.map((level) => <option value={level.code}>{level.code} · {level.title}</option>)}
+    </select>
+  </label>
+  <label>
+    {ui.archiveTheme}
+    <select name="tema" data-archive-filter="tema" data-label={ui.archiveTheme}>
+      <option value="">{ui.allThemes}</option>
+      {categories.map((category) => <option value={category.slug}>{category.name}</option>)}
+    </select>
+  </label>
+  <label>
+    {ui.archivePartner}
+    <select name="mitra" data-archive-filter="mitra" data-label={ui.archivePartner}>
+      <option value="">{ui.allPartners}</option>
+      {partners.map((partner) => <option value={partner}>{partner}</option>)}
+    </select>
+  </label>
+  <label>
+    {ui.archiveYear}
+    <select name="tahun" data-archive-filter="tahun" data-label={ui.archiveYear}>
+      <option value="">{ui.allYears}</option>
+      {years.map((year) => <option value={year === ui.before2023 ? "before-2023" : year}>{year}</option>)}
+    </select>
+  </label>
+  <label>
+    {ui.archiveRegion}
+    <select name="wilayah" data-archive-filter="wilayah" data-label={ui.archiveRegion}>
+      <option value="">{ui.allRegions}</option>
+      <optgroup label={ui.regionGroup}>
+        {regions.map((region) => <option value={region.name}>{region.name}</option>)}
+      </optgroup>
+      <optgroup label={ui.recordedPlacesGroup}>
+        {places.map((place) => <option value={place}>{place}</option>)}
+      </optgroup>
+    </select>
+  </label>
+</div>
+<p class="meta ds03-archive-note" set:html={ui.filterNoteHtml} />
+<div class="ds03-archive-actions">
+  <span class="meta" data-archive-count>
+    {fillUi(ui.archiveShowing, { shown: total, total, summary: initialSummary })}
+  </span>
+  <a class="text-link" href={clearHref} data-archive-clear>{ui.archiveClear}</a>
+</div>

@@ -1,0 +1,38 @@
+---
+/**
+ * Numbered steps in two shapes: "streams" (article.stream, scope-of-work
+ * blocks) and "ladder" (div.rung, transfer steps). Numbers are generated;
+ * `body` is HTML. `columns={4}` adds ladder--four.
+ */
+export type Step = { title: string; body: string };
+
+interface Props {
+  items: Step[];
+  variant?: "streams" | "ladder";
+  columns?: 4;
+}
+
+const { items, variant = "streams", columns } = Astro.props;
+const isStreams = variant === "streams";
+---
+
+<div class:list={[variant, columns === 4 && "ladder--four"]}>
+  {
+    items.map((item, index) => {
+      const n = String(index + 1).padStart(2, "0");
+      return isStreams ? (
+        <article class="stream">
+          <span class="n">{n}</span>
+          <h3>{item.title}</h3>
+          <p set:html={item.body} />
+        </article>
+      ) : (
+        <div class="rung">
+          <span class="n">{n}</span>
+          <h3>{item.title}</h3>
+          <p set:html={item.body} />
+        </div>
+      );
+    })
+  }
+</div>

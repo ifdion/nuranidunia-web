@@ -1,0 +1,78 @@
+---
+/**
+ * Preview of the ProgramsSection "HeroNotes" variant ("Catatan Lapangan").
+ * Route: /components/programs-section/hero/1/
+ *
+ * Renders the real component variant with the Indonesian homepage copy and no
+ * site chrome, so the field-note lead can be reviewed on its own.
+ */
+import "../../../../../styles/site.css";
+import "../../../../../styles/home.css";
+
+import spectral400Italic from "../../../../../fonts/spectral-400-italic-latin.woff2?url";
+import spectral500 from "../../../../../fonts/spectral-500-latin.woff2?url";
+import manrope from "../../../../../fonts/manrope-var-latin.woff2?url";
+
+import ProgramsSection from "../../../../../components/shared/ProgramsSection.astro";
+import { getHomeCopy } from "../../../../../data/home-i18n";
+
+const home = getHomeCopy("id");
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProgramsSection · HeroNotes — Yayasan Nurani Dunia</title>
+    <meta
+      name="description"
+      content="Varian HeroNotes (Catatan Lapangan) untuk ProgramsSection: foto dokumenter berwarna penuh di atas kertas hangat, dengan kartu catatan lapangan yang menyatu pada foto."
+    />
+    <meta name="theme-color" content="#f3eee4" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href={spectral400Italic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spectral500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <style is:global>
+      body.hr-page {
+        background: #f3eee4;
+      }
+
+      body.hr-page astro-dev-toolbar {
+        display: none !important;
+      }
+
+      .hr-skip {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 100;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: #0b3448;
+        color: #fffdf8;
+        font-family: var(--sans);
+        font-size: 13px;
+        text-decoration: none;
+        transform: translateY(-160%);
+        transition: transform 160ms cubic-bezier(0.22, 0.8, 0.26, 1);
+      }
+
+      .hr-skip:focus-visible {
+        transform: translateY(0);
+        outline: 3px solid #00679f;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+
+  <body class="hr-page">
+    <a class="hr-skip" href="#hr-main">Lewati ke konten</a>
+
+    <main id="hr-main">
+      <ProgramsSection variant="HeroNotes" locale="id" copy={home} />
+    </main>
+  </body>
+</html>

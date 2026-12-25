@@ -1,0 +1,46 @@
+---
+/**
+ * Redesign 4 for the ProgramsSection "Hero" variant (poster).
+ * Route: /components/programs-section/hero/4/
+ *
+ * The live Hero variant is untouched. Same copy, links, and field-note data
+ * as the homepage, carried by the "HeroPoster" variant of ProgramsSection:
+ * a full-bleed true-colour field photograph, a brand-blue plate with the
+ * headline and actions, and a paper field-note docket across the foot.
+ */
+import "../../../../../styles/site.css";
+import "./hero-4-page.css";
+
+import spectral600 from "../../../../../fonts/spectral-600-latin.woff2?url";
+import manrope from "../../../../../fonts/manrope-var-latin.woff2?url";
+
+import ProgramsSection from "../../../../../components/shared/ProgramsSection.astro";
+import { getHomeCopy } from "../../../../../data/home-i18n";
+
+const home = getHomeCopy("id");
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProgramsSection, Hero 4 (Yayasan Nurani Dunia)</title>
+    <meta
+      name="description"
+      content="Varian HeroPoster ProgramsSection: foto lapangan penuh warna, pelat biru dengan judul dan tombol, dan docket catatan lapangan di atas kertas."
+    />
+    <meta name="theme-color" content="#00679f" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href={spectral600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+  </head>
+
+  <body class="hp4-page">
+    <main id="isi">
+      <ProgramsSection variant="HeroPoster" locale="id" copy={home} />
+    </main>
+  </body>
+</html>

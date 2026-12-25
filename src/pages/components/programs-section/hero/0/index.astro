@@ -1,0 +1,54 @@
+---
+/**
+ * Baseline preview of the live ProgramsSection "Hero" variant.
+ * Route: /components/programs-section/hero/0/
+ *
+ * Renders the homepage hero component as-is, with no site chrome, preview
+ * bar, or notes around it.
+ */
+import "../../../../../styles/site.css";
+import "../../../../../styles/home.css";
+
+import spectral400 from "../../../../../fonts/spectral-400-latin.woff2?url";
+import spectral600 from "../../../../../fonts/spectral-600-latin.woff2?url";
+import manrope from "../../../../../fonts/manrope-var-latin.woff2?url";
+
+import ProgramsSection from "../../../../../components/shared/ProgramsSection.astro";
+import { getHomeCopy } from "../../../../../data/home-i18n";
+
+const home = getHomeCopy("id");
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProgramsSection · Hero — Yayasan Nurani Dunia</title>
+    <meta
+      name="description"
+      content="Pratinjau varian Hero ProgramsSection seperti yang tampil di beranda."
+    />
+    <meta name="theme-color" content="#00679f" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href={spectral400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spectral600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <style is:global>
+      body.hp0-page astro-dev-toolbar {
+        display: none !important;
+      }
+    </style>
+  </head>
+
+  <body class="home-page hp0-page">
+    <main id="isi">
+      <ProgramsSection variant="Hero" locale="id" copy={home} />
+    </main>
+
+    <script>
+      import "../../../../../scripts/site.js";
+    </script>
+  </body>
+</html>

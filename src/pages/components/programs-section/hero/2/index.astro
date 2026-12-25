@@ -1,0 +1,321 @@
+---
+/**
+ * Redesign 2 for the ProgramsSection "Hero" variant — "Surya" (campaign poster).
+ * Route: /components/programs-section/hero/2/
+ *
+ * The live Hero variant is untouched. Same copy, links, and field-note data as
+ * the homepage; marigold field, deep indigo ink, extra-bold grotesk headline,
+ * and a full-bleed ribbon of the three field notes.
+ */
+import "../../../../../styles/site.css";
+import "../../../../../styles/hero-redesign-2.css";
+
+import spectral400 from "../../../../../fonts/spectral-400-latin.woff2?url";
+import spectral600 from "../../../../../fonts/spectral-600-latin.woff2?url";
+import manrope from "../../../../../fonts/manrope-var-latin.woff2?url";
+
+import { fill, getHomeCopy } from "../../../../../data/home-i18n";
+
+const hero = getHomeCopy("id").hero;
+const total = hero.fieldNotes.length;
+const totalLabel = String(total).padStart(2, "0");
+
+const words = hero.title.trim().split(/\s+/);
+const titleLead = words.slice(0, 2).join(" ");
+const titleMiddle = words.slice(2, 3).join(" ");
+const titleTail = words.slice(3).join(" ");
+
+const slides = hero.fieldNotes.map((item, index) => ({
+  ...item,
+  index,
+  number: String(index + 1).padStart(2, "0"),
+  openLabel: fill(hero.openNote, { title: item.title }),
+}));
+
+const ctas = [
+  { href: "/program/", label: hero.primaryCta, kind: "primary" },
+  { href: "/kabar/", label: hero.secondaryCta, kind: "ghost" },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProgramsSection · Hero 2 — Yayasan Nurani Dunia</title>
+    <meta
+      name="description"
+      content="Redesign kedua varian Hero ProgramsSection: bidang kuning, tinta biru tua, judul grotesk tebal, dan pita foto tiga catatan lapangan."
+    />
+    <meta name="theme-color" content="#f6b51f" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spectral400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spectral600} as="font" type="font/woff2" crossorigin />
+  </head>
+
+  <body class="px-page">
+    <a class="px-skip" href="#px-main">Lewati ke konten</a>
+
+    <main id="px-main">
+      <section class="px-hero hero:primary" aria-labelledby="home-title" data-px-carousel>
+        <div class="px-top">
+          <div class="px-wrap">
+            <div class="px-head">
+              <h1 id="home-title" class="px-title" lang="en">
+                <span class="px-title-line">{titleLead}</span>
+                <span class="px-title-line">{titleMiddle} <span class="px-aid">{titleTail}</span></span>
+              </h1>
+
+              <div class="px-body">
+                <p class="px-deck" set:html={hero.deck} />
+
+                <div class="px-actions">
+                  {ctas.map((cta) => (
+                    <a class:list={["px-btn", `px-btn--${cta.kind}`]} href={cta.href}>
+                      <span>{cta.label}</span>
+                      {cta.kind === "primary" ? (
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                      )}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div class="px-nav" data-px-pause>
+                <div class="px-count" aria-live="polite">
+                  <strong data-px-current>01</strong><span>/ {totalLabel}</span>
+                </div>
+                <div class="px-nav-buttons">
+                  <button type="button" class="px-round" data-px-prev aria-label={hero.prevAria}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+                  </button>
+                  <button type="button" class="px-round px-round--solid" data-px-next aria-label={hero.nextAria}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="px-stories"
+          role="group"
+          aria-roledescription="carousel"
+          aria-label={hero.notesAria}
+          data-px-stories
+          data-px-pause
+        >
+          {slides.map((slide) => (
+            <a
+              class:list={["px-story", { "is-active": slide.index === 0 }]}
+              href={slide.href}
+              data-px-story
+              data-index={slide.index}
+              aria-label={slide.openLabel}
+              aria-current={slide.index === 0 ? "true" : undefined}
+            >
+              <span class="px-story-media">
+                <img
+                  class="px-story-img"
+                  src={slide.visual}
+                  alt=""
+                  width="1600"
+                  height="1199"
+                  loading={slide.index === 0 ? "eager" : "lazy"}
+                  fetchpriority={slide.index === 0 ? "high" : undefined}
+                  decoding={slide.index === 0 ? "sync" : "async"}
+                />
+                <span class="px-story-progress" aria-hidden="true"><i></i></span>
+                <span class="px-story-top">
+                  <span class="px-story-id">
+                    <strong>{slide.number}</strong>
+                    <span>{hero.fieldNotePill}</span>
+                  </span>
+                  <span class="px-story-go" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                  </span>
+                </span>
+              </span>
+              <span class="px-story-panel">
+                <span class="px-story-extra">
+                  <span class="px-story-note">{slide.note}</span>
+                  <span class="px-story-meta">{slide.meta}</span>
+                </span>
+                <span class="px-story-title">{slide.title}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const carousel = document.querySelector<HTMLElement>("[data-px-carousel]");
+        if (!carousel) return;
+        const hero: HTMLElement = carousel;
+
+        const stories = hero.querySelector<HTMLElement>("[data-px-stories]");
+        const tiles = Array.from(hero.querySelectorAll<HTMLAnchorElement>("[data-px-story]"));
+        const prev = hero.querySelector<HTMLButtonElement>("[data-px-prev]");
+        const next = hero.querySelector<HTMLButtonElement>("[data-px-next]");
+        const current = hero.querySelector<HTMLElement>("[data-px-current]");
+        const pauseZones = Array.from(hero.querySelectorAll<HTMLElement>("[data-px-pause]"));
+        const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        const DURATION = 8000;
+        const pad = (value: number) => String(value + 1).padStart(2, "0");
+
+        let index = 0;
+        let timer: number | undefined;
+        let remaining = DURATION;
+        let startedAt = 0;
+        let paused = false;
+        let hovering = false;
+        let focusWithin = false;
+
+        const clearTimer = () => {
+          if (timer !== undefined) {
+            window.clearTimeout(timer);
+            timer = undefined;
+          }
+        };
+
+        const pause = () => {
+          if (paused) return;
+          paused = true;
+          if (timer !== undefined) {
+            window.clearTimeout(timer);
+            timer = undefined;
+            remaining = Math.max(0, remaining - (performance.now() - startedAt));
+          }
+          stories?.classList.add("is-paused");
+        };
+
+        const resume = () => {
+          if (!paused) return;
+          paused = false;
+          stories?.classList.remove("is-paused");
+          schedule();
+        };
+
+        const schedule = () => {
+          clearTimer();
+          if (paused || document.hidden) return;
+          startedAt = performance.now();
+          timer = window.setTimeout(() => setActive(index + 1), Math.max(remaining, 250));
+        };
+
+        const syncPause = () => {
+          const shouldPause = hovering || focusWithin || motionQuery.matches;
+          if (shouldPause) pause();
+          else resume();
+        };
+
+        const setActive = (nextIndex: number) => {
+          index = (nextIndex + tiles.length) % tiles.length;
+
+          tiles.forEach((tile, i) => {
+            const active = i === index;
+            if (active && tile.classList.contains("is-active")) {
+              // Restart the CSS progress bar when the same field note is picked again.
+              tile.classList.remove("is-active");
+              void tile.offsetWidth;
+            }
+            tile.classList.toggle("is-active", active);
+            if (active) tile.setAttribute("aria-current", "true");
+            else tile.removeAttribute("aria-current");
+          });
+
+          if (current) current.textContent = pad(index);
+
+          remaining = DURATION;
+          if (!paused && !motionQuery.matches) {
+            stories?.classList.remove("is-paused");
+            schedule();
+          }
+        };
+
+        tiles.forEach((tile, i) => {
+          tile.addEventListener("pointerenter", () => {
+            if (i !== index) setActive(i);
+          });
+          tile.addEventListener("focus", () => {
+            if (i !== index) {
+              // Focusing an inactive note previews it without moving focus.
+              setActive(i);
+            }
+          });
+        });
+
+        prev?.addEventListener("click", () => setActive(index - 1));
+        next?.addEventListener("click", () => setActive(index + 1));
+
+        pauseZones.forEach((zone) => {
+          zone.addEventListener("pointerenter", () => {
+            hovering = true;
+            syncPause();
+          });
+          zone.addEventListener("pointerleave", () => {
+            hovering = false;
+            syncPause();
+          });
+        });
+
+        hero.addEventListener("focusin", () => {
+          focusWithin = true;
+          syncPause();
+        });
+
+        hero.addEventListener("focusout", (event) => {
+          const nextTarget = (event as FocusEvent).relatedTarget as Node | null;
+          if (nextTarget && hero.contains(nextTarget)) return;
+          focusWithin = false;
+          syncPause();
+        });
+
+        hero.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            setActive(index - 1);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            setActive(index + 1);
+          }
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            clearTimer();
+          } else if (!paused) {
+            schedule();
+          }
+        });
+
+        motionQuery.addEventListener("change", () => {
+          if (motionQuery.matches) {
+            pause();
+          } else {
+            paused = false;
+            stories?.classList.remove("is-paused");
+            remaining = DURATION;
+            syncPause();
+          }
+        });
+
+        if (motionQuery.matches) {
+          paused = true;
+          stories?.classList.add("is-paused");
+        } else {
+          schedule();
+        }
+      })();
+    </script>
+  </body>
+</html>

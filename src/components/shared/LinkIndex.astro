@@ -1,0 +1,31 @@
+---
+/**
+ * DS03 index of link rows: serif title, one-line description, round arrow.
+ * `body` is HTML (may contain <em>); escape data-derived text.
+ */
+import type { LinkItem } from "../../lib/types";
+import { localeFromPath, localeHref, localizeHtml } from "../../lib/i18n";
+
+export type { LinkItem };
+
+interface Props {
+  items: LinkItem[];
+}
+
+const { items } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+---
+
+<div class="ds03-links">
+  {
+    items.map((item) => (
+      <a href={localeHref(locale, item.href ?? item.file ?? "")}>
+        <div>
+          <h3>{item.title}</h3>
+          {item.body && <p set:html={localizeHtml(locale, item.body)} />}
+        </div>
+        <span class="home-round-link" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" /></svg></span>
+      </a>
+    ))
+  }
+</div>

@@ -1,0 +1,32 @@
+---
+/**
+ * Where a component is implemented: one link per static page; dynamic routes
+ * show the pattern, the page count, and one example link. Used by the
+ * top-level list cards and the showcase detail pages.
+ */
+import type { PageRef } from "../../data/page-components";
+
+interface Props {
+  pages: PageRef[];
+}
+
+const { pages } = Astro.props;
+---
+
+<ul class="page-refs">
+  {
+    pages.map((page) => (
+      <li>
+        {page.dynamic ? (
+          <>
+            <code>{page.route}</code>
+            <span class="page-count">{page.count} halaman</span>
+            {page.example && <a class="text-link" href={page.example}>contoh →</a>}
+          </>
+        ) : (
+          <a href={page.route}><code>{page.route}</code></a>
+        )}
+      </li>
+    ))
+  }
+</ul>

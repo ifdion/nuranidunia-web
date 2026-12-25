@@ -1,0 +1,35 @@
+---
+/**
+ * Lead photograph. "hero" renders the full-bleed DS03 page hero (no caption);
+ * "article" renders the paper figure band inside the prose; the default is
+ * the same paper band used at page level.
+ */
+import { localeFromPath } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  credit?: string;
+  variant?: "article" | "hero";
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+const { src, alt, caption, credit = ui.photoCredit, variant } = Astro.props;
+---
+
+{variant === "hero" ? (
+  <figure class="ds03-hero ds03-bleed">
+    <img src={src} alt={alt} decoding="sync" />
+  </figure>
+) : (
+  <figure class="ds03-figure">
+    <img src={src} alt={alt} decoding="sync" />
+    <figcaption>
+      <span>{caption ?? ""}</span>
+      <span>{credit}</span>
+    </figcaption>
+  </figure>
+)}

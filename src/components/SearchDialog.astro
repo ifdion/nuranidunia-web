@@ -1,0 +1,47 @@
+---
+/**
+ * Search overlay. Behaviour lives in src/scripts/site.js; this component only
+ * renders the dialog and the localized index from src/data/home-i18n.ts.
+ */
+import { getHomeCopy, type HomeCopy, type Locale } from "../data/home-i18n";
+import { localeFromPath, localeHref } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+  copy?: HomeCopy;
+}
+
+const { locale = localeFromPath(Astro.url.pathname), copy: copyProp } = Astro.props;
+const copy = copyProp ?? getHomeCopy(locale);
+const search = copy.search;
+---
+
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <div class="search-head">
+    <span class="label" id="search-title">{search.title}</span>
+    <button class="search-close" type="button">{search.close}</button>
+  </div>
+  <div class="search-input-wrap">
+    <input
+      id="search-q"
+      type="search"
+      placeholder={search.placeholder}
+      autocomplete="off"
+      aria-label={search.inputAria}
+    />
+  </div>
+  <ul class="search-results">
+    {
+      search.items.map((item) => (
+        <li data-search-item={item.query}>
+          <a href={localeHref(locale, item.href)}>
+            <span>{item.label}</span>
+            <span class="kind">{item.kind}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="empty search-empty" id="search-empty" hidden>{search.empty}</p>
+  <p class="search-foot">{search.foot}</p>
+</dialog>

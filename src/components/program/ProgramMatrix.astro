@@ -1,0 +1,35 @@
+---
+/**
+ * Programme engagement matrix: the 3 × 3 type/nature lens.
+ * Example placements, not an official classification; chrome is fixed.
+ */
+import Section from "../shared/Section.astro";
+import { localeFromPath } from "../../lib/i18n";
+import { programMatrixCopy, type ProgramMatrixCopy } from "../../data/i18n/program-model";
+
+interface Props {
+  copy?: ProgramMatrixCopy;
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const { copy: copyProp } = Astro.props;
+const copy = copyProp ?? programMatrixCopy[locale];
+const cellCodes = ["1", "2", "3"];
+---
+
+<Section
+  title={copy.title}
+  side={copy.side}
+  variant="paper"
+  id="matriks"
+>
+  <p class="matrix-caption">{copy.caption}</p>
+  <div class="matrix-wrap" role="region" aria-label={copy.regionAria} tabindex="0">
+    <table class="matrix" aria-label={copy.tableAria}>
+      <thead><tr><td class="corner"><span class="corner-axis">{copy.cornerAxes[0]}</span><span class="corner-axis">{copy.cornerAxes[1]}</span></td>{copy.columns.map((column) => <th scope="col"><span class="code">{column.code}</span><span class="col-title">{column.title}</span><span class="col-sub">{column.sub}</span></th>)}</tr></thead>
+      <tbody>{copy.rows.map((row) => <tr><th scope="row"><span class="code">{row.code}</span><span class="row-title">{row.title}</span><span class="row-sub">{row.sub}</span></th>{row.cells.map((cell, index) => <td><div class="matrix-cell"><span class="cell-code">{cellCodes[index]}{row.code}</span><span class="cell-def">{cell}</span></div></td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p class="matrix-hint">{copy.hint}</p>
+  <p class="matrix-note" set:html={copy.noteHtml} />
+</Section>

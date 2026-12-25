@@ -1,0 +1,70 @@
+---
+/**
+ * Programme engagement model: the two engagement layers
+ * (three types, three natures) and the cell-code footnote. Illustrative
+ * model copy lives in data/i18n/program-model.ts; the section chrome is fixed.
+ */
+import Section from "../shared/Section.astro";
+import { localeFromPath } from "../../lib/i18n";
+import { programModelCopy, type ProgramModelCopy } from "../../data/i18n/program-model";
+
+interface Props {
+  copy?: ProgramModelCopy;
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const { copy: copyProp } = Astro.props;
+const copy = copyProp ?? programModelCopy[locale];
+const icons = [
+  `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 19h6l14-8v26l-14-8h-6z"/><path d="M12 19a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3"/><path d="M19 29v7a3 3 0 0 0 3 3h1a3 3 0 0 0 3-3v-3"/><path d="M37 17a9 9 0 0 1 0 14"/><path d="M41 12a16 16 0 0 1 0 24"/></svg>`,
+  `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M24 6l14 5v11c0 9-6 15-14 19-8-4-14-10-14-19V11z"/><path d="M24 18v12"/><path d="M18 24h12"/></svg>`,
+  `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 40h25"/><path d="M6 18h25l-3 7H9z"/><path d="M9 25v15"/><path d="M28 25v15"/><path d="M15 40v-9h7v9"/><path d="M35 17l8-8"/><path d="M43 9h-6"/><path d="M43 9v6"/></svg>`,
+];
+---
+
+<Section title={copy.title} side={copy.side}>
+  <div class="model-part">
+    <div class="model-head">
+      <span class="model-kicker">{copy.layerKicker1}</span>
+      <span class="model-title">{copy.layerTitle1}</span>
+      <span class="model-note">{copy.layerNote1}</span>
+    </div>
+    <div class="type-grid">
+      {copy.types.map((type, index) => (
+        <div class="type">
+          <span class="type-icon" aria-hidden="true" set:html={icons[index]} />
+          <span class="type-kicker">{type.kicker}</span>
+          <h3>{type.title}</h3>
+          {type.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="model-part">
+    <div class="model-head">
+      <span class="model-kicker">{copy.layerKicker2}</span>
+      <span class="model-title">{copy.layerTitle2}</span>
+      <span class="model-note">{copy.layerNote2}</span>
+    </div>
+    <div class="scale">
+      <div class="scale-labels">
+        <span>{copy.scaleLow}</span>
+        <span>{copy.scaleHigh}</span>
+      </div>
+      <div class="scale-steps" aria-hidden="true"><span></span><span></span><span></span></div>
+      <ol class="stop-grid">
+        {copy.stops.map((stop) => (
+          <li class="stop">
+            <span class="stop-code">{stop.code}</span>
+            <h3>{stop.title}</h3>
+            <span class="stop-meta">{stop.meta}</span>
+            <p>{stop.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+
+  <p class="model-foot" set:html={copy.footHtml} />
+</Section>

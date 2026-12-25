@@ -1,0 +1,29 @@
+---
+/**
+ * One programme record card: title + excerpt, place + publish date, photograph.
+ * Links to the record's canonical URL.
+ */
+import type { Post } from "../../data/programs";
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+const href = localeHref(locale, `/program/${post.category}/${post.slug}/`);
+---
+
+<article class="program">
+  <div>
+    <h3><a href={href}>{post.title}</a></h3>
+    <p>{post.excerpt}</p>
+  </div>
+  <p class="place">{post.place}<br /><span class="meta">{ui.publishedPrefix} {post.date}</span></p>
+  <figure>
+    <img src={`/assets/img/${post.image}`} decoding="sync" />
+  </figure>
+</article>

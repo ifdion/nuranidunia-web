@@ -1,0 +1,32 @@
+---
+/**
+ * Publication list: year, kind, title, and a download action or archive note.
+ * Uses the shared LinkItem contract: subTitle = year, body = type, file = URL.
+ */
+import type { LinkItem } from "../../lib/types";
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+export type { LinkItem };
+
+interface Props {
+  items: LinkItem[];
+}
+
+const { items } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+---
+
+<div class="pub-list">
+  {
+    items.map((item) => {
+      const href = item.file ?? item.href ?? null;
+      const localHref = href ? localeHref(locale, href) : null;
+      const action = item.action ?? (href ? ui.pubDownloadDefault : ui.pubArchiveDefault);
+      return (
+        <article class="pub"><span class="year">{item.subTitle ?? ""}</span><span class="type">{item.body ?? ""}</span><h3>{localHref ? <a href={localHref} target="_blank" rel="noopener">{item.title}</a> : item.title}</h3>{localHref ? <a class="action" href={localHref} target="_blank" rel="noopener">{action}</a> : <span class="action">{action}</span>}</article>
+      );
+    })
+  }
+</div>

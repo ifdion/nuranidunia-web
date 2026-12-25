@@ -1,0 +1,104 @@
+---
+/**
+ * Default variant: Section shell + ds03 map, with trusted HTML content beside
+ * it. Overview variant: the homepage dotted map with region/place list.
+ * Escape data-derived text before passing it as content.
+ */
+import Section from "./Section.astro";
+import IndonesiaMap from "../map/IndonesiaMap.astro";
+import type { Focus } from "../map/IndonesiaMap.astro";
+import { localeFromPath, localizeHtml } from "../../lib/i18n";
+import { fillUi, getUi } from "../../data/i18n/ui";
+import { fill, getHomeCopy, type HomeCopy, type Locale } from "../../data/home-i18n";
+
+interface Props {
+  variant?: "Default" | "Overview";
+  title?: string;
+  subTitle?: string;
+  content?: string;
+  focus?: Focus | Focus[] | null;
+  brush?: boolean;
+  /** Overview: optional overrides for homepage map copy. */
+  tag?: string;
+  intro?: string;
+  caption?: string;
+  mapTitle?: string;
+  mapDescription?: string;
+  placeCount?: string;
+  regions?: { name: string; places: string[]; count: number }[];
+  locale?: Locale;
+  copy?: HomeCopy;
+}
+
+const {
+  variant = "Default",
+  title,
+  subTitle,
+  content = "",
+  focus,
+  brush,
+  tag,
+  intro,
+  caption,
+  mapTitle,
+  mapDescription,
+  placeCount,
+  regions,
+  locale = "id",
+  copy: copyProp,
+} = Astro.props;
+const localeFromUrl = localeFromPath(Astro.url.pathname);
+const ui = getUi(localeFromUrl);
+const locations = Array.isArray(focus) ? focus : focus ? [focus] : [];
+const description = locations.length > 0
+  ? fillUi(ui.mapDescriptionFocus, { places: locations.map((location) => location.name).join(", ") })
+  : ui.mapDescriptionNone;
+
+const mapCopy = (copyProp ?? getHomeCopy(locale)).map;
+const overview = {
+  title: title ?? mapCopy.title,
+  tag: tag ?? mapCopy.tag,
+  intro: intro ?? mapCopy.intro,
+  caption: caption ?? mapCopy.caption,
+  mapTitle: mapTitle ?? mapCopy.mapTitle,
+  mapDescription: mapDescription ?? mapCopy.mapDescription,
+  placeCount: placeCount ?? mapCopy.placeCount,
+  regions: regions ?? mapCopy.regions,
+};
+---
+
+{variant === "Overview" ? (
+  <section class="home-map wrap map:overview" id="wilayah" aria-labelledby="map-title-home">
+    <header class="home-map-head">
+      <div class="home-heading-with-tag">
+        <h2 id="map-title-home">{overview.title}</h2>
+        {overview.tag && <span class="home-tag home-tag--dark">{overview.tag}</span>}
+      </div>
+      {overview.intro && <p>{overview.intro}</p>}
+    </header>
+
+    <figure class="home-map-figure">
+      <IndonesiaMap variant="home" title={overview.mapTitle} description={overview.mapDescription} />
+      {overview.caption && <figcaption>{overview.caption}</figcaption>}
+    </figure>
+
+    <div class="home-place-grid">
+      {overview.regions.map((region) => (
+        <section>
+          <h3>{region.name}</h3>
+          <ul>{region.places.map((place) => <li>{place}</li>)}</ul>
+          <span>{fill(overview.placeCount, { count: region.count })}</span>
+        </section>
+      ))}
+    </div>
+  </section>
+) : (
+  <Section title={title ?? ""} side={subTitle} brush={brush}>
+    <div class="map-grid">
+      <figure class="map-figure">
+        <IndonesiaMap variant="ds03" description={description} focus={focus} />
+      </figure>
+      <div class="map-content" set:html={localizeHtml(localeFromUrl, content)} />
+    </div>
+  </Section>
+)}

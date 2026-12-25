@@ -1,0 +1,105 @@
+---
+/**
+ * Schematic map of Indonesia.
+ *
+ * The land outline and reference labels come from one SVG asset.
+ * Focus accepts one place for detail pages or multiple places for an overview.
+ * Focused and ds03 maps omit the source's reference cities and region labels.
+ */
+import mapSvg from "../../data/indonesia-map.svg?raw";
+import { escapeHtml } from "../../lib/html";
+import { localeFromPath } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+export interface Focus {
+  name: string;
+  x: number;
+  y: number;
+}
+
+interface Props {
+  variant?: "overview" | "program" | "home" | "ds03";
+  title?: string;
+  description?: string;
+  focus?: Focus | Focus[] | null;
+}
+
+const { variant = "overview", title, description, focus = null } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+
+const defaultTitle = ui.mapDefaultTitle;
+const defaultDescription = ui.mapDefaultDescription;
+
+let svg = mapSvg;
+
+if (variant === "program") {
+  svg = svg.replace("<svg ", '<svg class="map-svg map-svg--program" ');
+}
+
+if (variant === "home") {
+  svg = svg.replace("<svg ", '<svg class="map-svg map-svg--home" ');
+  svg = svg.replace(
+    "<style>",
+    '<defs><pattern id="home-map-dots" width="8.6" height="8.6" patternUnits="userSpaceOnUse"><circle cx="4.3" cy="4.3" r="3.4" fill="#00679f"/></pattern></defs><style>',
+  );
+}
+
+if (variant === "ds03") {
+  svg = svg.replace("<svg ", '<svg class="map-svg map-svg--ds03" ');
+  svg = svg.replace(
+    "<style>",
+    '<defs><pattern id="ds03-map-dots" width="6.4" height="6.4" patternUnits="userSpaceOnUse"><circle cx="3.2" cy="3.2" r="2.1" fill="#a9afb4"/></pattern></defs><style>',
+  );
+}
+
+const svgTitle = title ?? defaultTitle;
+const svgDescription = description ?? defaultDescription;
+
+svg = svg.replace(/(<title id="map-title">)[\s\S]*?(<\/title>)/, (_match, open, close) => {
+  return `${open}${escapeHtml(svgTitle)}${close}`;
+});
+
+svg = svg.replace(/(<desc id="map-desc">)[\s\S]*?(<\/desc>)/, (_match, open, close) => {
+  return `${open}${escapeHtml(svgDescription)}${close}`;
+});
+
+// Focused maps show only caller-supplied locations, never reference cities
+// or the editorial region groups embedded in the source asset.
+if (focus || variant === "ds03") {
+  svg = svg.replace(/<g><text class="region-label"[\s\S]*?<\/g>/, "");
+  svg = svg.replace(/<g><circle class="halo"[\s\S]*?<\/g>/, "");
+}
+
+const locations = Array.isArray(focus) ? focus : focus ? [focus] : [];
+for (const location of locations) {
+  const label = escapeHtml(location.name);
+  let marker: string;
+  if (variant === "ds03") {
+    const width = label.length * 7 + 22;
+    const pillX = location.x > 760 ? location.x - 12 - width : location.x + 12;
+    marker =
+      '<g class="map-focus map-focus--ds03">' +
+      `<circle class="city" cx="${location.x}" cy="${location.y}" r="4.5"><title>${label}</title></circle>` +
+      (locations.length === 1
+        ? `<rect class="focus-pill" x="${pillX}" y="${location.y - 11}" width="${width}" height="22" rx="11"/>` +
+          `<text class="focus-pill-label" x="${pillX + 11}" y="${location.y + 4}">${label}</text>`
+        : "") +
+      "</g>";
+  } else {
+    const anchor = location.x > 760 ? "end" : "start";
+    const labelX = anchor === "end" ? location.x - 14 : location.x + 14;
+    const labelY = location.y >= 30 ? location.y + 4 : location.y + 18;
+    marker =
+      '<g class="map-focus">' +
+      `<circle class="halo" cx="${location.x}" cy="${location.y}" r="10"/>` +
+      `<circle class="ring" cx="${location.x}" cy="${location.y}" r="15"/>` +
+      `<circle class="city" cx="${location.x}" cy="${location.y}" r="5"><title>${label}</title></circle>` +
+      `<text class="city-label" x="${labelX}" y="${labelY}" text-anchor="${anchor}">${label}</text>` +
+      "</g>";
+  }
+  svg = svg.replace("</svg>", `${marker}</svg>`);
+}
+---
+
+<Fragment set:html={svg} />

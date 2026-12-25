@@ -1,0 +1,67 @@
+---
+/** Shared layout for authored place pages, for all locale editions. */
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHead from "../../components/shared/PageHead.astro";
+import LeadImage from "../../components/shared/LeadImage.astro";
+import Links from "../../components/shared/Links.astro";
+import MapSection from "../../components/shared/MapSection.astro";
+import ClosingCta from "../../components/shared/ClosingCta.astro";
+import { placePageList } from "../../data/place-pages";
+import { placeCoords } from "../../data/places";
+import { mapPlaceContent } from "../../lib/map-content";
+import { localeFromPath } from "../../lib/i18n";
+import { fillUi } from "../../data/i18n/ui";
+import { getLocalizedPlacePages, placePageUi } from "../../data/i18n/pages-data";
+
+export function getStaticPaths() {
+  return placePageList.map((place) => ({
+    params: { tempat: place.slug },
+  }));
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const slug = Astro.params.tempat ?? "";
+const pages = getLocalizedPlacePages(locale);
+const place = pages.find((item) => item.slug === slug) ?? pages[0];
+const point = placeCoords[place.name];
+const ui = placePageUi[locale];
+const labels = {
+  id: { home: "Beranda", wilayah: "Wilayah" },
+  en: { home: "Home", wilayah: "Regions" },
+  es: { home: "Inicio", wilayah: "Regiones" },
+  zh: { home: "首页", wilayah: "地区" },
+}[locale];
+---
+
+<PageLayout
+  locale={locale}
+  trail={[
+    { href: "/", label: labels.home },
+    { href: "/wilayah/", label: labels.wilayah },
+    { label: place.name },
+  ]}
+  title={`${place.name} — Yayasan Nurani Dunia`}
+  description={fillUi(ui.description, { place: place.name })}
+  active="wilayah"
+>
+    <LeadImage
+      variant="hero"
+      src={place.lead.src}
+      alt={place.lead.alt}
+    />
+    <PageHead title={place.name} content={[place.deck]} meta={place.meta} />
+    <MapSection
+      title={ui.mapTitle}
+      subTitle={ui.mapSubTitle}
+      brush
+      focus={point ? { name: place.name, x: point.x, y: point.y } : null}
+      content={mapPlaceContent(locale, place.mapContent)}
+    />
+    <Links variant="Pages" title={ui.programsTitle} {...place.programs} />
+    <Links variant="Pages" title={ui.storiesTitle} {...place.stories} />
+    <ClosingCta
+      title={ui.ctaTitle}
+      body={place.supportProse.join(" ")}
+      actions={ui.ctaActions}
+    />
+</PageLayout>

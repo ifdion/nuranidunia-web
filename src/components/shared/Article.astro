@@ -1,0 +1,81 @@
+---
+/**
+ * Data-driven article in the DS03 language: prose column plus paper rail,
+ * rendered from block data. Body blocks cover the shapes used by the kabar
+ * notes and the programme records; the rail is either a note rail (anchors +
+ * kicker) or a summary rail (facts + note + links).
+ *
+ * `quote.text` and summary `facts[].detail` are HTML; escape data-derived
+ * text. `meta` blocks keep the padded text nodes of the original templates.
+ */
+import LeadImage from "./LeadImage.astro";
+import NoteRail from "./NoteRail.astro";
+import type { ArticleBlock, ArticleRail } from "../../lib/types";
+import { localeFromPath, localeHref, localizeHtml } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+export type { ArticleBlock, ArticleRail };
+
+interface Props {
+  body: ArticleBlock[];
+  rail: ArticleRail;
+}
+
+const { body, rail } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+---
+
+<div class="ds03-article">
+  <article class="ds03-prose" aria-label={ui.articleAria}>
+    {
+      body.map((block) => {
+        switch (block.kind) {
+          case "lead":
+            return <p class="ds03-lead">{block.text}</p>;
+          case "heading":
+            return <h2 id={block.id}>{block.text}</h2>;
+          case "paragraph":
+            return <p>{block.text}</p>;
+          case "meta":
+            return <p class="meta"> {block.text} </p>;
+          case "figure":
+            return (
+              <LeadImage
+                variant="article"
+                src={block.src}
+                alt={block.alt}
+                caption={block.caption}
+                credit={block.credit}
+              />
+            );
+          case "gallery":
+            return (
+              <div class="ds03-photos" aria-label={ui.galleryAria}>{block.figures.map((figure) => <figure><img src={`/assets/img/${figure.src}`} alt={figure.alt} loading="lazy" decoding="async" /><figcaption>{figure.caption}</figcaption></figure>)}</div>
+            );
+          case "quote":
+            return (
+              <blockquote class="ds03-quote"><p set:html={localizeHtml(locale, block.text)} /><footer>{block.source}</footer></blockquote>
+            );
+        }
+      })
+    }
+  </article>
+  <aside class="ds03-side" aria-label={rail.kind === "note" ? ui.inThisNote : rail.title}>
+    {
+      rail.kind === "note" ? (
+        <NoteRail anchors={rail.anchors} kicker={rail.kicker} />
+      ) : (
+        <>
+          <h2>{rail.title}</h2>
+          <dl class="ds03-head-meta">{rail.facts.map((fact) => <div><dt>{fact.term}</dt><dd set:html={localizeHtml(locale, fact.detail)} /></div>)}</dl>
+          <hr class="rule">
+          <p class="meta"> {rail.note} </p>
+          <hr class="rule">
+          {rail.links.map((link, index) => <p style={index > 0 ? "margin-top:12px" : undefined}><a class="text-link" href={localeHref(locale, link.href)}>{link.label}</a></p>)}
+        </>
+      )
+    }
+    <slot name="side" />
+  </aside>
+</div>

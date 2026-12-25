@@ -1,0 +1,80 @@
+---
+/**
+ * Interior document shell: head metadata, pill navigation, main region, footer.
+ * Every content page passes its own localized title, description, active
+ * section, and locale.
+ */
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
+import type { Crumb } from "../components/shared/Breadcrumbs.astro";
+import type { Section } from "../lib/types";
+import { getHomeCopy } from "../data/home-i18n";
+import {
+  htmlLang,
+  localeFromPath,
+  locales,
+  localizedPath,
+  stripLocale,
+  type Locale,
+} from "../lib/i18n";
+
+import "../styles/site.css";
+import "../styles/home.css";
+import "../styles/interior.css";
+
+import spectral400 from "../fonts/spectral-400-latin.woff2?url";
+import spectral600 from "../fonts/spectral-600-latin.woff2?url";
+import manrope from "../fonts/manrope-var-latin.woff2?url";
+
+interface Props {
+  title: string;
+  description: string;
+  active?: Section;
+  trail: Crumb[];
+  locale?: Locale;
+}
+
+const { title, description, active, trail, locale = localeFromPath(Astro.url.pathname) } = Astro.props;
+const copy = getHomeCopy(locale);
+const canonicalPath = stripLocale(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#00679f" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <link rel="icon" href="data:," />
+    {locales.map((item) => (
+      <link rel="alternate" hreflang={htmlLang[item]} href={localizedPath(item, canonicalPath)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={canonicalPath} />
+    <link rel="preload" href={spectral400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spectral600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="home-page ds03-page">
+    <a class="skip" href="#isi">{copy.skip}</a>
+
+    <HomeHeader variant="interior" active={active} locale={locale} />
+
+    <main id="isi">
+      <div class="wrap page">
+        <slot />
+        <Breadcrumbs trail={trail} />
+      </div>
+    </main>
+
+    <HomeFooter locale={locale} />
+
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </body>
+</html>

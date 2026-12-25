@@ -1,0 +1,35 @@
+---
+/**
+ * Partner logo wall. Entries with a `file` render a logo; name-only entries
+ * render the text variant.
+ */
+import type { Partner } from "../../lib/types";
+import { localeFromPath } from "../../lib/i18n";
+import { fillUi, getUi } from "../../data/i18n/ui";
+
+export type { Partner };
+
+interface Props {
+  items: Partner[];
+}
+
+const { items } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+---
+
+<div class="partner-wall">
+  {
+    items.map((partner) =>
+      partner.file ? (
+        <div class="partner">
+          <img src={`/assets/img/partners/${partner.file}`} alt={fillUi(ui.partnerLogoAlt, { name: partner.name })} />
+        </div>
+      ) : (
+        <div class="partner partner--text">
+          <span>{partner.name}</span>
+        </div>
+      ),
+    )
+  }
+</div>

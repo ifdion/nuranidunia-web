@@ -1,0 +1,49 @@
+---
+export function getStaticPaths() {
+  return ["en", "es", "zh"].map((locale) => ({ params: { locale } }));
+}
+/** News hub, shared by all locale editions. */
+import PageLayout from "../../../layouts/PageLayout.astro";
+import PageHead from "../../../components/shared/PageHead.astro";
+import NewsSection from "../../../components/kabar/NewsSection.astro";
+import { localeFromPath } from "../../../lib/i18n";
+import { getLocalizedNotes, kabarHubCopy } from "../../../data/i18n/pages-data";
+
+const locale = localeFromPath(Astro.url.pathname);
+const d = kabarHubCopy[locale];
+const notes = getLocalizedNotes(locale);
+const support = d.highlightsSupport;
+---
+
+<PageLayout
+  locale={locale}
+  trail={d.trail}
+  title={d.title}
+  description={d.description}
+  active="kabar"
+>
+  <PageHead
+    title={d.head.title}
+    content={d.head.content}
+    meta={d.head.meta}
+  />
+
+  <NewsSection
+    variant="highlights"
+    items={[
+      { href: support.href, image: support.image, alt: support.alt, kicker: support.kicker, title: support.title, linkLabel: support.linkLabel },
+      ...notes.map((note) => ({
+        href: `/kabar/${note.slug}/`,
+        image: note.highlight.image,
+        alt: note.highlight.alt,
+        kicker: note.highlight.kicker,
+        title: note.title,
+        linkLabel: d.readStory,
+      })),
+    ]}
+  />
+
+  <NewsSection variant="feed" items={d.feedItems} />
+
+  <NewsSection variant="press" items={d.pressItems} />
+</PageLayout>

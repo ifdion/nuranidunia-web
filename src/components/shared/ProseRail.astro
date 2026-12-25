@@ -1,0 +1,60 @@
+---
+/**
+ * Intro block: prose column with an optional rail aside, rendered from data
+ * (replaces the slot-based wrapper). `prose` paragraphs are HTML (they carry
+ * <strong>/<em>); the rail blocks cover the shapes used across the site:
+ * fact lists, plain link lists, rules, meta notes, and a bare text link.
+ */
+import { localeFromPath, localeHref, localizeHtml } from "../../lib/i18n";
+
+export type RailBlock =
+  | { kind: "facts"; items: { term: string; detail: string }[] }
+  | { kind: "links"; items: { href: string; label: string; spaced?: boolean }[] }
+  | { kind: "rule" }
+  | { kind: "note"; text: string }
+  | { kind: "link"; href: string; label: string };
+
+export type ProseRailData = {
+  title: string;
+  blocks: RailBlock[];
+};
+
+interface Props {
+  /** Paragraphs of the prose column; HTML. */
+  prose: string[];
+  /** Omit for a prose-only block (no aside). */
+  rail?: ProseRailData;
+}
+
+const { prose, rail } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+---
+
+<div class="about-intro">
+  <div class="prose">
+    {prose.map((paragraph) => <p set:html={localizeHtml(locale, paragraph)} />)}
+  </div>
+  {
+    rail && (
+      <aside class="rail" aria-label={rail.title}>
+        <h2>{rail.title}</h2>
+        {
+          rail.blocks.map((block) => {
+            switch (block.kind) {
+              case "facts":
+                return <dl>{block.items.map((item) => <><dt>{item.term}</dt><dd set:html={localizeHtml(locale, item.detail)} /></>)}</dl>;
+              case "links":
+                return <ul class="plain">{block.items.map((item) => <li style={item.spaced ? "margin-top:10px" : undefined}><a class="text-link" href={localeHref(locale, item.href)}>{item.label}</a></li>)}</ul>;
+              case "rule":
+                return <hr class="rule">;
+              case "note":
+                return <p class="meta">{block.text}</p>;
+              case "link":
+                return <a class="text-link" href={localeHref(locale, block.href)}>{block.label}</a>;
+            }
+          })
+        }
+      </aside>
+    )
+  }
+</div>

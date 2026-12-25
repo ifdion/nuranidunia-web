@@ -1,0 +1,52 @@
+---
+/**
+ * Programme categories on the index: one CategoryBlock per
+ * category, three newest records each. Chrome is fixed; categories are data.
+ */
+import Section from "../shared/Section.astro";
+import CategoryBlock from "../shared/CategoryBlock.astro";
+import type { Category } from "../../data/programs";
+import { postsIn } from "../../data/programs";
+
+interface Props {
+  categories: Category[];
+  title?: string;
+  side?: string;
+  moreLabel?: string;
+  foot?: [string, string];
+  postsBySlug?: Record<string, ReturnType<typeof postsIn>>;
+}
+
+const {
+  categories,
+  title = "Enam kategori program",
+  side = "Tiga program terbaru per kategori. Tombol membuka daftar lengkap kategori.",
+  moreLabel = "Buka arsip program",
+  foot = [
+    "Kategori adalah taksonomi WordPress; setiap program adalah satu post.",
+    "Foto: Yayasan Nurani Dunia",
+  ],
+  postsBySlug,
+} = Astro.props;
+---
+
+<Section
+  title={title}
+  side={side}
+  id="kategori"
+  moreHref="/arsip-program/"
+  moreLabel={moreLabel}
+  foot={foot}
+>
+  <div class="category-list">
+    {
+      categories.map((category, index) => (
+        <CategoryBlock
+          category={category}
+          number={index + 1}
+          posts={postsBySlug?.[category.slug] ?? postsIn(category.slug)}
+        />
+      ))
+    }
+  </div>
+</Section>

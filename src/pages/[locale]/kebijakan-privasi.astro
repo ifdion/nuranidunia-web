@@ -1,0 +1,29 @@
+---
+export function getStaticPaths() {
+  return ["en", "es", "zh"].map((locale) => ({ params: { locale } }));
+}
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHead from "../../components/shared/PageHead.astro";
+import Article from "../../components/shared/Article.astro";
+import { localeFromPath } from "../../lib/i18n";
+import { legalPageCopy } from "../../data/i18n/legal-pages";
+import { getLegal } from "../../data/i18n/pages-data";
+
+const locale = localeFromPath(Astro.url.pathname);
+const d = legalPageCopy[locale].privacy;
+const legal = getLegal(locale, "privacy");
+---
+
+<PageLayout
+  locale={locale}
+  title={d.title}
+  description={d.description}
+  trail={d.trail}
+>
+  <PageHead
+    title={d.headTitle}
+    content={[d.deck, legal.draftNotice]}
+    meta={d.meta}
+  />
+  <Article body={legal.body} rail={legal.rail} />
+</PageLayout>

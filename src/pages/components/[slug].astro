@@ -1,0 +1,250 @@
+---
+/**
+ * One showcase page per component: live demos loaded via import.meta.glob,
+ * a props table, and a usage snippet. Sidebar lists the whole catalog.
+ */
+import Showcase from "../../layouts/Showcase.astro";
+import PageRefs from "../../components/shared/PageRefs.astro";
+import { catalog, entryBySlug } from "../../data/component-catalog";
+import { componentUsage } from "../../lib/component-usage";
+import { showcaseGroups, showcaseGroupOf, showcaseEntriesOf, pagesOfComponent, pagesWithVariant } from "../../data/page-components";
+
+export function getStaticPaths() {
+  return catalog.map((entry) => ({ params: { slug: entry.slug } }));
+}
+
+const { slug } = Astro.params;
+const entry = entryBySlug[slug ?? ""];
+if (!entry) throw new Error(`Unknown component slug: ${slug}`);
+
+const allPages = pagesOfComponent(entry.name);
+const hasVariantDemos = entry.demos.some((demo) => typeof demo.props?.variant === "string");
+const demoPages = entry.demos.map((demo) => {
+  const variant = typeof demo.props?.variant === "string"
+    ? demo.props.variant
+    : hasVariantDemos ? "__default" : undefined;
+  return variant ? pagesWithVariant(entry.name, variant) : undefined;
+});
+const claimedPages = new Set(demoPages.flatMap((pages) => (pages ?? []).map((page) => page.route)));
+const remainingPages = allPages.filter((page) => !claimedPages.has(page.route));
+const fallbackDemos = demoPages.flatMap((pages, index) => (pages ? [] : [index]));
+fallbackDemos.forEach((demoIndex, order) => {
+  const start = Math.floor((order * remainingPages.length) / fallbackDemos.length);
+  const end = Math.floor(((order + 1) * remainingPages.length) / fallbackDemos.length);
+  demoPages[demoIndex] = remainingPages.slice(start, end);
+});
+const topLevelEntries = showcaseEntriesOf("Top level");
+const topLevelIndex = topLevelEntries.findIndex((item) => item.slug === entry.slug);
+const prevEntry = topLevelIndex >= 0
+  ? topLevelEntries[(topLevelIndex - 1 + topLevelEntries.length) % topLevelEntries.length]
+  : undefined;
+const nextEntry = topLevelIndex >= 0
+  ? topLevelEntries[(topLevelIndex + 1) % topLevelEntries.length]
+  : undefined;
+/** Homepage sections need the full page width, not the showcase content column. */
+const isHome = entry.file.startsWith("home/");
+
+const modules = import.meta.glob<{ default: any }>("../../components/**/*.astro");
+const loader = modules[`../../components/${entry.file}`];
+if (!loader) throw new Error(`No component module for ${entry.file}`);
+const Component = (await loader()).default;
+---
+
+<Showcase
+  title={`${entry.name} — Komponen — Yayasan Nurani Dunia`}
+  description={entry.summary}
+  listCount={catalog.length}
+>
+  <aside class="showcase-flyout" id="component-list" aria-label="Daftar komponen" data-flyout inert>
+    <div class="showcase-flyout-head">
+      <span>Daftar komponen</span>
+      <button type="button" class="showcase-flyout-close" data-flyout-close aria-label="Tutup daftar komponen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <nav class="showcase-side">
+      {
+        showcaseGroups.map((group) => (
+          <>
+            <h2>
+              <a href={group === "Top level" ? "/components/top-level/" : "/components/shared/"}>
+                {group}
+              </a>
+              <span class="showcase-side-count">({showcaseEntriesOf(group).length})</span>
+            </h2>
+            <ul>
+              {catalog
+                .filter((item) => showcaseGroupOf(item.name) === group)
+                .map((item) => (
+                  <li>
+                    <a href={`/components/${item.slug}/`} aria-current={item.slug === entry.slug ? "page" : undefined}>
+                      {item.name}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </>
+        ))
+      }
+    </nav>
+  </aside>
+  <div class="showcase-flyout-backdrop" data-flyout-backdrop data-flyout-close hidden></div>
+
+  <div class="wrap showcase-layout">
+    <div class="showcase-main">
+      <header>
+        <h1>{entry.name}</h1>
+        <p class="showcase-file">src/components/{entry.file}</p>
+        <p class="showcase-summary">{entry.summary}</p>
+      </header>
+
+      <h2 class="showcase-section-title">Props</h2>
+      {
+        entry.props.length > 0 ? (
+          <table class="props-table">
+            <thead>
+              <tr>
+                <th scope="col">Prop</th>
+                <th scope="col">Tipe</th>
+                <th scope="col">Default</th>
+                <th scope="col">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              {entry.props.map((prop) => (
+                <tr>
+                  <td>{prop.name}</td>
+                  <td><code>{prop.type}</code></td>
+                  <td>{prop.default ? <code>{prop.default}</code> : "—"}</td>
+                  <td>{prop.description}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p class="props-empty">Tanpa props — konten berasal dari data atau ada di dalam komponen.</p>
+        )
+      }
+
+    </div>
+  </div>
+
+  <div class:list={["showcase-demos", prevEntry && "showcase-demos--paged"]}>
+    <div class="wrap">
+      <h2 class="showcase-section-title">Demo</h2>
+    </div>
+    {
+      entry.demos.map((demo, index) => {
+        const fullBleed = isHome || demo.fullBleed;
+        const pages = demoPages[index] ?? [];
+        return (
+          <div class="demo demo--full">
+            <div class="wrap">
+              <div class="demo-head">
+                <h3>{demo.title}</h3>
+                <span class="demo-index">{index + 1} / {entry.demos.length}</span>
+                {demo.description && <p>{demo.description}</p>}
+              </div>
+            </div>
+            <div class:list={["stage", "stage--full", fullBleed && "stage--home"]}>
+              {fullBleed ? (
+                <Component {...demo.props}>
+                  {demo.slot && <Fragment set:html={demo.slot} />}
+                  {demo.slots &&
+                    Object.entries(demo.slots).map(([name, html]) => (
+                      <Fragment slot={name} set:html={html} />
+                    ))}
+                </Component>
+              ) : (
+                <div class="wrap">
+                  <Component {...demo.props}>
+                    {demo.slot && <Fragment set:html={demo.slot} />}
+                    {demo.slots &&
+                      Object.entries(demo.slots).map(([name, html]) => (
+                        <Fragment slot={name} set:html={html} />
+                      ))}
+                  </Component>
+                </div>
+              )}
+            </div>
+            <div class="wrap">
+              <details class="demo-usage">
+                <summary>Pemakaian</summary>
+                <pre class="usage"><code>{componentUsage(entry.name, demo)}</code></pre>
+              </details>
+              {pages.length > 0 && (
+                <div class="demo-used">
+                  <span class="demo-used-label">Dipakai di</span>
+                  <PageRefs pages={pages} />
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  {
+    prevEntry && nextEntry && (
+      <nav class="showcase-pager wrap" aria-label="Navigasi komponen">
+        <a class="showcase-pager-link showcase-pager-link--prev" href={`/components/${prevEntry.slug}/`}>
+          <span class="arrow" aria-hidden="true">←</span>
+          <span class="showcase-pager-label">Sebelumnya</span>
+          <strong>{prevEntry.name}</strong>
+        </a>
+        <a class="showcase-pager-link showcase-pager-link--next" href={`/components/${nextEntry.slug}/`}>
+          <span class="showcase-pager-label">Berikutnya</span>
+          <strong>{nextEntry.name}</strong>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    )
+  }
+</Showcase>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-flyout-toggle]");
+  const flyout = document.querySelector<HTMLElement>("[data-flyout]");
+  const backdrop = document.querySelector<HTMLDivElement>("[data-flyout-backdrop]");
+  if (toggle && flyout && backdrop) {
+    const selector = 'a[href], button:not([disabled])';
+    const isOpen = () => flyout.classList.contains("is-open");
+    const setOpen = (open: boolean) => {
+      flyout.classList.toggle("is-open", open);
+      flyout.inert = !open;
+      backdrop.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("showcase-flyout-open", open);
+      if (open) {
+        const current = flyout.querySelector<HTMLElement>('[aria-current="page"]');
+        (current ?? flyout.querySelector<HTMLElement>(selector))?.focus();
+      } else {
+        toggle.focus();
+      }
+    };
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    document.querySelectorAll<HTMLElement>("[data-flyout-close]").forEach((el) => {
+      el.addEventListener("click", () => setOpen(false));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (!isOpen()) return;
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = [...flyout.querySelectorAll<HTMLElement>(selector)];
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+</script>

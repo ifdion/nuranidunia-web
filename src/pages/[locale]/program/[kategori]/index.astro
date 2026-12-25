@@ -1,0 +1,104 @@
+---
+/**
+ * One template for the six programme category hubs, for all locale editions.
+ */
+import PageLayout from "../../../../layouts/PageLayout.astro";
+import PageHead from "../../../../components/shared/PageHead.astro";
+import LeadImage from "../../../../components/shared/LeadImage.astro";
+import ProseRail from "../../../../components/shared/ProseRail.astro";
+import Cards from "../../../../components/shared/Cards.astro";
+import ProgramsSection from "../../../../components/shared/ProgramsSection.astro";
+import Links from "../../../../components/shared/Links.astro";
+import { categories as baseCategories } from "../../../../data/programs";
+import { localeFromPath } from "../../../../lib/i18n";
+import { escapeHtml } from "../../../../lib/html";
+import { linkPages } from "../../../../lib/links";
+import {
+  categoryPageUi,
+  getLocalizedCategories,
+  getLocalizedCategoryPages,
+  getLocalizedPostsIn,
+} from "../../../../data/i18n/programs-data";
+import { fillUi } from "../../../../data/i18n/ui";
+
+export function getStaticPaths() {
+  return ["en", "es", "zh"].flatMap((locale) =>
+    baseCategories.map((category) => ({ params: { locale, kategori: category.slug } })),
+  );
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const slug = Astro.params.kategori ?? "";
+const categories = getLocalizedCategories(locale);
+const category = categories.find((item) => item.slug === slug) ?? categories[0];
+const page = getLocalizedCategoryPages(locale)[category.slug];
+const ui = categoryPageUi[locale];
+const list = getLocalizedPostsIn(locale, category.slug);
+const others = categories.filter((candidate) => candidate.slug !== category.slug).slice(0, 2);
+---
+
+<PageLayout
+  locale={locale}
+  trail={[
+    { href: "/", label: locale === "id" ? "Beranda" : locale === "es" ? "Inicio" : locale === "zh" ? "首页" : "Home" },
+    { href: "/program/", label: locale === "id" ? "Program" : locale === "es" ? "Programas" : locale === "zh" ? "项目" : "Programmes" },
+    { label: category.name },
+  ]}
+  title={`${category.name} — Yayasan Nurani Dunia`}
+  description={`${category.description}`}
+  active="program"
+>
+  <LeadImage variant="hero" src={page.lead.src} alt={page.lead.alt} />
+
+  <PageHead
+    pills={[ui.pill, category.code]}
+    title={category.name}
+    content={[escapeHtml(category.description)]}
+    meta={[
+      { term: ui.metaProgram, detail: String(list.length) },
+      { term: ui.metaPlaces, detail: String(page.places) },
+      { term: ui.termSampleCell, detail: category.code },
+      { term: ui.termEvidence, detail: ui.evidenceHtml },
+    ]}
+  />
+
+  <ProseRail
+    prose={page.intro}
+    rail={{
+      title: ui.railTitle,
+      blocks: [
+        {
+          kind: "facts",
+          items: [
+            { term: ui.termType, detail: page.tipe },
+            { term: ui.termNature, detail: page.sifat },
+            { term: ui.termSampleCell, detail: category.code },
+          ],
+        },
+        { kind: "rule" },
+        { kind: "note", text: ui.railNote },
+        { kind: "rule" },
+        { kind: "link", href: "/laporan/", label: ui.railLink },
+      ],
+    }}
+  />
+
+  <Cards variant="Steps" title={ui.scopeTitle} items={page.streams} />
+
+  <ProgramsSection
+    title={ui.programsTitle}
+    subTitle={fillUi(ui.programsSubTitle, { n: list.length })}
+    posts={list}
+  />
+
+  <Links
+    variant="Pages"
+    paper
+    title={ui.otherCategoriesTitle}
+    items={linkPages(others.map((other) => ({
+      href: `/program/${other.slug}/`,
+      title: other.name,
+      description: escapeHtml(other.description),
+    })))}
+  />
+</PageLayout>

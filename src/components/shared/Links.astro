@@ -1,0 +1,87 @@
+---
+/**
+ * Shared section chrome with one item contract for link lists, documents,
+ * and the compact homepage publication rows.
+ */
+import Section from "./Section.astro";
+import type { SectionChrome } from "./Section.astro";
+import LinkIndex from "./LinkIndex.astro";
+import PubList from "./PubList.astro";
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { getHomeCopy } from "../../data/home-i18n";
+import type { LinkItem } from "../../lib/types";
+
+export type { LinkItem };
+
+interface Props extends Pick<SectionChrome, "title" | "foot"> {
+  subTitle?: string;
+  variant: "Documents" | "Pages" | "Compact";
+  items: LinkItem[];
+  /** Grey-green band; replaces the old `variant="paper"` band flag. */
+  paper?: boolean;
+  /** Compact: label for the link to the reports hub. */
+  moreLabel?: string;
+  /** Compact: destination of the header and row detail links; defaults to /laporan/. */
+  moreHref?: string;
+  /** Compact: row detail button label. */
+  detailLabel?: string;
+  /** Compact: download button label. */
+  downloadLabel?: string;
+  /** Compact: note shown when an item has no link. */
+  archiveNote?: string;
+}
+
+const props = Astro.props;
+const { variant, items, paper, title, subTitle, foot } = props;
+const locale = localeFromPath(Astro.url.pathname);
+const publicationCopy = getHomeCopy(locale).publications;
+const moreLabel = props.moreLabel ?? publicationCopy.allCta;
+const moreHref = props.moreHref ?? "/laporan/";
+const detailLabel = props.detailLabel ?? publicationCopy.detail;
+const downloadLabel = props.downloadLabel ?? publicationCopy.download;
+const archiveNote = props.archiveNote ?? publicationCopy.archiveNote;
+const defaultPublicationImage = "/assets/img/community-meeting.jpg";
+---
+
+{variant === "Compact" ? (
+  <section class="home-publications document:compact" aria-labelledby="publications-title">
+    <div class="wrap">
+      <header class="home-section-heading">
+        <h2 id="publications-title">{title}</h2>
+        <a class="home-button home-button--outline" href={localeHref(locale, moreHref)}>
+          {moreLabel}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </a>
+      </header>
+      <div class="home-publication-list">
+        {items.map((item, index) => {
+          const href = item.href ?? item.file ?? null;
+          const localHref = href ? localeHref(locale, href) : null;
+          return (
+            <article class:list={["home-publication", { "is-featured": index === 0 }]}>
+              <img src={item.image ?? defaultPublicationImage} alt={item.alt ?? ""} />
+              <div class="home-publication-copy">
+                {item.body && <span class="home-meta-pill">{item.body}</span>}
+                <h3>{localHref ? <a href={localHref} target="_blank" rel="noopener">{item.title}</a> : item.title}</h3>
+                {item.subTitle && <span class="home-publication-year">{item.subTitle}</span>}
+              </div>
+              <div class="home-publication-actions">
+                <a class="home-button home-button--outline" href={localeHref(locale, moreHref)}>{detailLabel}</a>
+                {localHref ? (
+                  <a class="home-button home-button--blue" href={localHref} target="_blank" rel="noopener" download>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16" /></svg>
+                    {downloadLabel}
+                  </a>
+                ) : <span class="home-publication-archive">{archiveNote}</span>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+) : (
+  <Section title={title} side={subTitle} foot={foot} variant={paper ? "paper" : undefined}>
+    {variant === "Documents" ? <PubList items={items} /> : <LinkIndex items={items} />}
+  </Section>
+)}

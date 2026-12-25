@@ -1,0 +1,84 @@
+---
+import { getHomeCopy, type HomeCopy, type Locale } from "../../data/home-i18n";
+import { localeFromPath, localeHref } from "../../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+  copy?: HomeCopy;
+}
+
+const { locale = localeFromPath(Astro.url.pathname), copy: copyProp } = Astro.props;
+const copy = copyProp ?? getHomeCopy(locale);
+const columns = copy.footer.columns;
+---
+
+<footer class="home-footer">
+    <div class="wrap">
+        <div class="home-footer-top">
+            <div class="home-footer-brand">
+                <img
+                    src="/assets/img/logo.png"
+                    alt="Nurani Dunia"
+                    width="978"
+                    height="421"
+                />
+                <p set:html={copy.footer.brandText} />
+            </div>
+            <div class="home-footer-links">
+                {columns.map((column) => (
+                    <div>
+                        <h2>{column.title}</h2>
+                        <ul>
+                            {column.links.map(([label, href]) => (
+                                <li>
+                                    <a href={localeHref(locale, href)}>{label}</a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+
+        <div class="home-footer-contact">
+            <div>
+                <h2>{copy.footer.locationTitle}</h2>
+                <address>
+                    Jl. Proklamasi No. 37, Pegangsaan
+                    <br />
+                    Menteng, Jakarta Pusat 10320
+                </address>
+            </div>
+            <div>
+                <h2>{copy.footer.contactTitle}</h2>
+                <p>
+                    <a href="tel:+6287740382075">(+62) 877-4038-2075</a> /{" "}
+                    <a href="tel:+62213910579">(+62) 021-3910579</a>
+                </p>
+                <p>
+                    <a href="mailto:admin@nuranidunia.or.id">
+                        admin@nuranidunia.or.id
+                    </a>
+                </p>
+            </div>
+            <div class="home-certification">
+                <img
+                    src="/assets/img/partners/ngosource.png"
+                    alt="NGOsource"
+                    width="180"
+                    height="90"
+                />
+                <p>{copy.footer.certification}</p>
+            </div>
+        </div>
+
+        <div class="home-footer-bottom">
+            <span>{copy.footer.copyright}</span>
+            <span>{copy.footer.credit}</span>
+            <span class="home-footer-legal">
+                <a href={localeHref(locale, "/kebijakan-privasi/")}>{copy.footer.privacy}</a>
+                <span><a href={localeHref(locale, "/ketentuan-penggunaan/")}>{copy.footer.terms}</a></span>
+            </span>
+        </div>
+    </div>
+</footer>

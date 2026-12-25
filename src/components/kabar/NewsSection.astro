@@ -1,0 +1,166 @@
+---
+/**
+ * Shared news items, presented as highlights, dated feed cards, or press rows.
+ * Feed pagination and press statements remain explicitly labelled examples.
+ */
+import Section from "../shared/Section.astro";
+import type { NewsItem, NewsVariant } from "../../lib/types";
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+export type { NewsItem, NewsVariant };
+
+interface Props {
+  variant: NewsVariant;
+  title?: string;
+  items: NewsItem[];
+  /** Compact: label for the link to the news hub. */
+  moreLabel?: string;
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+const { variant, items, title = {
+  highlights: ui.newsHighlights,
+  feed: ui.newsMore,
+  press: ui.newsPress,
+  compact: "Kabar",
+}[variant], moreLabel } = Astro.props;
+const moreHref = variant === "highlights" ? "/kabar/" : undefined;
+const compactLead = items[0];
+const compactLeadHref = compactLead?.href ? localeHref(locale, compactLead.href) : undefined;
+---
+
+{variant === "compact" ? (
+  <section class="home-news wrap news-archive:compact" id="kabar" aria-labelledby="news-title">
+    <header class="home-section-heading">
+      <h2 id="news-title">{title}</h2>
+      <a class="home-button home-button--outline" href={localeHref(locale, "/kabar/")}>
+        {moreLabel ?? ui.viewAllNews}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+      </a>
+    </header>
+
+    <div class="home-news-grid">
+      {compactLead && (
+        <article class="home-news-feature">
+          {compactLeadHref ? (
+            <a href={compactLeadHref}>
+              {compactLead.image && <img src={compactLead.image} alt={compactLead.alt ?? ""} />}
+              <div class="home-news-body">
+                {compactLead.kicker && <span class="home-meta-pill">{compactLead.kicker}</span>}
+                <h3>{compactLead.title}</h3>
+                {compactLead.deck && <p>{compactLead.deck}</p>}
+                {compactLead.meta && <div class="home-news-meta"><span>{compactLead.meta}</span></div>}
+              </div>
+            </a>
+          ) : (
+            <div>
+              {compactLead.image && <img src={compactLead.image} alt={compactLead.alt ?? ""} />}
+              <div class="home-news-body">
+                {compactLead.kicker && <span class="home-meta-pill">{compactLead.kicker}</span>}
+                <h3>{compactLead.title}</h3>
+                {compactLead.deck && <p>{compactLead.deck}</p>}
+                {compactLead.meta && <div class="home-news-meta"><span>{compactLead.meta}</span></div>}
+              </div>
+            </div>
+          )}
+          <span class="home-round-link home-news-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" /></svg></span>
+        </article>
+      )}
+
+      <div class="home-news-list">
+        {items.slice(1).map((item) => {
+          const localHref = item.href ? localeHref(locale, item.href) : undefined;
+          return (
+            <article class:list={["home-news-card", !item.image && "noimg"]}>
+              {item.image && (localHref ? (
+                <a class="home-news-card-image" href={localHref} tabindex="-1" aria-hidden="true"><img src={item.image} alt={item.alt ?? ""} /></a>
+              ) : (
+                <span class="home-news-card-image"><img src={item.image} alt={item.alt ?? ""} /></span>
+              ))}
+              <div class="home-news-body">
+                {item.kicker && <span class="home-meta-pill">{item.kicker}</span>}
+                <h3>{localHref ? <a href={localHref}>{item.title}</a> : item.title}</h3>
+                {item.deck && <p>{item.deck}</p>}
+                {item.meta && <span class="home-news-meta">{item.meta}</span>}
+              </div>
+              {localHref && (
+                <a class="home-round-link home-news-arrow" href={localHref} aria-label={item.title}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+) : (
+<Section
+  title={title}
+  variant={variant === "feed" ? "paper" : undefined}
+  moreHref={moreHref}
+  moreLabel={variant === "highlights" ? ui.viewAllNews : undefined}
+  foot={variant === "feed" ? ui.newsFeedFoot : undefined}
+>
+  {variant === "press" ? (
+    <>
+      <p class="ds03-press-intro">{ui.pressIntro}</p>
+      <div class="ds03-press">
+        {items.map((item) => (
+          <article>
+            {item.date && <time datetime={item.date}>{item.dateLabel ?? item.date}</time>}
+            <h3>{item.href ? <a href={localeHref(locale, item.href)}>{item.title}</a> : item.title}</h3>
+          </article>
+        ))}
+      </div>
+      <p class="ds03-press-more"><a class="text-link" href={localeHref(locale, "/tentang/kontak/")}>{ui.pressMediaContact}</a></p>
+    </>
+  ) : (
+    <div class="ds03-cards">
+      {items.map((item) => {
+        const localHref = item.href ? localeHref(locale, item.href) : undefined;
+        return (
+          <article class="ds03-card">
+            {item.image && (variant === "highlights" && localHref ? (
+              <a class="ds03-card-figure" href={localHref} tabindex="-1" aria-hidden="true">
+                <img src={item.image} alt={item.alt ?? ""} decoding="sync" />
+              </a>
+            ) : (
+              <img src={item.image} alt={item.alt ?? ""} decoding="sync" />
+            ))}
+            <div class="ds03-card-body">
+              {item.kicker && <div class="ds03-card-pills"><span class="home-meta-pill">{item.kicker}</span></div>}
+              <h3>{localHref ? <a href={localHref}>{item.title}</a> : item.title}</h3>
+              {(item.date || (variant === "highlights" && localHref)) && (
+                <div class="ds03-card-foot">
+                  {item.date && <time datetime={item.date}>{item.dateLabel ?? item.date}</time>}
+                  {variant === "highlights" && localHref && (
+                    <>
+                      <span>{item.linkLabel ?? ui.readStory}</span>
+                      <a class="home-round-link" href={localHref} aria-label={item.title}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg>
+                      </a>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  )}
+  {variant === "feed" && (
+    <nav class="ds03-pagination" aria-label={ui.newsPaginationAria}>
+      <span class="meta">{ui.newsPaginationSample}</span>
+      <div class="ds03-page-controls">
+        <span class="ds03-page-step is-disabled" aria-disabled="true">{ui.prevPage}</span>
+        <a class="ds03-page-number is-current" href={localeHref(locale, "/kabar/?halaman=1")} aria-current="page">1</a>
+        <a class="ds03-page-number" href={localeHref(locale, "/kabar/?halaman=2")}>2</a>
+        <a class="ds03-page-number" href={localeHref(locale, "/kabar/?halaman=3")}>3</a>
+        <a class="ds03-page-step" href={localeHref(locale, "/kabar/?halaman=2")}>{ui.nextPage}</a>
+      </div>
+    </nav>
+  )}
+</Section>
+)}

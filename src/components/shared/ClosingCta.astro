@@ -1,0 +1,45 @@
+---
+/**
+ * DS03 navy closing band: cyan brush edges, corner blobs, uppercase serif
+ * heading, one paragraph, and a row of actions (white pill plus text links).
+ * `body` is HTML.
+ */
+import { localeFromPath, localeHref, localizeHtml } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+export type CtaAction = {
+  href: string;
+  label: string;
+};
+
+interface Props {
+  title: string;
+  body: string;
+  actions: CtaAction[];
+}
+
+const { title, body, actions } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+---
+
+<section
+  class="ds03-navy ds03-bleed"
+  aria-label={title}
+>
+  <div class="wrap">
+    <span class="home-tag">{ui.closingTag}</span>
+    <h2 class="ds03-title">{title}</h2>
+    <p set:html={localizeHtml(locale, body)} />
+    <div class="ds03-navy-actions">
+      {
+        actions.map((action, index) => (
+          <a
+            class={index === 0 ? "home-button home-button--white" : "text-link"}
+            href={localeHref(locale, action.href)}
+          >{action.label}</a>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+/**
+ * One category block on the programme index: numbered head, description, the
+ * three newest record cards, and a "see all" button. Empty categories keep
+ * their head and show the published empty-state note.
+ */
+import type { Category, Post } from "../../data/programs";
+import ProgramCard from "./ProgramCard.astro";
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { fillUi, getUi } from "../../data/i18n/ui";
+
+interface Props {
+  category: Category;
+  /** Position in the category list, 1-based. */
+  number: number;
+  posts: Post[];
+}
+
+const { category, number, posts } = Astro.props;
+const preview = 3;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+const href = localeHref(locale, `/program/${category.slug}/`);
+---
+
+<article class="category-block" id={`kategori-${category.slug}`}>
+  <header class="category-head">
+    <span class="category-num">{String(number).padStart(2, "0")}</span>
+    <h3><a href={href}>{category.name}</a></h3>
+    <span class="category-count">{fillUi(ui.programCount, { n: posts.length })}</span>
+  </header>
+  <p class="category-desc">{category.description}</p>
+  {
+    posts.length > 0 ? (
+      <>
+        <div class="program-list">
+          {posts.slice(0, preview).map((post) => (
+            <ProgramCard post={post} />
+          ))}
+        </div>
+        <div class="category-more">
+          <a class="btn btn--ghost btn--small" href={href}>{fillUi(ui.seeAllCategory, { n: posts.length })}</a>
+        </div>
+      </>
+    ) : (
+      <p class="program-empty">{ui.emptyCategory}</p>
+    )
+  }
+</article>

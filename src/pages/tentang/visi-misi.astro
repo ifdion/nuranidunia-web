@@ -1,0 +1,67 @@
+---
+/** Vision & mission page, shared by all locale editions. */
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHead from "../../components/shared/PageHead.astro";
+import LeadImage from "../../components/shared/LeadImage.astro";
+import Cards from "../../components/shared/Cards.astro";
+import ClosingCta from "../../components/shared/ClosingCta.astro";
+import Quotes from "../../components/shared/Quotes.astro";
+import Participation from "../../components/tentang/Participation.astro";
+import { localeFromPath } from "../../lib/i18n";
+import { visiMisiCopy } from "../../data/i18n/about-data";
+
+const locale = localeFromPath(Astro.url.pathname);
+const d = visiMisiCopy[locale];
+---
+
+<PageLayout
+  locale={locale}
+  trail={d.trail}
+  title={d.title}
+  description={d.description}
+  active="tentang"
+>
+  <LeadImage
+    variant="hero"
+    src={d.lead.src}
+    alt={d.lead.alt}
+  />
+
+  <PageHead
+    title={d.head.title}
+    content={d.head.content}
+    meta={d.head.meta}
+  />
+
+  <Quotes
+    variant="Vision"
+    title={d.vision.title}
+    body={d.vision.body}
+    subTitle={d.vision.subTitle}
+  />
+
+  <Cards
+    variant="Numbered"
+    title={d.missions.title}
+    items={d.missions.items}
+  />
+
+  <Cards
+    variant="Basic"
+    title={d.values.title}
+    items={d.values.items}
+  />
+
+  <Participation
+    title={d.participation.title}
+    text={d.participation.text}
+    items={d.participation.items}
+    aside={d.participation.aside}
+  />
+
+  <ClosingCta
+    title={d.cta.title}
+    body={d.cta.body}
+    actions={d.cta.actions}
+  />
+</PageLayout>

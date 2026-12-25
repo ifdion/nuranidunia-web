@@ -1,0 +1,25 @@
+---
+/**
+ * Rail card for a kabar note: in-page anchors, back link, and the note
+ * kicker, on the DS03 paper sidebar. Title and back link use localized wording.
+ */
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+interface Props {
+  anchors: { href: string; label: string }[];
+  kicker: string;
+}
+
+const { anchors, kicker } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+---
+
+<h2>{ui.inThisNote}</h2>
+<ul>
+  {anchors.map((anchor) => <li><a href={localeHref(locale, anchor.href)}>{anchor.label}</a></li>)}
+</ul>
+<hr class="rule">
+<p><a class="text-link" href={localeHref(locale, "/kabar/")}>{ui.allNewsBack}</a></p>
+<p class="meta" style="margin-top:12px">{kicker}</p>

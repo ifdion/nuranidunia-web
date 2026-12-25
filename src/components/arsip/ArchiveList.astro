@@ -1,0 +1,70 @@
+---
+/**
+ * "Hasil" on /arsip-program/: one row per published post with level, theme,
+ * partner, year, and region; the empty-state box and example pagination.
+ * site.js filters the rows in place from the query parameters.
+ */
+import type { ArchiveRow } from "../../data/program-archive";
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+interface Props {
+  rows: ArchiveRow[];
+}
+
+const { rows } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+const listHref = localeHref(locale, "/arsip-program/");
+const programHref = localeHref(locale, "/program/");
+---
+
+<div class="ds03-archive" data-archive-list>
+  <div class="ds03-archive-head" aria-hidden="true">
+    <span>{ui.archiveLevel}</span><span>{ui.programPill}</span><span>{ui.archiveTheme}</span><span>{ui.archivePartner}</span><span>{ui.archiveYear}</span><span>{ui.archiveRegion}</span>
+  </div>
+  {
+    rows.map((row) => (
+      <article
+        class="ds03-archive-row"
+        data-level={row.level}
+        data-tema={row.categorySlug}
+        data-mitra={row.partner}
+        data-tahun={row.year}
+        data-wilayah={row.region}
+        data-place={row.post.place}
+      >
+        <span class="ds03-archive-level">{row.level}</span>
+        <div class="ds03-archive-main">
+          <h3><a href={localeHref(locale, row.href)}>{row.post.title}</a></h3>
+          <p>{row.post.excerpt}</p>
+          {row.level === "L1" && <p class="meta">{ui.archiveL1Note}</p>}
+        </div>
+        <span class="ds03-archive-cell" data-label={ui.archiveTheme}>{row.categoryName}</span>
+        <span class="ds03-archive-cell" data-label={ui.archivePartner}>{row.partner}</span>
+        <span class="ds03-archive-cell" data-label={ui.archiveYear}>{row.year}</span>
+        <span class="ds03-archive-cell" data-label={ui.archiveRegion}>{row.post.place}</span>
+      </article>
+    ))
+  }
+  <div class="ds03-state" data-archive-empty hidden>
+    <p data-archive-empty-text>{ui.archiveEmptyDefault}</p>
+    <p>
+      <a class="text-link" href={listHref} data-archive-clear>{ui.archiveClear}</a>
+      {" · "}
+      <a class="text-link" href={programHref}>{ui.archiveEmptyHint}</a>
+    </p>
+  </div>
+</div>
+<nav class="ds03-pagination" aria-label={ui.archivePaginationAria}>
+  <span class="meta">{ui.archivePerPage}</span>
+  <div class="ds03-page-controls" data-archive-pages>
+    <span class="ds03-page-step is-disabled" aria-disabled="true">{ui.prevPage}</span>
+    <a class="ds03-page-number is-current" href={localeHref(locale, "/arsip-program/?halaman=1")} aria-current="page">1</a>
+    <a class="ds03-page-number" href={localeHref(locale, "/arsip-program/?halaman=2")}>2</a>
+    <a class="ds03-page-step" href={localeHref(locale, "/arsip-program/?halaman=2")}>{ui.nextPage}</a>
+  </div>
+</nav>
+<p class="meta ds03-archive-foot">
+  {ui.archiveFoot}
+</p>

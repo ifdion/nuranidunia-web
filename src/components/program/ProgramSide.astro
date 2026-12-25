@@ -1,0 +1,46 @@
+---
+/**
+ * The paper-rail side cards on programme records: author, share, donate.
+ * Share/copy hrefs fall back to the canonical production URL without JS;
+ * site.js retargets both to the URL actually being viewed at load.
+ */
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+const shareUrl = `https://nuranidunia.or.id${Astro.url.pathname}`;
+const encodedShareUrl = encodeURIComponent(shareUrl);
+const donateHref = localeHref(locale, "/dukung/");
+---
+
+<div>
+  <hr class="rule" />
+  <h2>{ui.sideWrittenBy}</h2>
+  <div class="ds03-author">
+    <img src="/assets/img/team.jpg" alt="" />
+    <div>
+      <strong>Yayasan Nurani Dunia</strong>
+      <span>{ui.sideAuthor}</span>
+    </div>
+  </div>
+  <hr class="rule" />
+  <h2>{ui.sideShare}</h2>
+  <div class="ds03-share">
+    <button type="button" data-copy-url={shareUrl} data-copied-label={ui.sideLinkCopied} aria-label={ui.sideCopyLink}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1.5 1.5" /><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6L12.5 17.5" /></svg>
+    </button>
+    <a data-share="https://www.facebook.com/sharer/sharer.php?u=" href={`https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`} target="_blank" rel="noopener" aria-label={ui.sideShareFacebook} class="is-solid">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7z" /></svg>
+    </a>
+    <a data-share="https://www.linkedin.com/sharing/share-offsite/?url=" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`} target="_blank" rel="noopener" aria-label={ui.sideShareLinkedIn}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 10.5V17M8 7.6v.1M12 17v-3.6c0-1.2.8-2 1.9-2s1.9.8 1.9 2V17" /></svg>
+    </a>
+    <a data-share="https://twitter.com/intent/tweet?url=" href={`https://twitter.com/intent/tweet?url=${encodedShareUrl}`} target="_blank" rel="noopener" aria-label={ui.sideShareX} class="is-solid">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7.2 9.3L4.4 20h2.5l5.4-5.4L16.8 20H20l-7.5-9.7L18.9 4h-2.5l-4.8 4.9L8 4z" /></svg>
+    </a>
+  </div>
+  <hr class="rule" />
+  <h2>{ui.sideDonate}</h2>
+  <a class="home-button home-button--blue" href={donateHref}>{ui.sideSupportProgram}</a>
+</div>

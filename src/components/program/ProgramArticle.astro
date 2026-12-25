@@ -1,0 +1,76 @@
+---
+/**
+ * Article body and summary rail for a programme record, as data for Article.
+ *
+ * Records with archive text keep their own paragraphs. Records whose archive
+ * text is a single paragraph get the category's sample paragraph and gallery;
+ * every record ends with the same pull quote. This copy is sample layout, not
+ * new claims — see README.
+ */
+import type { Category, Post } from "../../data/programs";
+import { escapeHtml } from "../../lib/html";
+import { localeFromPath } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+import { getArticleQuote, getLocalizedArticleSamples } from "../../data/i18n/programs-data";
+import Article from "../shared/Article.astro";
+import type { ArticleBlock, ArticleRail } from "../shared/Article.astro";
+import ProgramSide from "./ProgramSide.astro";
+
+interface Props {
+  post: Post;
+  category: Category;
+  quote?: { text: string; source: string };
+}
+
+const { post, category, quote: quoteProp } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+const sample = getLocalizedArticleSamples(locale)[category.slug];
+const quote = quoteProp ?? getArticleQuote(locale);
+const categoryHref = `/program/${category.slug}/`;
+
+const hasArchiveText = post.paragraphs.length > 0;
+const showSampleParagraph = Boolean(sample) && post.paragraphs.length < 2;
+
+const body: ArticleBlock[] = [
+  { kind: "heading", text: ui.doneHeading },
+  ...(hasArchiveText
+    ? post.paragraphs.map((text): ArticleBlock => ({ kind: "paragraph", text }))
+    : []),
+  ...(!hasArchiveText && !sample
+    ? [
+        {
+          kind: "meta",
+          text: ui.noNarrative,
+        } as const,
+      ]
+    : []),
+  ...(sample && showSampleParagraph
+    ? [{ kind: "paragraph", text: sample.paragraph } as const]
+    : []),
+  ...(sample
+    ? [{ kind: "gallery", figures: sample.gallery } as const]
+    : []),
+  { kind: "quote", text: quote.text, source: quote.source },
+];
+
+const rail: ArticleRail = {
+  kind: "summary",
+  title: ui.summaryTitle,
+  facts: [
+    { term: ui.termCategory, detail: `<a href="${categoryHref}">${escapeHtml(category.name)}</a>` },
+    { term: ui.termPlace, detail: escapeHtml(post.place) },
+    { term: ui.termPublished, detail: escapeHtml(post.date) },
+    { term: ui.termSampleCell, detail: escapeHtml(category.code) },
+  ],
+  note: ui.summaryNote,
+  links: [
+    { href: categoryHref, label: ui.allCategoryPrograms },
+    { href: "/laporan/", label: ui.reportsLink },
+  ],
+};
+---
+
+<Article body={body} rail={rail}>
+  <ProgramSide slot="side" />
+</Article>

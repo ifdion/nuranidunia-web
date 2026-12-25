@@ -1,0 +1,29 @@
+---
+/**
+ * List of programme record cards, or the published empty-state note.
+ */
+import type { Post } from "../../data/programs";
+import ProgramCard from "./ProgramCard.astro";
+import { localeFromPath } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+---
+
+{
+  posts.length > 0 ? (
+    <div class="program-list">
+      {posts.map((post) => (
+        <ProgramCard post={post} />
+      ))}
+    </div>
+  ) : (
+    <p class="program-empty">{ui.emptyProgramList}</p>
+  )
+}

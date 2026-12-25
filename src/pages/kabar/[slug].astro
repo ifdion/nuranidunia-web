@@ -1,0 +1,91 @@
+---
+/** One template for the three kabar notes, shared by all locale editions. */
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHead from "../../components/shared/PageHead.astro";
+import LeadImage from "../../components/shared/LeadImage.astro";
+import Article from "../../components/shared/Article.astro";
+import type { ArticleRail } from "../../components/shared/Article.astro";
+import ClosingCta from "../../components/shared/ClosingCta.astro";
+import Links from "../../components/shared/Links.astro";
+import { notes as baseNotes } from "../../data/kabar";
+import { localeFromPath } from "../../lib/i18n";
+import { escapeHtml } from "../../lib/html";
+import { linkPages } from "../../lib/links";
+import { getLocalizedCategories } from "../../data/i18n/programs-data";
+import { fillUi } from "../../data/i18n/ui";
+import { getLocalizedNotes, kabarNoteUi } from "../../data/i18n/pages-data";
+
+export function getStaticPaths() {
+  return baseNotes.map((note) => ({
+    params: { slug: note.slug },
+  }));
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const slug = Astro.params.slug ?? "";
+const notes = getLocalizedNotes(locale);
+const note = notes.find((item) => item.slug === slug) ?? notes[0];
+const category = getLocalizedCategories(locale).find((item) => item.slug === note.categorySlug) ?? getLocalizedCategories(locale)[0];
+const categoryHref = `/program/${note.categorySlug}/`;
+const ui = kabarNoteUi[locale];
+const labels = {
+  id: { home: "Beranda", kabar: "Kabar" },
+  en: { home: "Home", kabar: "News" },
+  es: { home: "Inicio", kabar: "Noticias" },
+  zh: { home: "首页", kabar: "新闻" },
+}[locale];
+
+const rail: ArticleRail = { kind: "note", kicker: note.kicker, anchors: note.anchors };
+const related = notes.filter((other) => other.slug !== note.slug);
+---
+
+<PageLayout
+  locale={locale}
+  trail={[
+    { href: "/", label: labels.home },
+    { href: "/kabar/", label: labels.kabar },
+    { label: note.title },
+  ]}
+  title={`${note.title} — Yayasan Nurani Dunia`}
+  description={fillUi(ui.description, { title: note.title })}
+  active="kabar"
+>
+  <LeadImage variant="hero" src={note.lead.src} alt={note.lead.alt} />
+
+  <PageHead
+    pills={note.kicker.split(" · ")}
+    title={note.title}
+    content={[note.deck]}
+    meta={[
+      { term: ui.termPublished, detail: `<time datetime="${note.date}">${note.dateLabel}</time>` },
+      { term: ui.termAuthor, detail: ui.author },
+      { term: ui.termProgram, detail: `<a href="${categoryHref}">${escapeHtml(category.name)}</a>` },
+      { term: ui.termPlace, detail: `<a href="/wilayah/">${escapeHtml(ui.placeName)}</a>` },
+    ]}
+  />
+
+  <Article body={note.body} rail={rail} />
+
+  <ClosingCta
+    title={ui.ctaTitle}
+    body={ui.ctaBody}
+    actions={[
+      { href: `${categoryHref}${note.slug}/`, label: ui.readRecord },
+      { href: categoryHref, label: fillUi(ui.viewCategory, { category: category.name }) },
+      { href: "/wilayah/", label: ui.viewPlaces },
+    ]}
+  />
+
+  <Links
+    variant="Pages"
+    paper
+    title={ui.relatedTitle}
+    foot={ui.relatedFoot}
+    items={linkPages(related.map((other) => ({
+      href: `/kabar/${other.slug}/`,
+      title: other.title,
+      description: other.deck,
+    })))}
+  />
+
+</PageLayout>

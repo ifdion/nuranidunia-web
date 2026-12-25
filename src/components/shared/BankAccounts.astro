@@ -1,0 +1,35 @@
+---
+/**
+ * Official bank accounts: one card per bank with rupiah, dollar, SWIFT, and
+ * account holder.
+ */
+import type { Bank } from "../../lib/types";
+import { localeFromPath } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+export type { Bank };
+
+interface Props {
+  banks: Bank[];
+}
+
+const { banks } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+---
+
+<div class="banks">
+  {
+    banks.map((bank) => (
+      <article class="bank">
+        <div class="bank-head"><h3>{bank.name}</h3></div>
+        <dl>
+          <div><dt>{ui.bankRupiah}</dt><dd>{bank.rupiah}</dd></div>
+          <div><dt>{ui.bankUsd}</dt><dd>{bank.dolar}</dd></div>
+          <div><dt>SWIFT</dt><dd>{bank.swift}</dd></div>
+          <div><dt>{ui.bankHolder}</dt><dd>{bank.holder}</dd></div>
+        </dl>
+      </article>
+    ))
+  }
+</div>

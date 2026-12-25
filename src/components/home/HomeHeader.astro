@@ -1,0 +1,70 @@
+---
+import LanguagePicker from "../LanguagePicker.astro";
+import { getHomeCopy, type HomeCopy } from "../../data/home-i18n";
+import { localeFromPath, localeHref, localizedPath, type Locale } from "../../lib/i18n";
+
+interface Props {
+  /** "interior" floats the pill over the page hero with serif links. */
+  variant?: "home" | "interior";
+  active?: string;
+  /** Site language for the current page. */
+  locale?: Locale;
+  copy?: HomeCopy;
+}
+
+const detected = localeFromPath(Astro.url.pathname);
+const { variant = "home", active, locale = detected, copy: copyProp } = Astro.props;
+const copy = copyProp ?? getHomeCopy(locale);
+const links = copy.nav.links;
+
+const activeHref: Record<string, string> = {
+  tentang: "/tentang/",
+  program: "/program/",
+  kabar: "/kabar/",
+  laporan: "/kabar/",
+  wilayah: "/wilayah/",
+  mitra: "/mitra/",
+};
+const current = active ? activeHref[active] : variant === "home" ? localizedPath(locale, "/") : undefined;
+---
+
+<header class:list={["home-head", variant === "interior" && "home-head--interior"]}>
+  <div class="home-nav">
+    <a class="home-brand" href={localizedPath(locale, "/")} aria-label={copy.nav.brandAria}>
+      <img src="/assets/img/logo.png" alt="Nurani Dunia" width="978" height="421" />
+    </a>
+
+    <button
+      class="menu-toggle home-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-open-label={copy.nav.menuLabel}
+      data-menu-close-label={copy.nav.menuCloseLabel}
+    >{copy.nav.menuLabel}</button>
+
+    <nav class="home-links" id="site-menu" aria-label={copy.nav.navAria} data-open="false">
+      {links.map((link) => {
+        const canonical = link.href === localizedPath(locale, "/") ? "/" : link.href;
+        return (
+          <a href={localeHref(locale, link.href)} aria-current={canonical === current || link.href === current ? "page" : undefined}>
+            {link.label}
+            {link.dropdown && (
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg>
+            )}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="home-nav-tools">
+      {variant === "home" && (
+        <button class="search-open home-search" type="button" aria-haspopup="dialog" aria-label={copy.nav.searchAria}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4.5 4.5" /></svg>
+        </button>
+      )}
+      <a class="home-donate" href={localeHref(locale, "/dukung/")}>{copy.nav.donate}</a>
+      <LanguagePicker class="home-lang" locale={locale} copy={copy} translated={variant === "home" || variant === "interior"} />
+    </div>
+  </div>
+</header>

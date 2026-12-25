@@ -1,0 +1,77 @@
+---
+/**
+ * DS03 content band: paper or white full-bleed section with an uppercase
+ * serif title over a hairline rule, an optional outline action on the right,
+ * the block body, and an optional two-part mono source note.
+ */
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+/** Section chrome shared by the specialised *Section wrappers. */
+export type SectionChrome = {
+  title: string;
+  side?: string;
+  foot?: [string, string];
+  variant?: "paper";
+  id?: string;
+  brush?: boolean;
+};
+
+interface Props {
+  title: string;
+  side?: string;
+  moreHref?: string;
+  moreLabel?: string;
+  /** "paper" switches the band to the grey-green field. */
+  variant?: "paper";
+  id?: string;
+  foot?: [string, string];
+  /** Cyan brush rule above the band head (DS03 interior). */
+  brush?: boolean;
+}
+
+const {
+  title,
+  side,
+  moreHref,
+  moreLabel,
+  variant,
+  id,
+  foot,
+  brush,
+} = Astro.props;
+const paper = variant === "paper";
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+---
+
+<section
+  class:list={["ds03-band", "ds03-bleed", paper && "ds03-band--paper"]}
+  id={id}
+  aria-label={title}
+>
+  <div class="wrap">
+    {brush && <hr class="ds03-brush" />}
+    <header class="ds03-band-head">
+      <h2 class="ds03-title">{title}</h2>
+      {side && <span class="ds03-band-side">{side}</span>}
+      {moreHref && (
+        <a class="home-button home-button--outline" href={localeHref(locale, moreHref)}>
+          {moreLabel ?? ui.seeAll}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </a>
+      )}
+    </header>
+    <div class="ds03-band-body">
+      <slot />
+    </div>
+    {
+      foot && (
+        <div class="ds03-band-foot">
+          <span>{foot[0]}</span>
+          <span>{foot[1]}</span>
+        </div>
+      )
+    }
+  </div>
+</section>

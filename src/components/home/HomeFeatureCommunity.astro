@@ -1,0 +1,56 @@
+---
+/** Community enterprise spotlight with a small, keyboard-operable image viewer. */
+import { getHomeCopy, type HomeCopy, type Locale } from "../../data/home-i18n";
+import { localeHref } from "../../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+  copy?: HomeCopy;
+}
+
+const { locale = "id", copy: copyProp } = Astro.props;
+const feature = (copyProp ?? getHomeCopy(locale)).feature;
+const features = feature.items;
+---
+
+<section class="home-feature wrap feature:community" aria-labelledby="feature-title">
+  <header class="home-feature-head">
+    <div class="home-heading-with-tag">
+      <h2 id="feature-title">{feature.title}</h2>
+      <span class="home-tag">{feature.tag}</span>
+    </div>
+    <p>{feature.intro}</p>
+  </header>
+
+  <div class="home-feature-grid">
+    <div class="home-feature-copy">
+      <h3>{feature.heading}</h3>
+      <p>{feature.body}</p>
+      <dl class="home-feature-facts">
+        {feature.facts.map((fact) => (
+          <div><dt>{fact.term}</dt><dd>{fact.detail}</dd></div>
+        ))}
+      </dl>
+      <div class="home-feature-actions">
+        <a class="home-button home-button--blue" href={localeHref(locale, "/program/pemberdayaan-masyarakat/")}>
+          {feature.cta}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </a>
+        <div class="home-feature-controls">
+          <button class="home-circle-button home-feature-prev" type="button" aria-label={feature.prevAria}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+          <button class="home-circle-button home-feature-next" type="button" aria-label={feature.nextAria}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+          <span class="home-feature-count" aria-live="polite">1/{features.length}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-feature-viewer" data-feature-viewer>
+      {features.map((item, index) => (
+        <figure data-feature-slide hidden={index !== 0}>
+          <img src={item.image} alt={item.alt} loading={index === 0 ? "eager" : "lazy"} />
+          <figcaption>{item.caption}<span>{feature.credit}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,254 @@
+---
+/**
+ * Shared section chrome and one item contract across all card layouts.
+ * Existing primitives keep homepage and interior rendering consistent.
+ */
+import Section from "./Section.astro";
+import type { SectionChrome } from "./Section.astro";
+import Principles from "./Principles.astro";
+import Steps from "./Steps.astro";
+import PartnerLogos from "./PartnerLogos.astro";
+import FigureGrid from "./FigureGrid.astro";
+import { localeFromPath, localeHref } from "../../lib/i18n";
+import { fillUi, getUi } from "../../data/i18n/ui";
+import { getHomeCopy } from "../../data/home-i18n";
+import type { CardItem } from "../../lib/types";
+
+export type { CardItem };
+
+interface Props extends Pick<SectionChrome, "title" | "foot"> {
+  subTitle?: string;
+  variant: "Basic" | "Numbered" | "RoleGrid" | "Steps" | "Images" | "Figures" | "History" | "SubPrograms" | "ProgramStack" | "Levels" | "Numbers" | "PartnerWall" | "Timeline";
+  items: CardItem[];
+  shape?: "streams" | "ladder";
+  columns?: 4;
+  /** ProgramStack / PartnerWall: label for the section's "more" link. */
+  moreLabel?: string;
+  /** ProgramStack / PartnerWall: destination of the section's "more" link; defaults to /program/ or /mitra/. */
+  moreHref?: string;
+  /** Levels: tag pill above the heading. */
+  tag?: string;
+  /** Levels / Numbers / PartnerWall / Timeline: intro paragraph below the heading. */
+  intro?: string;
+  /** Levels: numbered badge template, e.g. "Level {n}". */
+  levelLabel?: string;
+  /** Numbers / Timeline: CTA button label; omit to hide the button. */
+  ctaLabel?: string;
+  /** Numbers / Timeline: CTA destination; defaults to /laporan/ or /tentang/sejarah/. */
+  ctaHref?: string;
+  /** Numbers: trusted HTML source note. */
+  source?: string;
+  /** PartnerWall: category labels under the logo grid. */
+  categories?: string[];
+  /** PartnerWall: alt template for partner logos, e.g. "Logo {name}". */
+  logoAlt?: string;
+}
+
+const props = Astro.props;
+const { title, subTitle, foot, items } = props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+const moreLabel = props.moreLabel ?? (props.variant === "PartnerWall" ? getHomeCopy(locale).partners.allCta : "Lihat semua program");
+
+const art: Record<string, string> = {
+  "01": '<ellipse cx="70" cy="50" rx="9" ry="11"/><path d="M70 61c-6 15-8 29-4 41M66 102l-6 38M66 102l8 36M68 72l24 18M70 80l24 18"/><ellipse cx="150" cy="50" rx="9" ry="11"/><path d="M150 61c6 15 8 29 4 41M154 102l6 38M154 102l-8 36M152 72l-24 18M150 80l-24 18"/><path d="M92 90h36v30H92zM92 98h36M40 148h34M146 150h44M170 128l16-14 16 14z"/>',
+  "02": '<circle cx="128" cy="88" r="46"/><path d="M82 88h92M128 42c21 24 21 68 0 92M128 42c-21 24-21 68 0 92M104 134l-10 16M152 134l10 16M84 150h88"/><ellipse cx="46" cy="58" rx="8" ry="10"/><path d="M46 68c-4 14-4 28 0 40M46 108l-6 36M46 108l8 34M48 78l34-8M46 86l14 10M28 148h40"/>',
+  "03": '<path d="M120 62c-22-15-48-18-78-12v105c30-6 56-2 78 13 22-15 48-19 78-13V50c-30-6-56-3-78 12v106ZM63 76c15-1 28 2 39 8M63 98c15-1 28 2 39 8M139 84c11-6 24-9 39-8M139 106c11-6 24-9 39-8"/><ellipse cx="176" cy="34" rx="8" ry="10"/><path d="M164 46c8-6 16-6 24 0M172 44l-16 16M182 44l-14 18"/>',
+  "04": '<path d="M120 174V93M120 122c-41 0-62-21-62-62 41 0 62 21 62 62ZM120 98c0-43 21-64 64-64 0 43-21 64-64 64ZM65 174h110M85 190h70"/><ellipse cx="192" cy="62" rx="8" ry="10"/><path d="M192 72c4 14 2 26-4 36M188 108l6 32-16 2M188 108l-14 18 4 16M190 82l-34 14M160 146h44"/><path d="M136 92h20v16h-20zM136 96l-14-6M118 96v6M112 94v6"/>',
+  "05": '<path d="M40 160h176M82 160V58h24v102M76 58h36V40H76zM106 70h50c22 0 29 11 29 29v15M156 70v35h29M180 110v8M186 108v8M172 124h24l-4 18h-16z"/><ellipse cx="52" cy="42" rx="8" ry="10"/><path d="M52 52c-4 16-2 30 4 42M56 94l-6 44M56 94l8 42M54 62l52 10M56 70l52 10"/><ellipse cx="212" cy="92" rx="7" ry="9"/><path d="M212 101c2 10 2 20-2 28M210 129l-4 28M210 129l8 26M210 108l-14 12"/>',
+  "06": '<path d="M60 60l40-30 40 30M70 52v40h60V52M92 92V70h16v22M160 30l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/><ellipse cx="120" cy="116" rx="8" ry="10"/><path d="M120 126c-4 12-4 22 0 32M120 158l-8 28M120 158l8 26M118 130l-22-34M122 130l22-34M60 190h120"/>',
+};
+---
+
+{props.variant === "Levels" ? (
+  <section class="home-levels engagement:type-and-nature" id="program" aria-labelledby="levels-title">
+    <div class="wrap">
+      <header class="home-levels-head">
+        <div class="home-heading-with-tag">
+          <h2 id="levels-title">{title}</h2>
+          {props.tag && <span class="home-tag">{props.tag}</span>}
+        </div>
+        {props.intro && <p>{props.intro}</p>}
+        <span class="home-heading-rule" aria-hidden="true"></span>
+      </header>
+
+      <ol class="home-level-list">
+        {items.map((item, index) => {
+          const label = (props.levelLabel ?? "Level {n}").replace("{n}", String(index + 1));
+          return (
+            <li class="home-level">
+              <span class="home-level-number" aria-label={label}>{label}</span>
+              <div class="home-level-head">
+                <h3>{item.title}</h3>
+                {item.subTitle && <span class="home-level-meta">{item.subTitle}</span>}
+                {item.role && <span class="home-level-role">{item.role}</span>}
+              </div>
+              {item.body && <div class="home-level-copy" set:html={item.body} />}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+) : props.variant === "ProgramStack" ? (
+  <section class="home-programs" aria-labelledby="programs-title">
+    <div class="wrap">
+      <h2 id="programs-title">{title}</h2>
+      <ol class="home-program-stage">
+        {items.map((item, index) => (
+          <li class="home-program-sheet">
+            <a href={localeHref(locale, item.href ?? "/program/")}>
+              <span class="home-program-art" aria-hidden="true">
+                <svg viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={art[item.subTitle ?? String(index + 1).padStart(2, "0")] ?? art["01"]} />
+              </span>
+              <span class="home-program-caption"><span>{index + 1}</span><strong>{item.title}</strong></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <a class="home-program-all" href={localeHref(locale, props.moreHref ?? "/program/")}>{moreLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+    </div>
+  </section>
+) : props.variant === "Numbers" ? (
+  <section class="home-figures wrap numbers:compact" id="laporan" aria-labelledby="figures-title">
+    <div class="home-figures-intro">
+      <h2 id="figures-title">{title}</h2>
+      {props.intro && <p>{props.intro}</p>}
+      {props.ctaLabel && (
+        <a class="home-button home-button--outline" href={localeHref(locale, props.ctaHref ?? "/laporan/")}>
+          {props.ctaLabel}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </a>
+      )}
+      {props.source && <div class="home-figures-source" set:html={props.source} />}
+    </div>
+    <div class="home-figure-grid">
+      {items.map((item) => (
+        <article class="home-figure">
+          <strong>{item.title}</strong>
+          <h3>{item.subTitle}</h3>
+          <span>{item.body}</span>
+        </article>
+      ))}
+    </div>
+  </section>
+) : props.variant === "Timeline" ? (
+  <section class="home-history timeline:compact" aria-labelledby="history-title">
+    <div class="wrap home-history-inner">
+      <header>
+        <h2 id="history-title">{title}</h2>
+        {props.intro && <p>{props.intro}</p>}
+      </header>
+
+      <ol class="home-history-list">
+        {items.map((milestone) => (
+          <li class="home-milestone">
+            <time class="home-milestone-year" datetime={milestone.subTitle}>{milestone.subTitle}</time>
+            <h3>{milestone.title}</h3>
+            {milestone.body && <p set:html={milestone.body} />}
+          </li>
+        ))}
+      </ol>
+
+      {props.ctaLabel && (
+        <a class="home-button home-button--white home-history-cta" href={localeHref(locale, props.ctaHref ?? "/tentang/sejarah/")}>{props.ctaLabel}</a>
+      )}
+    </div>
+  </section>
+) : props.variant === "PartnerWall" ? (
+  <section class="home-partners mitra:compact" id="mitra" aria-labelledby="partners-title">
+    <div class="wrap">
+      <header class="home-partners-head">
+        <h2 id="partners-title">{title}</h2>
+        {props.intro && <p>{props.intro}</p>}
+      </header>
+      <div class="home-partner-wall">
+        {items.map((partner) => (
+          <div class="home-partner">
+            {partner.file ? (
+              <img
+                src={`/assets/img/partners/${partner.file}`}
+                alt={partner.alt ?? fillUi(props.logoAlt ?? ui.partnerLogoAlt, { name: partner.title })}
+              />
+            ) : (
+              <span>{partner.title}</span>
+            )}
+          </div>
+        ))}
+      </div>
+      {props.categories && props.categories.length > 0 && (
+        <div class="home-partner-categories">{props.categories.map((category) => <span>{category}</span>)}</div>
+      )}
+      <a class="home-button home-button--outline home-partner-button" href={localeHref(locale, props.moreHref ?? "/mitra/")}>
+        {moreLabel}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+      </a>
+    </div>
+  </section>
+) : (
+<Section title={title} side={subTitle} foot={foot}>
+  {props.variant === "Basic" && (
+    <Principles items={items.map((item) => ({ title: item.title, body: item.body ?? "" }))} />
+  )}
+  {props.variant === "Numbered" && (
+    <div class="mission-list">
+      {items.map((item, index) => (
+        <div class="mission"><span class="n">{String(index + 1).padStart(2, "0")}</span><p>{item.title}</p></div>
+      ))}
+    </div>
+  )}
+  {props.variant === "RoleGrid" && (
+    <div class="roles">
+      {items.map((item) => (
+        <article class="role">
+          <div><h3>{item.title}</h3>{item.subTitle && <span class="en">{item.subTitle}</span>}</div>
+          <div>{item.body && <p>{item.body}</p>}</div>
+        </article>
+      ))}
+    </div>
+  )}
+  {props.variant === "Steps" && (
+    <Steps
+      items={items.map((item) => ({ title: item.title, body: item.body ?? "" }))}
+      variant={props.shape}
+      columns={props.columns}
+    />
+  )}
+  {props.variant === "Images" && (
+    <div class="partners-list">
+      <PartnerLogos items={items.map((item) => ({ name: item.title, file: item.file }))} />
+    </div>
+  )}
+  {props.variant === "Figures" && (
+    <FigureGrid items={items.map((item) => ({
+      value: item.title,
+      label: item.subTitle ?? "",
+      type: item.body,
+    }))} />
+  )}
+  {props.variant === "History" && (
+    <div class="history">
+      {items.map((item) => (
+        <article class:list={["hist-entry", !item.file && "noimg"]}>
+          <span class="year">{item.subTitle}</span>
+          <div><h3>{item.title}</h3>{item.body && <p set:html={item.body} />}</div>
+          {item.file && (
+            <figure><img src={item.file} alt={item.alt ?? item.title} decoding="sync" /></figure>
+          )}
+        </article>
+      ))}
+    </div>
+  )}
+  {props.variant === "SubPrograms" && (
+    <ol class="subprogram-rail">
+      {items.map((item, index) => (
+        <li class="subprogram">
+          <span class="subprogram-n" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{item.title}</h3>
+          {item.body && <p>{item.body}</p>}
+        </li>
+      ))}
+    </ol>
+  )}
+</Section>
+)}

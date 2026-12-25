@@ -1,0 +1,112 @@
+---
+/**
+ * One record per published WordPress post (26 posts across the six programme
+ * categories), for all locale editions.
+ */
+import PageLayout from "../../../../layouts/PageLayout.astro";
+import PageHead from "../../../../components/shared/PageHead.astro";
+import ProgramArticle from "../../../../components/program/ProgramArticle.astro";
+import MapSection from "../../../../components/shared/MapSection.astro";
+import ClosingCta from "../../../../components/shared/ClosingCta.astro";
+import Cards from "../../../../components/shared/Cards.astro";
+import Links from "../../../../components/shared/Links.astro";
+import { posts as basePosts } from "../../../../data/programs";
+import { localeFromPath } from "../../../../lib/i18n";
+import { escapeHtml } from "../../../../lib/html";
+import { linkPages } from "../../../../lib/links";
+import { mapLocationContent } from "../../../../lib/map-content";
+import { placeCoords, placeRegion, placePages } from "../../../../data/places";
+import { getUi } from "../../../../data/i18n/ui";
+import {
+  getLocalizedCategories,
+  getLocalizedOtherPrograms,
+  getLocalizedPosts,
+  getLocalizedSubPrograms,
+  programRecordUi,
+} from "../../../../data/i18n/programs-data";
+
+export function getStaticPaths() {
+  return ["en", "es", "zh"].flatMap((locale) =>
+    basePosts.map((post) => ({ params: { locale, kategori: post.category, slug: post.slug } })),
+  );
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const slug = Astro.params.slug ?? "";
+const post = getLocalizedPosts(locale).find((item) => item.slug === slug) ?? getLocalizedPosts(locale)[0];
+const categories = getLocalizedCategories(locale);
+const category = categories.find((item) => item.slug === post.category) ?? categories[0];
+const ui = programRecordUi[locale];
+const pageUi = getUi(locale);
+const others = getLocalizedOtherPrograms(locale, post);
+const place = post.place;
+const point = placeCoords[place];
+const region = placeRegion[place];
+const placeHref = placePages[place];
+const subPrograms = getLocalizedSubPrograms(locale);
+const breadcrumbLabels = {
+  id: { home: "Beranda", program: "Program" },
+  en: { home: "Home", program: "Programmes" },
+  es: { home: "Inicio", program: "Programas" },
+  zh: { home: "首页", program: "项目" },
+}[locale];
+---
+
+<PageLayout
+  locale={locale}
+  trail={[
+    { href: "/", label: breadcrumbLabels.home },
+    { href: "/program/", label: breadcrumbLabels.program },
+    { href: `/program/${category.slug}/`, label: category.name },
+    { label: post.title },
+  ]}
+  title={`${post.title} — ${category.name} — Yayasan Nurani Dunia`}
+  description={`${post.title} (${category.name}).`}
+  active="program"
+>
+    <PageHead
+      leadImage={{ src: `/assets/img/${post.image}`, alt: post.alt }}
+      pills={[pageUi.programPill, category.name]}
+      title={post.title}
+      content={[escapeHtml(post.excerpt)]}
+      meta={[
+        { term: pageUi.termCategory, detail: `<a href="/program/${category.slug}/">${escapeHtml(category.name)}</a>` },
+        { term: pageUi.termPlace, detail: escapeHtml(post.place) },
+        { term: pageUi.termPublished, detail: `<time datetime="${post.iso}">${escapeHtml(post.date)}</time>` },
+        { term: pageUi.termSampleCell, detail: category.code },
+      ]}
+    />
+    <ProgramArticle post={post} category={category} />
+    <MapSection
+      title={ui.mapTitle}
+      subTitle={ui.mapSubTitle}
+      brush
+      focus={point ? { name: place, x: point.x, y: point.y } : null}
+      content={mapLocationContent(locale, { name: place, href: placeHref, national: region === "Nasional", program: true })}
+    />
+    <Cards
+      variant="SubPrograms"
+      title={ui.subProgramsTitle}
+      subTitle={ui.subProgramsSubTitle}
+      items={subPrograms[category.slug] ?? []}
+    />
+    <ClosingCta
+      title={ui.ctaTitle}
+      body={ui.ctaBody}
+      actions={[
+        { href: "/dukung/", label: ui.ctaPrimary },
+        { href: "/dukung/", label: ui.ctaSecondary },
+      ]}
+    />
+    {others.length > 0 && (
+      <Links
+        variant="Pages"
+        title={ui.otherProgramsTitle}
+        items={linkPages(others.map((other) => ({
+          href: `/program/${other.category}/${other.slug}/`,
+          title: other.title,
+          description: escapeHtml(other.excerpt),
+        })))}
+      />
+    )}
+</PageLayout>

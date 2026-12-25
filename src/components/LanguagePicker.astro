@@ -1,0 +1,89 @@
+---
+import { getHomeCopy, type HomeCopy } from "../data/home-i18n";
+import {
+  localeFromPath,
+  localizedPath,
+  localeLabels,
+  locales,
+  stripLocale,
+  type Locale,
+} from "../lib/i18n";
+
+interface Props {
+  class?: string;
+  /** Current site language. */
+  locale?: Locale;
+  /** True on content pages that have editions in every language. */
+  translated?: boolean;
+  copy?: HomeCopy;
+}
+
+const detected = localeFromPath(Astro.url.pathname);
+const { class: className, locale = detected, translated = true, copy: copyProp } = Astro.props;
+const copy = copyProp ?? getHomeCopy(locale);
+const canonicalPath = stripLocale(Astro.url.pathname);
+const hrefFor = (item: Locale) => localizedPath(item, canonicalPath);
+---
+
+<span class:list={["language-picker", className]}>
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+    <circle cx="12" cy="12" r="9" />
+    <ellipse cx="12" cy="12" rx="4" ry="9" />
+    <path d="M3 12h18" />
+  </svg>
+  {translated ? (
+    <select
+      aria-label={copy.language.aria}
+      name="language"
+      title={copy.language.availableTitle}
+      data-language-select
+    >
+      {locales.map((item) => (
+        <option value={hrefFor(item)} selected={item === locale}>
+          {localeLabels[item]}
+        </option>
+      ))}
+    </select>
+  ) : (
+    <select
+      aria-label="Pilih bahasa"
+      name="language"
+      title="Terjemahan belum tersedia"
+      data-language-select
+    >
+      <option value="" selected>Bahasa Indonesia</option>
+      <option value="" disabled>English — belum tersedia</option>
+      <option value="" disabled>Español — belum tersedia</option>
+      <option value="" disabled>中文 — belum tersedia</option>
+    </select>
+  )}
+</span>
+
+<style>
+  .language-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+  }
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .language-picker:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>

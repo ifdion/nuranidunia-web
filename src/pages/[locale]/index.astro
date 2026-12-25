@@ -1,0 +1,80 @@
+---
+/** Homepage for every locale edition (en/es/zh under /[locale]/). */
+import HomeLayout from "../../layouts/HomeLayout.astro";
+import ProgramsSection from "../../components/shared/ProgramsSection.astro";
+import NewsSection from "../../components/kabar/NewsSection.astro";
+import Cards from "../../components/shared/Cards.astro";
+import Links from "../../components/shared/Links.astro";
+import { getHomeCopy, homeNewsItems, homeProgramItems, homeLevelItems, homeFigureItems, homePartnerItems, homeTimelineItems, homePublicationItems } from "../../data/home-i18n";
+import HomeFeatureCommunity from "../../components/home/HomeFeatureCommunity.astro";
+import MapSection from "../../components/shared/MapSection.astro";
+import SupportAccounts from "../../components/shared/SupportAccounts.astro";
+
+export function getStaticPaths() {
+  return ["en", "es", "zh"].map((locale) => ({ params: { locale } }));
+}
+
+import type { Locale } from "../../lib/i18n";
+const locale = Astro.params.locale as Locale;
+const home = getHomeCopy(locale);
+---
+
+<HomeLayout locale={locale}>
+  <ProgramsSection variant="Hero" locale={locale} copy={home} />
+  <NewsSection
+    variant="compact"
+    title={home.news.title}
+    moreLabel={home.news.allCta}
+    items={homeNewsItems(home)}
+  />
+  <Cards
+    variant="Levels"
+    title={home.levels.title}
+    tag={home.levels.tag}
+    intro={home.levels.intro}
+    levelLabel={home.levels.levelLabel}
+    items={homeLevelItems(home)}
+  />
+  <Cards
+    variant="ProgramStack"
+    title={home.programs.title}
+    moreLabel={home.programs.all}
+    items={homeProgramItems(home)}
+  />
+  <HomeFeatureCommunity locale={locale} />
+  <Cards
+    variant="Timeline"
+    title={home.timeline.title}
+    intro={home.timeline.intro}
+    ctaLabel={home.timeline.cta}
+    items={homeTimelineItems(home)}
+  />
+  <Cards
+    variant="Numbers"
+    title={home.figures.title}
+    intro={home.figures.intro}
+    ctaLabel={home.figures.cta}
+    source={home.figures.source}
+    items={homeFigureItems(home)}
+  />
+  <Cards
+    variant="PartnerWall"
+    title={home.partners.title}
+    intro={home.partners.intro}
+    categories={home.partners.categories}
+    logoAlt={home.partners.logoAlt}
+    moreLabel={home.partners.allCta}
+    items={homePartnerItems(home)}
+  />
+  <MapSection variant="Overview" locale={locale} copy={home} />
+  <Links
+    variant="Compact"
+    title={home.publications.title}
+    moreLabel={home.publications.allCta}
+    detailLabel={home.publications.detail}
+    downloadLabel={home.publications.download}
+    archiveNote={home.publications.archiveNote}
+    items={homePublicationItems(home)}
+  />
+  <SupportAccounts variant="Compact" locale={locale} copy={home} />
+</HomeLayout>

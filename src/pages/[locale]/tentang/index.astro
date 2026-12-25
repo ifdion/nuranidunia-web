@@ -1,0 +1,68 @@
+---
+export function getStaticPaths() {
+  return ["en", "es", "zh"].map((locale) => ({ params: { locale } }));
+}
+/**
+ * About hub, shared by all locale editions.
+ */
+import PageLayout from "../../../layouts/PageLayout.astro";
+import PageHead from "../../../components/shared/PageHead.astro";
+import LeadImage from "../../../components/shared/LeadImage.astro";
+import ProseRail from "../../../components/shared/ProseRail.astro";
+import Links from "../../../components/shared/Links.astro";
+import Quotes from "../../../components/shared/Quotes.astro";
+import Cards from "../../../components/shared/Cards.astro";
+import ClosingCta from "../../../components/shared/ClosingCta.astro";
+import { linkPages } from "../../../lib/links";
+import { localeFromPath } from "../../../lib/i18n";
+import { aboutPageCopy } from "../../../data/i18n/about-data";
+
+const locale = localeFromPath(Astro.url.pathname);
+const d = aboutPageCopy[locale];
+---
+
+<PageLayout
+  locale={locale}
+  trail={d.trail}
+  title={d.title}
+  description={d.description}
+  active="tentang"
+>
+  <LeadImage
+    variant="hero"
+    src={d.lead.src}
+    alt={d.lead.alt}
+  />
+
+  <PageHead
+    title={d.head.title}
+    content={d.head.content}
+    meta={d.head.meta}
+  />
+
+  <ProseRail
+    prose={d.prose.prose}
+    rail={d.prose.rail}
+  />
+
+  <Links
+    variant="Pages"
+    title={d.links.title}
+    subTitle={d.links.subTitle}
+    items={linkPages(d.links.items)}
+  />
+
+  <Quotes variant="Pullquote" body={d.quote.text} subTitle={d.quote.source} />
+
+  <Cards
+    variant="Basic"
+    title={d.cards.title}
+    items={d.cards.items}
+  />
+
+  <ClosingCta
+    title={d.cta.title}
+    body={d.cta.body}
+    actions={d.cta.actions}
+  />
+</PageLayout>

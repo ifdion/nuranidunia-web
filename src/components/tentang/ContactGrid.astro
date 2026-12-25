@@ -1,0 +1,79 @@
+---
+/**
+ * Contact page grid: official contact details beside the mailto form.
+ * Form behaviour (validation + mailto) lives in src/scripts/site.js and keys
+ * off the ids kept here. Localized validation messages travel in data-i18n.
+ */
+import type { ContactGridContent } from "../../lib/types";
+import { localeFromPath, localizeHtml } from "../../lib/i18n";
+import { getUi } from "../../data/i18n/ui";
+
+interface Props extends ContactGridContent {}
+
+const { details, form } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = getUi(locale);
+---
+
+<div class="contact-grid">
+  <section class="section-detail" aria-labelledby="detail-title">
+    <h2 class="label" id="detail-title" style="color:var(--muted)">{details.title}</h2>
+    <dl class="contact-list">
+      {details.items.map((item) => (
+        <div class="contact-item">
+          <dt>{item.term}</dt>
+          <dd set:html={localizeHtml(locale, item.detail)} />
+        </div>
+      ))}
+    </dl>
+    <p class="contact-note">{details.note}</p>
+  </section>
+
+  <section class="form section-form" aria-labelledby="form-title">
+    <h2 id="form-title">{form.title}</h2>
+    <p>{form.intro}</p>
+    <form
+      id="contact-form"
+      class="fields"
+      data-recipient={form.recipient}
+      data-i18n={JSON.stringify(ui.contactMessages)}
+      novalidate
+    >
+      <div class="form-errors" id="form-errors" role="alert" hidden></div>
+      <div class="field-row">
+        <div class="field">
+          <label for="name">{form.labels.name}</label>
+          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="error-name" required>
+          <span class="field-error" id="error-name"></span>
+        </div>
+        <div class="field">
+          <label for="email">{form.labels.email}</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="error-email" required>
+          <span class="field-error" id="error-email"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="topic">{form.labels.topic}</label>
+        <select id="topic" name="topic">
+          {form.topics.map((topic) => <option>{topic}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">{form.labels.message}</label>
+        <textarea id="message" name="message" aria-describedby="hint-message error-message" required></textarea>
+        <span class="hint" id="hint-message">{form.messageHint}</span>
+        <span class="field-error" id="error-message"></span>
+      </div>
+      <label class="check">
+        <input id="consent" type="checkbox" name="consent" value="ya" aria-describedby="error-consent" required>
+        <span>{form.consentLabel}</span>
+      </label>
+      <span class="field-error" id="error-consent"></span>
+      <div class="form-actions">
+        <button class="btn" type="submit">{form.submitLabel}</button>
+        <span class="form-status" id="form-status" role="status"></span>
+      </div>
+      <p class="form-note" set:html={localizeHtml(locale, form.note)} />
+    </form>
+  </section>
+</div>

@@ -1,0 +1,49 @@
+---
+export function getStaticPaths() {
+  return ["en", "es", "zh"].map((locale) => ({ params: { locale } }));
+}
+/** Support page, shared by all locale editions. */
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHead from "../../components/shared/PageHead.astro";
+import Cards from "../../components/shared/Cards.astro";
+import SupportAccounts from "../../components/shared/SupportAccounts.astro";
+import ClosingCta from "../../components/shared/ClosingCta.astro";
+import { banks } from "../../data/support";
+import { localeFromPath } from "../../lib/i18n";
+import { dukungCopy } from "../../data/i18n/pages-data";
+
+const locale = localeFromPath(Astro.url.pathname);
+const d = dukungCopy[locale];
+---
+
+<PageLayout
+  locale={locale}
+  trail={d.trail}
+  title={d.title}
+  description={d.description}
+>
+  <PageHead
+    title={d.head.title}
+    content={d.head.content}
+  />
+
+  <Cards
+    variant="Steps"
+    title={d.stepsTitle}
+    items={d.steps}
+    shape="ladder"
+    columns={4}
+  />
+
+  <SupportAccounts
+    title={d.supportTitle}
+    intro={d.supportIntro}
+    banks={banks}
+  />
+
+  <ClosingCta
+    title={d.cta.title}
+    body={d.cta.body}
+    actions={d.cta.actions}
+  />
+</PageLayout>

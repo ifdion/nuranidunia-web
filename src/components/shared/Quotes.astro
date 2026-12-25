@@ -1,0 +1,34 @@
+---
+/**
+ * Shared quote content with two variants: attribution pull quote and the
+ * titled Vision statement block.
+ */
+import type { QuoteItem } from "../../lib/types";
+
+export type { QuoteItem };
+
+interface Props extends QuoteItem {
+  variant: "Pullquote" | "Vision";
+}
+
+const { variant, title, subTitle, body } = Astro.props;
+---
+
+{
+  variant === "Pullquote" ? (
+    <blockquote class="pullquote">
+      <p set:html={body} />
+      <footer>{subTitle ?? ""}</footer>
+    </blockquote>
+  ) : (
+    <section class="vision section-visi" aria-labelledby="visi-title">
+      <h2 id="visi-title">{title ?? ""}</h2>
+      <div>
+        <blockquote>
+          <p set:html={body} />
+        </blockquote>
+        <p class="vision-note">{subTitle ?? ""}</p>
+      </div>
+    </section>
+  )
+}

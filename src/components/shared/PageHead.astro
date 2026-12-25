@@ -1,0 +1,60 @@
+---
+/**
+ * DS03 interior page header: outline meta pills, serif h1, sans deck/intro,
+ * and a mono fact row over a hairline rule. Optionally renders the full-bleed
+ * DS03 hero photograph above the header via `leadImage`.
+ * `content` paragraphs and `detail` values are HTML so they can carry
+ * emphasis, links, and <time>; escape data-derived text.
+ */
+import type { PageMeta } from "../../lib/types";
+import { localeFromPath, localizeHtml } from "../../lib/i18n";
+import LeadImage from "./LeadImage.astro";
+
+export type { PageMeta };
+
+interface Props {
+  title: string;
+  /** Outline labels above the title, including any section/category kicker. */
+  pills?: string[];
+  /** HTML paragraphs: the first is the deck; subsequent paragraphs are intro. */
+  content?: string[];
+  meta?: PageMeta[];
+  /** Optional full-bleed hero photograph rendered above the header. */
+  leadImage?: { src: string; alt: string };
+}
+
+const { title, pills = [], content = [], meta, leadImage } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+---
+
+{leadImage && (
+  <LeadImage
+    variant="hero"
+    src={leadImage.src}
+    alt={leadImage.alt}
+  />
+)}
+<header class="ds03-head">
+  {pills.length > 0 && (
+    <div class="ds03-head-pills">
+      {pills.map((pill) => <span class="home-meta-pill">{pill}</span>)}
+    </div>
+  )}
+  <h1>{title}</h1>
+  {content.map((paragraph, index) => (
+    <p class={index === 0 ? "ds03-head-deck" : "ds03-head-intro"} set:html={localizeHtml(locale, paragraph)} />
+  ))}
+  {
+    meta && meta.length > 0 && (
+      <dl class="ds03-head-meta">
+        {meta.map((item) => (
+          <div>
+            <dt>{item.term}</dt>
+            <dd set:html={localizeHtml(locale, item.detail)} />
+          </div>
+        ))}
+      </dl>
+    )
+  }
+  <hr class="ds03-head-rule" />
+</header>

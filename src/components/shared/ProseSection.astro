@@ -1,0 +1,21 @@
+---
+/**
+ * Section shell + ProseRail: prose column with optional rail, both as data
+ * props forwarded to ProseRail.
+ */
+import Section from "./Section.astro";
+import type { SectionChrome } from "./Section.astro";
+import ProseRail from "./ProseRail.astro";
+import type { ProseRailData } from "./ProseRail.astro";
+
+interface Props extends Pick<SectionChrome, "title" | "side"> {
+  prose: string[];
+  rail?: ProseRailData;
+}
+
+const { prose, rail, ...chrome } = Astro.props;
+---
+
+<Section {...chrome}>
+  <ProseRail prose={prose} rail={rail} />
+</Section>

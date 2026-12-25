@@ -1,0 +1,37 @@
+---
+/**
+ * Arsip program — the complete published programme index for all locale editions.
+ */
+import PageLayout from "../layouts/PageLayout.astro";
+import PageHead from "../components/shared/PageHead.astro";
+import ProgramArchive from "../components/arsip/ProgramArchive.astro";
+import { localeFromPath } from "../lib/i18n";
+import { fillUi } from "../data/i18n/ui";
+import { arsipPageCopy } from "../data/i18n/programs-data";
+import { getLocalizedArchive } from "../data/i18n/pages-data";
+
+const locale = localeFromPath(Astro.url.pathname);
+const d = arsipPageCopy[locale];
+const archive = getLocalizedArchive(locale);
+---
+
+<PageLayout
+  locale={locale}
+  trail={d.trail}
+  title={d.title}
+  description={d.description}
+  active="program"
+>
+  <PageHead
+    pills={d.pills}
+    title={d.headTitle}
+    content={d.content}
+    meta={d.meta.map((item) => ({
+      ...item,
+      detail: fillUi(item.detail, { n: archive.rows.length }),
+    }))}
+  />
+
+  <ProgramArchive rows={archive.rows} vocabulary={archive.vocabulary} />
+
+</PageLayout>

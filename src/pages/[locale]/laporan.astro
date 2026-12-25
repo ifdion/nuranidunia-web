@@ -1,0 +1,45 @@
+---
+export function getStaticPaths() {
+  return ["en", "es", "zh"].map((locale) => ({ params: { locale } }));
+}
+/** Reports & publications page, shared by all locale editions. */
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHead from "../../components/shared/PageHead.astro";
+import Cards from "../../components/shared/Cards.astro";
+import Links from "../../components/shared/Links.astro";
+import { localeFromPath } from "../../lib/i18n";
+import { linkDocuments } from "../../lib/links";
+import { laporanCopy, homeFiguresFor, homePublicationsFor } from "../../data/i18n/pages-data";
+
+const locale = localeFromPath(Astro.url.pathname);
+const d = laporanCopy[locale];
+const figures = homeFiguresFor(locale);
+const publications = homePublicationsFor(locale);
+---
+
+<PageLayout
+  locale={locale}
+  trail={d.trail}
+  title={d.title}
+  description={d.description}
+  active="laporan"
+>
+  <PageHead
+    title={d.head.title}
+    content={d.head.content}
+  />
+
+  <Cards
+    variant="Figures"
+    title={d.figures.title}
+    foot={d.figures.foot}
+    items={figures.map(({ value, label }) => ({ title: value, subTitle: label }))}
+  />
+
+  <Links
+    variant="Documents"
+    title={d.publications.title}
+    foot={d.publications.foot}
+    items={linkDocuments(publications)}
+  />
+</PageLayout>
