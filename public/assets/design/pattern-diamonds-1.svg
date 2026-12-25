@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <!-- Keyline diamonds 1 — Fine. 36 px hairline grid with the original 4.5 px cyan diamond markers. Tokens: home-line-list, home-cyan. -->
+  <path d="M.5 0V36M0 .5H36" stroke="#dedfd9" stroke-width="1" fill="none"/>
+  <path d="M-4.5 0 L0 -4.5 L4.5 0 L0 4.5 Z" fill="#09bce7"/>
+  <path d="M-4.5 36 L0 31.5 L4.5 36 L0 40.5 Z" fill="#09bce7"/>
+  <path d="M31.5 0 L36 -4.5 L40.5 0 L36 4.5 Z" fill="#09bce7"/>
+  <path d="M31.5 36 L36 31.5 L40.5 36 L36 40.5 Z" fill="#09bce7"/>
+</svg>

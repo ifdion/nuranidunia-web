@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="notebook-title">
+  <title id="notebook-title">Catatan — a hand-drawn spiral field notebook with a blue watercolour wash and a pencil</title>
+  <!-- Catatan (field notebook) — doodle style: ink line in home-text (#292d30), loose watercolour fills mixed from home-blue (#00679f) and home-cyan (#09bce7). -->
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".026 .036" numOctaves="2" seed="21" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45"/>
+    </filter>
+  </defs>
+  <g filter="url(#paint)">
+    <path d="M76 56 C 102 48 138 52 160 56 C 168 86 164 126 158 160 C 130 166 100 162 76 158 C 72 126 72 88 76 56 Z" fill="#3f9fd6" opacity=".86"/>
+    <path d="M84 62 C 104 56 132 60 150 62 C 150 74 148 84 146 90 C 122 92 102 88 84 86 Z" fill="#8dcdf1" opacity=".55"/>
+    <path d="M78 142 C 100 138 130 142 152 148 C 142 158 112 160 84 154 Z" fill="#00679f" opacity=".2"/>
+    <path d="M118 180 C 142 177 168 179 190 178 C 190 182 190 186 188 188 C 164 190 140 190 116 189 Z" fill="#8dcdf1" opacity=".8"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#292d30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 52 C 100 48 136 50 164 52 C 166 88 164 128 160 164 C 130 168 100 166 70 163 C 68 126 70 86 72 52 Z"/>
+    <ellipse cx="91" cy="49" rx="6" ry="7.5"/>
+    <ellipse cx="112" cy="50" rx="6" ry="7.5"/>
+    <ellipse cx="133" cy="49" rx="6" ry="7.5"/>
+    <ellipse cx="154" cy="50" rx="6" ry="7.5"/>
+    <path d="M98 84 C 112 82 130 84 146 83 C 146 92 146 102 144 110 C 128 112 112 110 97 110 C 95 101 96 92 98 84 Z"/>
+    <path d="M106 95 C 114 92 124 95 136 94 M106 102 C 112 100 120 102 128 101"/>
+    <path d="M163 73 C 170 70 176 74 176 80 C 175 87 172 92 168 96 C 166 90 164 86 161 82"/>
+    <path d="M102 180 C 110 176 116 174 124 173 C 146 172 170 175 192 173 C 194 178 194 184 192 189 C 170 190 146 190 124 189 C 116 188 108 185 102 180 Z"/>
+    <path d="M180 174 C 180 179 180 184 180 189"/>
+    <path d="M190 58 q5 6 3 13 M201 64 q3 6 1 11"/>
+  </g>
+</svg>

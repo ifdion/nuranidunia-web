@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Design imagery utilities — patterns and backdrops for the homepage tokens
+   --------------------------------------------------------------------------
+   Artwork lives in public/assets/design/ and is drawn from design-tokens.css:
+     · pattern-*.svg   seamless tiles, set as repeating background images
+     · backdrop-*.svg  one-off backdrops, set to cover their container
+     · wash-paper.svg  watercolour paper ground for the doodle illustrations
+
+   Import this file wherever the utility classes are used, then pair a tile
+   with a ground token, e.g.:
+     <section class="pattern-ruled" style="background-color: var(--home-paper)">
+     <section class="pattern-dots-2" style="background-color: var(--home-white)">
+     <div class="illus-card wash-paper"> ... </div>
+   ========================================================================== */
+
+/* Base tiles */
+.pattern-ruled {
+  background-image: url("/assets/design/pattern-ruled.svg");
+  background-repeat: repeat;
+  background-size: 32px 32px;
+}
+
+.pattern-dots {
+  background-image: url("/assets/design/pattern-dots.svg");
+  background-repeat: repeat;
+  background-size: 24px 24px;
+}
+
+.pattern-diamonds {
+  background-image: url("/assets/design/pattern-diamonds.svg");
+  background-repeat: repeat;
+  background-size: 48px 48px;
+}
+
+.pattern-grain {
+  background-image: url("/assets/design/pattern-grain.svg");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+.backdrop-contours {
+  background-image: url("/assets/design/backdrop-contours.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* Contours — variations: Ridge (elongated), Lobed (five-lobed, light grounds), Pear (single-centre pear drop) */
+.backdrop-contours-1 {
+  background-image: url("/assets/design/contours-1.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.backdrop-contours-2 {
+  background-image: url("/assets/design/contours-2.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.backdrop-contours-3 {
+  background-image: url("/assets/design/contours-3.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* Survey dots — variations: Fine (18), Bold (36), Deep (24) */
+.pattern-dots-1 {
+  background-image: url("/assets/design/pattern-dots-1.svg");
+  background-repeat: repeat;
+  background-size: 18px 18px;
+}
+
+.pattern-dots-2 {
+  background-image: url("/assets/design/pattern-dots-2.svg");
+  background-repeat: repeat;
+  background-size: 36px 36px;
+}
+
+.pattern-dots-3 {
+  background-image: url("/assets/design/pattern-dots-3.svg");
+  background-repeat: repeat;
+  background-size: 24px 24px;
+}
+
+/* Keyline diamonds — variations: Fine (36), Soft (48), Two-tone (96) */
+.pattern-diamonds-1 {
+  background-image: url("/assets/design/pattern-diamonds-1.svg");
+  background-repeat: repeat;
+  background-size: 36px 36px;
+}
+
+.pattern-diamonds-2 {
+  background-image: url("/assets/design/pattern-diamonds-2.svg");
+  background-repeat: repeat;
+  background-size: 48px 48px;
+}
+
+.pattern-diamonds-3 {
+  background-image: url("/assets/design/pattern-diamonds-3.svg");
+  background-repeat: repeat;
+  background-size: 96px 96px;
+}
+
+/* Watercolour paper grounds (illustration cards and the Paper samples) */
+.wash-paper {
+  background-image: url("/assets/design/wash-paper.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.wash-paper-2 {
+  background-image: url("/assets/design/wash-paper-2.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.wash-paper-3 {
+  background-image: url("/assets/design/wash-paper-3.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}

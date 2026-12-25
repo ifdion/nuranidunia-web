@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <!-- Watercolour paper ground 2 — Sky. Giant gradient blobs in pale sky blue and white cloud cores. Tints mixed from home-cyan, home-blue, white. -->
+  <defs>
+    <radialGradient id="g1" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.660"/>
+      <stop offset=".38" stop-color="#ffffff" stop-opacity="0.528"/>
+      <stop offset=".7" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#abe8f7" stop-opacity="0.550"/>
+      <stop offset=".38" stop-color="#abe8f7" stop-opacity="0.440"/>
+      <stop offset=".7" stop-color="#abe8f7" stop-opacity="0.187"/>
+      <stop offset="1" stop-color="#abe8f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#a7d9ea" stop-opacity="0.500"/>
+      <stop offset=".38" stop-color="#a7d9ea" stop-opacity="0.400"/>
+      <stop offset=".7" stop-color="#a7d9ea" stop-opacity="0.170"/>
+      <stop offset="1" stop-color="#a7d9ea" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g4" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.500"/>
+      <stop offset=".38" stop-color="#ffffff" stop-opacity="0.400"/>
+      <stop offset=".7" stop-color="#ffffff" stop-opacity="0.170"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g5" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#a8cbde" stop-opacity="0.320"/>
+      <stop offset=".38" stop-color="#a8cbde" stop-opacity="0.256"/>
+      <stop offset=".7" stop-color="#a8cbde" stop-opacity="0.109"/>
+      <stop offset="1" stop-color="#a8cbde" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g6" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#abe8f7" stop-opacity="0.400"/>
+      <stop offset=".38" stop-color="#abe8f7" stop-opacity="0.320"/>
+      <stop offset=".7" stop-color="#abe8f7" stop-opacity="0.136"/>
+      <stop offset="1" stop-color="#abe8f7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="warp" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="3" seed="79" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="118" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="3.4"/>
+    </filter>
+    <filter id="tooth" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .8 -.26"/>
+    </filter>
+  </defs>
+  <rect width="720" height="420" fill="#9bd7eb"/>
+  <g filter="url(#warp)">
+    <ellipse cx="380" cy="125" rx="430" ry="275" fill="url(#g1)" transform="rotate(-8 380 125)"/>
+    <ellipse cx="565" cy="300" rx="360" ry="245" fill="url(#g2)" transform="rotate(0 565 300)"/>
+    <ellipse cx="170" cy="325" rx="330" ry="225" fill="url(#g3)" transform="rotate(0 170 325)"/>
+    <ellipse cx="300" cy="160" rx="200" ry="125" fill="url(#g4)" transform="rotate(-10 300 160)"/>
+    <ellipse cx="640" cy="110" rx="235" ry="170" fill="url(#g5)" transform="rotate(0 640 110)"/>
+    <ellipse cx="100" cy="110" rx="250" ry="170" fill="url(#g6)" transform="rotate(0 100 110)"/>
+  </g>
+  <rect width="720" height="420" filter="url(#tooth)" opacity=".55" style="mix-blend-mode:soft-light"/>
+  <rect width="720" height="420" filter="url(#tooth)" opacity=".26" style="mix-blend-mode:multiply"/>
+</svg>

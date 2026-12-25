@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="bridge-title">
+  <title id="bridge-title">Jembatan — a hand-drawn bridge over a blue watercolour river</title>
+  <!-- Jembatan (bridge) — doodle style: ink line in home-text (#292d30), loose watercolour fills mixed from home-blue (#00679f) and home-cyan (#09bce7). -->
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".026 .036" numOctaves="2" seed="8" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45"/>
+    </filter>
+  </defs>
+  <g filter="url(#paint)">
+    <path d="M26 152 C 44 134 74 140 96 146 C 124 153 150 134 178 140 C 200 144 216 150 212 164 C 198 182 150 186 112 180 C 74 176 34 174 26 152 Z" fill="#3f9fd6" opacity=".9"/>
+    <path d="M50 154 C 86 144 138 152 186 150 C 192 160 160 170 118 168 C 82 166 56 164 50 154 Z" fill="#8dcdf1" opacity=".55"/>
+    <path d="M118 170 C 148 166 180 166 198 172 C 180 180 148 180 118 176 Z" fill="#00679f" opacity=".22"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#292d30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 137 C 30 135 38 135 46 138"/>
+    <path d="M194 137 C 202 135 212 135 220 138"/>
+    <path d="M44 137 C 70 104 100 89 121 89 C 144 89 172 106 196 137"/>
+    <path d="M48 131 C 74 102 100 96 121 96 C 144 96 168 108 190 132"/>
+    <path d="M77 106 L79 119 M98 96 L99 107 M120 90 L120 105 M142 96 L142 111 M162 108 L161 122"/>
+    <path d="M52 50 q8 -9 15 0 M66 51 q8 -9 15 0"/>
+    <circle cx="195" cy="43" r="11"/>
+    <path d="M195 25 v-6 M195 61 v6 M177 43 h-6 M213 43 h6 M182.2 30.2 l-4.2 -4.2 M207.8 55.8 l4.2 4.2 M207.8 30.2 l4.2 -4.2 M182.2 55.8 l-4.2 4.2"/>
+    <path d="M54 156 q8 -8 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>
+    <path d="M72 168 q8 -8 16 0 t16 0 t16 0 t16 0 t16 0"/>
+  </g>
+</svg>

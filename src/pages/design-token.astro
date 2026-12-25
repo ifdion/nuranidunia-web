@@ -5,6 +5,7 @@
  */
 import "../styles/design-tokens.css";
 import "../styles/design-token-preview.css";
+import "../styles/design-imagery.css";
 ---
 
 <!doctype html>
@@ -30,6 +31,7 @@ import "../styles/design-token-preview.css";
           <a href="#type">Typography</a>
           <a href="#layout">Layout</a>
           <a href="#shape">Shape &amp; depth</a>
+          <a href="#imagery">Imagery</a>
           <a href="#motion">Motion</a>
         </div>
       </nav>
@@ -535,6 +537,165 @@ import "../styles/design-token-preview.css";
               </div>
             </div>
             <figcaption><code>--shadow-menu</code><span>0 18px 35px rgba(0, 47, 71, .18) · collapsed mobile menu</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ Imagery & pattern ══════════════════════════════════════════ -->
+    <section class="sec sec--blue" id="imagery" aria-labelledby="imagery-h">
+      <div class="shell">
+        <header class="sec-head">
+          <h2 id="imagery-h">Imagery &amp; pattern</h2>
+          <p>Complementary artwork drawn from the same tokens: pattern variations on survey dots, keyline diamonds and contours, plus six hand-drawn marker doodles with loose watercolor fills.</p>
+        </header>
+
+        <div class="sub-head">
+          <h3>Survey dots — variations</h3>
+          <p class="sub-note">Three studies on the original 24 px staggered dot layout — 0.75× and 1.5× scale plus a deep palette.</p>
+        </div>
+        <ul class="pattern-grid">
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch pattern-dots-1" style="background-color: var(--home-white)"></div></div>
+              <figcaption><strong>Fine</strong><code>.pattern-dots-1</code><span>18 px tile · original layout at 0.75× scale</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch pattern-dots-2" style="background-color: var(--home-paper)"></div></div>
+              <figcaption><strong>Bold</strong><code>.pattern-dots-2</code><span>36 px tile · original layout at 1.5× scale</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch pattern-dots-3" style="background-color: var(--home-white)"></div></div>
+              <figcaption><strong>Deep</strong><code>.pattern-dots-3</code><span>24 px tile · <code>--home-deep</code> dots with cyan accents</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <div class="sub-head">
+          <h3>Keyline diamonds — variations</h3>
+          <p class="sub-note">Three studies on the original hairline grid and 4.5 px diamond marker — a finer 36 px grid and line-blue and two-tone palettes.</p>
+        </div>
+        <ul class="pattern-grid">
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch pattern-diamonds-1" style="background-color: var(--home-paper)"></div></div>
+              <figcaption><strong>Fine</strong><code>.pattern-diamonds-1</code><span>36 px grid · same 4.5 px diamonds on a finer hairline grid</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch pattern-diamonds-2" style="background-color: var(--home-white)"></div></div>
+              <figcaption><strong>Soft</strong><code>.pattern-diamonds-2</code><span>48 px tile · 4.5 px diamonds in <code>--home-line-blue</code></span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch pattern-diamonds-3" style="background-color: var(--home-paper)"></div></div>
+              <figcaption><strong>Two-tone</strong><code>.pattern-diamonds-3</code><span>96 px supercell · 4.5 px cyan and <code>--home-blue</code> diamonds alternating</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <div class="sub-head">
+          <h3>Contours — variations</h3>
+          <p class="sub-note">Three contour shapes rather than recolours: an elongated ridge, a five-lobed bloom for light grounds, and a single-centre pear drop.</p>
+        </div>
+        <ul class="pattern-grid">
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch backdrop-contours-1" style="background-color: var(--home-blue)"></div></div>
+              <figcaption><strong>Ridge</strong><code>.backdrop-contours-1</code><span>960 × 560 backdrop · elongated ridge contours, white alphas + cyan</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch backdrop-contours-2" style="background-color: var(--home-paper)"></div></div>
+              <figcaption><strong>Lobed</strong><code>.backdrop-contours-2</code><span>960 × 560 backdrop · five-lobed contours in blue and cyan for light grounds</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch backdrop-contours-3" style="background-color: var(--home-blue)"></div></div>
+              <figcaption><strong>Pear</strong><code>.backdrop-contours-3</code><span>960 × 560 backdrop · single-centre pear contours, white alphas + cyan</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <div class="sub-head">
+          <h3>Paper</h3>
+          <p class="sub-note">Three watercolour paper grounds in the giant gradient-blob style — warm, sky and deep. The first is the background behind the illustration cards; apply them with <code>.wash-paper</code>, <code>.wash-paper-2</code> and <code>.wash-paper-3</code>.</p>
+        </div>
+        <ul class="pattern-grid">
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch wash-paper" style="background-color: var(--home-paper)"></div></div>
+              <figcaption><strong>Warm paper</strong><code>.wash-paper</code><span>720 × 420 ground · cream and ivory gradient blobs with soft blue hints · used behind the illustration cards</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch wash-paper-2" style="background-color: var(--home-white)"></div></div>
+              <figcaption><strong>Sky paper</strong><code>.wash-paper-2</code><span>720 × 420 ground · pale sky-blue gradient blobs with white cloud cores</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch wash-paper-3" style="background-color: var(--home-deep)"></div></div>
+              <figcaption><strong>Deep paper</strong><code>.wash-paper-3</code><span>720 × 420 ground · deep teal-blue gradient blobs with a glowing cyan core</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <div class="sub-head">
+          <h3>Illustrations</h3>
+          <p class="sub-note">240 × 200 hand-drawn doodles: wobbly ink linework in <code>--home-text</code> over loose watercolor fills mixed from <code>--home-blue</code> and <code>--home-cyan</code>, each on a <code>.wash-paper</code> ground. Files live in <code>public/assets/design/</code>.</p>
+        </div>
+        <div class="illus-grid">
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-bridge.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">01</span><strong>Jembatan</strong></div>
+            </div>
+            <figcaption><code>illus-bridge.svg</code><span>Bridges, access and infrastructure figures.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-map.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">02</span><strong>Peta</strong></div>
+            </div>
+            <figcaption><code>illus-map.svg</code><span>Wilayah headers, routes and place pages.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-boat.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">03</span><strong>Perahu</strong></div>
+            </div>
+            <figcaption><code>illus-boat.svg</code><span>Disaster response, aid convoys and island logistics.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-report.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">04</span><strong>Laporan</strong></div>
+            </div>
+            <figcaption><code>illus-report.svg</code><span>Laporan, publications and accountability reports.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-notebook.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">05</span><strong>Catatan</strong></div>
+            </div>
+            <figcaption><code>illus-notebook.svg</code><span>Kabar, field notes and story headers.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-partners.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">06</span><strong>Mitra</strong></div>
+            </div>
+            <figcaption><code>illus-partners.svg</code><span>Mitra, collaboration and partnership blocks.</span></figcaption>
           </figure>
         </div>
       </div>

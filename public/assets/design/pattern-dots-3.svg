@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Survey dots 3 — Deep. Original 24 x 24 layout with home-deep main dots and home-cyan accents. -->
+  <circle cx="6" cy="6" r="1.6" fill="#064a6c" fill-opacity=".56"/>
+  <circle cx="18" cy="18" r="1.6" fill="#064a6c" fill-opacity=".56"/>
+  <circle cx="18" cy="6" r="1.2" fill="#09bce7" fill-opacity=".82"/>
+  <circle cx="6" cy="18" r="1.2" fill="#09bce7" fill-opacity=".82"/>
+</svg>

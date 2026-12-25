@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <!-- Watercolour paper ground 1 — Warm. Giant gradient blobs in cream and ivory with soft blue hints. Tints mixed from home-paper, home-cyan, home-blue. -->
+  <defs>
+    <radialGradient id="g1" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fdfcf8" stop-opacity="0.600"/>
+      <stop offset=".38" stop-color="#fdfcf8" stop-opacity="0.480"/>
+      <stop offset=".7" stop-color="#fdfcf8" stop-opacity="0.204"/>
+      <stop offset="1" stop-color="#fdfcf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e8e1cf" stop-opacity="0.550"/>
+      <stop offset=".38" stop-color="#e8e1cf" stop-opacity="0.440"/>
+      <stop offset=".7" stop-color="#e8e1cf" stop-opacity="0.187"/>
+      <stop offset="1" stop-color="#e8e1cf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#bce7ee" stop-opacity="0.500"/>
+      <stop offset=".38" stop-color="#bce7ee" stop-opacity="0.400"/>
+      <stop offset=".7" stop-color="#bce7ee" stop-opacity="0.170"/>
+      <stop offset="1" stop-color="#bce7ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g4" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e9e3d3" stop-opacity="0.500"/>
+      <stop offset=".38" stop-color="#e9e3d3" stop-opacity="0.400"/>
+      <stop offset=".7" stop-color="#e9e3d3" stop-opacity="0.170"/>
+      <stop offset="1" stop-color="#e9e3d3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g5" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#d6e7f0" stop-opacity="0.360"/>
+      <stop offset=".38" stop-color="#d6e7f0" stop-opacity="0.288"/>
+      <stop offset=".7" stop-color="#d6e7f0" stop-opacity="0.122"/>
+      <stop offset="1" stop-color="#d6e7f0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g6" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fdfcf8" stop-opacity="0.500"/>
+      <stop offset=".38" stop-color="#fdfcf8" stop-opacity="0.400"/>
+      <stop offset=".7" stop-color="#fdfcf8" stop-opacity="0.170"/>
+      <stop offset="1" stop-color="#fdfcf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g7" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#bce7ee" stop-opacity="0.300"/>
+      <stop offset=".38" stop-color="#bce7ee" stop-opacity="0.240"/>
+      <stop offset=".7" stop-color="#bce7ee" stop-opacity="0.102"/>
+      <stop offset="1" stop-color="#bce7ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="warp" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="3" seed="71" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="118" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="3.4"/>
+    </filter>
+    <filter id="tooth" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .8 -.26"/>
+    </filter>
+  </defs>
+  <rect width="720" height="420" fill="#f1efe6"/>
+  <g filter="url(#warp)">
+    <ellipse cx="165" cy="110" rx="370" ry="255" fill="url(#g1)" transform="rotate(-20 165 110)"/>
+    <ellipse cx="545" cy="300" rx="385" ry="265" fill="url(#g2)" transform="rotate(-18 545 300)"/>
+    <ellipse cx="330" cy="245" rx="300" ry="200" fill="url(#g3)" transform="rotate(-15 330 245)"/>
+    <ellipse cx="635" cy="85" rx="250" ry="185" fill="url(#g4)" transform="rotate(0 635 85)"/>
+    <ellipse cx="85" cy="385" rx="255" ry="190" fill="url(#g5)" transform="rotate(0 85 385)"/>
+    <ellipse cx="230" cy="150" rx="165" ry="105" fill="url(#g6)" transform="rotate(-16 230 150)"/>
+    <ellipse cx="500" cy="150" rx="220" ry="140" fill="url(#g7)" transform="rotate(-12 500 150)"/>
+  </g>
+  <rect width="720" height="420" filter="url(#tooth)" opacity=".55" style="mix-blend-mode:soft-light"/>
+  <rect width="720" height="420" filter="url(#tooth)" opacity=".26" style="mix-blend-mode:multiply"/>
+</svg>

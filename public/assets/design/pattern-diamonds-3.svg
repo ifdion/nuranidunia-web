@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <!-- Keyline diamonds 3 — Two-tone. 96 px supercell on the 48 px grid with 4.5 px cyan and home-blue diamonds alternating. -->
+  <path d="M.5 0V96M48.5 0V96M0 .5H96M0 48.5H96" stroke="#dedfd9" stroke-width="1" fill="none"/>
+  <path d="M-4.5 0 L0 -4.5 L4.5 0 L0 4.5 Z" fill="#09bce7"/>
+  <path d="M-4.5 96 L0 91.5 L4.5 96 L0 100.5 Z" fill="#09bce7"/>
+  <path d="M91.5 0 L96 -4.5 L100.5 0 L96 4.5 Z" fill="#09bce7"/>
+  <path d="M91.5 96 L96 91.5 L100.5 96 L96 100.5 Z" fill="#09bce7"/>
+  <path d="M43.5 48 L48 43.5 L52.5 48 L48 52.5 Z" fill="#09bce7"/>
+  <path d="M43.5 0 L48 -4.5 L52.5 0 L48 4.5 Z" fill="#00679f"/>
+  <path d="M43.5 96 L48 91.5 L52.5 96 L48 100.5 Z" fill="#00679f"/>
+  <path d="M-4.5 48 L0 43.5 L4.5 48 L0 52.5 Z" fill="#00679f"/>
+  <path d="M91.5 48 L96 43.5 L100.5 48 L96 52.5 Z" fill="#00679f"/>
+</svg>

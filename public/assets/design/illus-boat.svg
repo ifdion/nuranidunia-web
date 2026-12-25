@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="boat-title">
+  <title id="boat-title">Perahu — a hand-drawn sail boat on a blue watercolour sea</title>
+  <!-- Perahu (boat) — doodle style: ink line in home-text (#292d30), loose watercolour fills mixed from home-blue (#00679f) and home-cyan (#09bce7). -->
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".026 .036" numOctaves="2" seed="15" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45"/>
+    </filter>
+  </defs>
+  <g filter="url(#paint)">
+    <path d="M28 158 C 56 146 92 166 124 158 C 156 150 186 156 214 160 C 206 178 168 186 122 184 C 76 184 38 178 28 158 Z" fill="#3f9fd6" opacity=".9"/>
+    <path d="M56 160 C 90 152 142 164 188 158 C 180 170 146 174 112 172 C 82 170 62 166 56 160 Z" fill="#8dcdf1" opacity=".5"/>
+    <path d="M118 62 C 132 72 148 92 156 112 C 142 116 130 116 118 112 C 119 94 118 78 118 62 Z" fill="#3f9fd6" opacity=".86"/>
+    <path d="M62 128 C 92 134 142 134 178 126 C 168 142 150 148 122 148 C 94 148 74 140 62 128 Z" fill="#8dcdf1" opacity=".55"/>
+    <path d="M120 50 C 128 46 134 50 143 52 C 135 57 127 59 120 61 Z" fill="#3f9fd6" opacity=".85"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#292d30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 123 C 84 131 144 131 188 121 C 176 141 158 152 122 152 C 88 152 62 144 50 123 Z"/>
+    <path d="M118 122 C 117 100 119 76 120 50"/>
+    <path d="M124 58 C 138 68 152 88 158 110 C 146 114 134 115 124 112 C 124 94 124 76 124 58 Z"/>
+    <path d="M120 50 C 128 46 134 50 143 52 C 135 57 127 59 120 61"/>
+    <path d="M32 164 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"/>
+    <path d="M48 178 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"/>
+    <circle cx="196" cy="42" r="10.5"/>
+    <path d="M196 24 v-5 M196 60 v5 M178 42 h-5 M214 42 h5 M183.3 29.3 l-3.6 -3.6 M208.7 54.7 l3.6 3.6 M208.7 29.3 l3.6 -3.6 M183.3 54.7 l-3.6 3.6"/>
+    <path d="M46 48 q8 -9 15 0 M60 49 q8 -9 15 0 M84 34 q6 -7 11 0 M95 34 q6 -7 11 0"/>
+  </g>
+</svg>

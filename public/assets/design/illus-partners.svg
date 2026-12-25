@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="partners-title">
+  <title id="partners-title">Mitra — two hand-drawn buddies in blue sweaters high-fiving under a star</title>
+  <!-- Mitra (partners) — doodle style: ink line in home-text (#292d30), loose watercolour fills mixed from home-blue (#00679f) and home-cyan (#09bce7). -->
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="13" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".026 .036" numOctaves="2" seed="24" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45"/>
+    </filter>
+  </defs>
+  <g filter="url(#paint)">
+    <path d="M60 108 C 66 100 86 100 92 108 C 94 122 92 140 88 154 C 80 158 70 158 62 154 C 60 138 58 122 60 108 Z" fill="#3f9fd6" opacity=".88"/>
+    <path d="M148 108 C 154 100 174 100 180 108 C 182 122 180 140 176 154 C 168 158 158 158 150 154 C 148 138 146 122 148 108 Z" fill="#3f9fd6" opacity=".88"/>
+    <path d="M64 114 C 72 108 82 108 88 114 C 88 122 86 130 84 136 C 78 138 72 138 66 136 C 64 128 62 122 64 114 Z" fill="#8dcdf1" opacity=".5"/>
+    <path d="M152 114 C 160 108 170 108 176 114 C 176 122 174 130 172 136 C 166 138 160 138 154 136 C 152 128 150 122 152 114 Z" fill="#8dcdf1" opacity=".5"/>
+    <path d="M120 22 C 126 24 128 30 126 36 C 124 40 118 42 114 40 C 110 36 110 30 112 26 C 114 23 117 22 120 22 Z" fill="#8dcdf1" opacity=".55"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#292d30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="74" cy="76" r="17"/>
+    <path d="M56 106 C 60 98 88 98 92 106 C 94 122 92 140 88 154 C 78 158 68 158 58 154 C 56 138 54 122 56 106 Z"/>
+    <path d="M88 111 C 98 101 108 89 116 77"/>
+    <circle cx="117" cy="74" r="4.5"/>
+    <path d="M58 112 C 48 120 42 130 38 140"/>
+    <path d="M68 156 L64 178 M80 156 L84 178"/>
+    <path d="M44 183 C 58 180 80 181 100 183"/>
+    <circle cx="166" cy="76" r="17"/>
+    <path d="M184 106 C 180 98 152 98 148 106 C 146 122 148 140 152 154 C 162 158 172 158 182 154 C 184 138 186 122 184 106 Z"/>
+    <path d="M152 111 C 142 101 132 89 124 77"/>
+    <circle cx="123" cy="74" r="4.5"/>
+    <path d="M182 112 C 192 120 198 130 202 140"/>
+    <path d="M160 156 L156 178 M172 156 L176 178"/>
+    <path d="M140 183 C 160 180 182 181 196 183"/>
+    <path d="M120 33 L122.4 39.3 L129 39.6 L123.8 43.7 L125.6 50.2 L120 46.5 L114.4 50.2 L116.2 43.7 L111 39.6 L117.6 39.3 Z" fill="#8dcdf1" stroke="#292d30"/>
+    <path d="M92 44 l-5 -5 M148 44 l5 -5 M120 12 v-5"/>
+  </g>
+</svg>

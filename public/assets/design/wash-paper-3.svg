@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <!-- Watercolour paper ground 3 — Deep. Giant gradient blobs in deep teal blue with a glowing cyan core. Tints mixed from home-deep, home-blue, home-cyan. -->
+  <defs>
+    <radialGradient id="g1" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#0492c3" stop-opacity="0.520"/>
+      <stop offset=".38" stop-color="#0492c3" stop-opacity="0.416"/>
+      <stop offset=".7" stop-color="#0492c3" stop-opacity="0.177"/>
+      <stop offset="1" stop-color="#0492c3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#0380b5" stop-opacity="0.360"/>
+      <stop offset=".38" stop-color="#0380b5" stop-opacity="0.288"/>
+      <stop offset=".7" stop-color="#0380b5" stop-opacity="0.122"/>
+      <stop offset="1" stop-color="#0380b5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#0380b5" stop-opacity="0.460"/>
+      <stop offset=".38" stop-color="#0380b5" stop-opacity="0.368"/>
+      <stop offset=".7" stop-color="#0380b5" stop-opacity="0.156"/>
+      <stop offset="1" stop-color="#0380b5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g4" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#46cded" stop-opacity="0.440"/>
+      <stop offset=".38" stop-color="#46cded" stop-opacity="0.352"/>
+      <stop offset=".7" stop-color="#46cded" stop-opacity="0.150"/>
+      <stop offset="1" stop-color="#46cded" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g5" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#78daf2" stop-opacity="0.420"/>
+      <stop offset=".38" stop-color="#78daf2" stop-opacity="0.336"/>
+      <stop offset=".7" stop-color="#78daf2" stop-opacity="0.143"/>
+      <stop offset="1" stop-color="#78daf2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g6" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#043c5b" stop-opacity="0.520"/>
+      <stop offset=".38" stop-color="#043c5b" stop-opacity="0.416"/>
+      <stop offset=".7" stop-color="#043c5b" stop-opacity="0.177"/>
+      <stop offset="1" stop-color="#043c5b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g7" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#043c5b" stop-opacity="0.550"/>
+      <stop offset=".38" stop-color="#043c5b" stop-opacity="0.440"/>
+      <stop offset=".7" stop-color="#043c5b" stop-opacity="0.187"/>
+      <stop offset="1" stop-color="#043c5b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g8" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#043c5b" stop-opacity="0.450"/>
+      <stop offset=".38" stop-color="#043c5b" stop-opacity="0.360"/>
+      <stop offset=".7" stop-color="#043c5b" stop-opacity="0.153"/>
+      <stop offset="1" stop-color="#043c5b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="warp" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="3" seed="83" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="118" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="3.4"/>
+    </filter>
+    <filter id="tooth" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .8 -.26"/>
+    </filter>
+  </defs>
+  <rect width="720" height="420" fill="#054262"/>
+  <g filter="url(#warp)">
+    <ellipse cx="330" cy="170" rx="440" ry="305" fill="url(#g1)" transform="rotate(-10 330 170)"/>
+    <ellipse cx="575" cy="325" rx="310" ry="215" fill="url(#g2)" transform="rotate(0 575 325)"/>
+    <ellipse cx="250" cy="135" rx="265" ry="185" fill="url(#g3)" transform="rotate(-8 250 135)"/>
+    <ellipse cx="185" cy="110" rx="145" ry="98" fill="url(#g4)" transform="rotate(-6 185 110)"/>
+    <ellipse cx="150" cy="92" rx="72" ry="52" fill="url(#g5)" transform="rotate(0 150 92)"/>
+    <ellipse cx="690" cy="35" rx="230" ry="160" fill="url(#g6)" transform="rotate(0 690 35)"/>
+    <ellipse cx="45" cy="400" rx="245" ry="185" fill="url(#g7)" transform="rotate(0 45 400)"/>
+    <ellipse cx="700" cy="415" rx="215" ry="160" fill="url(#g8)" transform="rotate(0 700 415)"/>
+  </g>
+  <rect width="720" height="420" filter="url(#tooth)" opacity=".55" style="mix-blend-mode:soft-light"/>
+  <rect width="720" height="420" filter="url(#tooth)" opacity=".26" style="mix-blend-mode:multiply"/>
+</svg>
