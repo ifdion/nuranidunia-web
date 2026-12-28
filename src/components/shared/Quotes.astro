@@ -16,12 +16,12 @@ const { variant, title, subTitle, body } = Astro.props;
 
 {
   variant === "Pullquote" ? (
-    <blockquote class="pullquote">
+    <blockquote class="pullquote Quotes Quotes--Pullquote">
       <p set:html={body} />
       <footer>{subTitle ?? ""}</footer>
     </blockquote>
   ) : (
-    <section class="vision section-visi" aria-labelledby="visi-title">
+    <section class="vision section-visi Quotes Quotes--Vision" aria-labelledby="visi-title">
       <h2 id="visi-title">{title ?? ""}</h2>
       <div>
         <blockquote>

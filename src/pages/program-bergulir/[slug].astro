@@ -1,0 +1,76 @@
+---
+/**
+ * One Program Bergulir (Terkini) record — sample content from the
+ * site-update deck (slides 4–20). Indonesian primary edition.
+ */
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHead from "../../components/shared/PageHead.astro";
+import Article from "../../components/shared/Article.astro";
+import ClosingCta from "../../components/shared/ClosingCta.astro";
+import Links from "../../components/shared/Links.astro";
+import { linkPages } from "../../lib/links";
+import { escapeHtml } from "../../lib/html";
+import { programs, programBySlug } from "../../data/program-bergulir";
+
+export function getStaticPaths() {
+  return programs.map((program) => ({ params: { slug: program.slug } }));
+}
+
+const program = programBySlug[Astro.params.slug ?? ""] ?? programs[0];
+const others = programs.filter((item) => item.slug !== program.slug);
+const actions = [
+  ...(program.link ? [{ href: program.link.href, label: program.link.label }] : []),
+  { href: "/arsip-program/", label: "Lihat program bergulir lain" },
+  { href: "/dukung/", label: "Dukung program ini" },
+];
+---
+
+<PageLayout
+  locale="id"
+  trail={[
+    { href: "/", label: "Beranda" },
+    { href: "/program/", label: "Program" },
+    { href: "/arsip-program/", label: "Arsip program" },
+    { label: program.listTitle },
+  ]}
+  title={`${program.title} — Program Bergulir (Terkini) — Yayasan Nurani Dunia`}
+  description={program.summary}
+  active="program"
+>
+  <PageHead
+    leadImage={{ src: program.image, alt: program.alt }}
+    pills={[program.kicker, program.category]}
+    title={program.title}
+    content={[escapeHtml(program.summary)]}
+    meta={[
+      { term: "Program", detail: `${program.number} dari ${programs.length}` },
+      { term: "Lokasi", detail: escapeHtml(program.place) },
+      { term: "Mitra", detail: escapeHtml(program.partners.join(", ")) },
+      { term: "Sumber", detail: "Materi pembaruan situs, 27 Des 2026" },
+    ]}
+  />
+
+  <Article
+    body={program.body}
+    rail={{ kind: "note", kicker: program.kicker, anchors: program.anchors }}
+  />
+
+  <ClosingCta
+    title={program.listTitle}
+    body="Konten contoh dari materi pembaruan situs Yayasan Nurani Dunia, 27 Desember 2026. Gambar ilustratif dari arsip foto yayasan."
+    actions={actions}
+  />
+
+  <Links
+    variant="Pages"
+    paper
+    title="Program Bergulir lainnya"
+    items={linkPages(
+      others.map((item) => ({
+        href: `/program-bergulir/${item.slug}/`,
+        title: item.listTitle,
+        description: escapeHtml(item.summary),
+      })),
+    )}
+  />
+</PageLayout>

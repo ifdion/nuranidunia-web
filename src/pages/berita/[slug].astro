@@ -1,0 +1,76 @@
+---
+/**
+ * One Berita Terbaru record — sample news content from the site-update deck
+ * (slides 20–21). The Gilang Ramadhan visit carries the deck's full article;
+ * the other agenda rows carry short summaries. Indonesian primary edition.
+ */
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHead from "../../components/shared/PageHead.astro";
+import LeadImage from "../../components/shared/LeadImage.astro";
+import Article from "../../components/shared/Article.astro";
+import ClosingCta from "../../components/shared/ClosingCta.astro";
+import Links from "../../components/shared/Links.astro";
+import { linkPages } from "../../lib/links";
+import { escapeHtml } from "../../lib/html";
+import { berita, beritaBySlug } from "../../data/berita-terbaru";
+
+export function getStaticPaths() {
+  return berita.map((item) => ({ params: { slug: item.slug } }));
+}
+
+const item = beritaBySlug[Astro.params.slug ?? ""] ?? berita[0];
+const others = berita.filter((other) => other.slug !== item.slug).slice(0, 5);
+---
+
+<PageLayout
+  locale="id"
+  trail={[
+    { href: "/", label: "Beranda" },
+    { href: "/kabar/", label: "Kabar" },
+    { label: item.title },
+  ]}
+  title={`${item.title} — Berita Terbaru — Yayasan Nurani Dunia`}
+  description={item.summary}
+  active="kabar"
+>
+  <LeadImage variant="hero" src={item.image} alt={item.alt} />
+
+  <PageHead
+    pills={["Berita Terbaru", item.category]}
+    title={item.title}
+    content={[escapeHtml(item.summary)]}
+    meta={[
+      { term: "Terbit", detail: `<time datetime="${item.date}">${escapeHtml(item.dateLabel)}</time>` },
+      { term: "Tempat", detail: escapeHtml(item.place) },
+      { term: "Kategori", detail: escapeHtml(item.category) },
+      { term: "Sumber", detail: "Materi pembaruan situs, 27 Des 2026" },
+    ]}
+  />
+
+  <Article
+    body={item.body}
+    rail={{ kind: "note", kicker: item.kicker, anchors: item.anchors }}
+  />
+
+  <ClosingCta
+    title="Ikuti kabar terbaru Kampung Ilmu"
+    body="Berita Terbaru mengiringi beragam kegiatan, program, dan kunjungan ke Kampung Ilmu Purwakarta, Kampung Ilmu SerayuNetwork, serta kegiatan resmi Yayasan Nurani Dunia."
+    actions={[
+      { href: "/kabar/", label: "Semua kabar" },
+      { href: "/dukung/", label: "Dukung program" },
+    ]}
+  />
+
+  <Links
+    variant="Pages"
+    paper
+    title="Berita terbaru lainnya"
+    items={linkPages(
+      others.map((other) => ({
+        href: `/berita/${other.slug}/`,
+        title: other.title,
+        description: `${escapeHtml(other.dateLabel)} · ${escapeHtml(other.summary)}`,
+      })),
+    )}
+  />
+</PageLayout>

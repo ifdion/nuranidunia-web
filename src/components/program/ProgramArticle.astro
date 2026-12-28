@@ -19,14 +19,13 @@ import ProgramSide from "./ProgramSide.astro";
 interface Props {
   post: Post;
   category: Category;
-  quote?: { text: string; source: string };
 }
 
-const { post, category, quote: quoteProp } = Astro.props;
+const { post, category } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const ui = getUi(locale);
 const sample = getLocalizedArticleSamples(locale)[category.slug];
-const quote = quoteProp ?? getArticleQuote(locale);
+const quote = getArticleQuote(locale);
 const categoryHref = `/program/${category.slug}/`;
 
 const hasArchiveText = post.paragraphs.length > 0;
@@ -71,6 +70,6 @@ const rail: ArticleRail = {
 };
 ---
 
-<Article body={body} rail={rail}>
+<Article body={body} rail={rail} class="ProgramArticle ProgramArticle--Default">
   <ProgramSide slot="side" />
 </Article>

@@ -1,13 +1,17 @@
 ---
 /**
- * Document shell for the /components showcase. Loads the site's styles and
- * fonts so demos render exactly as they do on the pages, but without the
- * site chrome or site.js — demos are static.
+ * Document shell for the /dev/components showcase. Loads the site's styles, the
+ * design-token layer, and imagery utilities so demos render with the same
+ * system as the live pages, but without the site chrome or site.js — demos
+ * are static.
  */
 import "../styles/site.css";
 import "../styles/home.css";
 import "../styles/interior.css";
+import "../styles/design-tokens.css";
+import "../styles/design-imagery.css";
 import "../styles/showcase.css";
+import DevNav from "./DevNav.astro";
 
 import spectral400 from "../fonts/spectral-400-latin.woff2?url";
 import spectral600 from "../fonts/spectral-600-latin.woff2?url";
@@ -29,35 +33,15 @@ const { title, description = "Katalog komponen situs Yayasan Nurani Dunia.", lis
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#00518b" />
+    <meta name="theme-color" content="#00679f" />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="data:," />
     <link rel="preload" href={spectral400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={spectral600} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
   </head>
-  <body class="home-page">
-    <header class="showcase-bar">
-      <div class="wrap">
-        <div class="showcase-bar-start">
-          <a class="showcase-brand" href="/components/">Nurani Dunia · Komponen</a>
-          {listCount !== undefined && (
-            <button
-              type="button"
-              class="showcase-list-toggle"
-              data-flyout-toggle
-              aria-controls="component-list"
-              aria-expanded="false"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-              Daftar komponen
-              <span class="showcase-side-count">({listCount})</span>
-            </button>
-          )}
-        </div>
-        <a class="text-link" href="/">← Kembali ke situs</a>
-      </div>
-    </header>
+  <body class="home-page showcase-page">
+    <DevNav listCount={listCount} />
     <main id="isi" class="ds03-page">
       <slot />
     </main>

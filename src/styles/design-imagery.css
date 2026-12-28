@@ -9,7 +9,7 @@
    Import this file wherever the utility classes are used, then pair a tile
    with a ground token, e.g.:
      <section class="pattern-ruled" style="background-color: var(--home-paper)">
-     <section class="pattern-dots-2" style="background-color: var(--home-white)">
+     <section class="backdrop-contours-2" style="background-color: var(--home-white)">
      <div class="illus-card wash-paper"> ... </div>
    ========================================================================== */
 
@@ -18,18 +18,6 @@
   background-image: url("/assets/design/pattern-ruled.svg");
   background-repeat: repeat;
   background-size: 32px 32px;
-}
-
-.pattern-dots {
-  background-image: url("/assets/design/pattern-dots.svg");
-  background-repeat: repeat;
-  background-size: 24px 24px;
-}
-
-.pattern-diamonds {
-  background-image: url("/assets/design/pattern-diamonds.svg");
-  background-repeat: repeat;
-  background-size: 48px 48px;
 }
 
 .pattern-grain {
@@ -67,44 +55,6 @@
   background-size: cover;
 }
 
-/* Survey dots — variations: Fine (18), Bold (36), Deep (24) */
-.pattern-dots-1 {
-  background-image: url("/assets/design/pattern-dots-1.svg");
-  background-repeat: repeat;
-  background-size: 18px 18px;
-}
-
-.pattern-dots-2 {
-  background-image: url("/assets/design/pattern-dots-2.svg");
-  background-repeat: repeat;
-  background-size: 36px 36px;
-}
-
-.pattern-dots-3 {
-  background-image: url("/assets/design/pattern-dots-3.svg");
-  background-repeat: repeat;
-  background-size: 24px 24px;
-}
-
-/* Keyline diamonds — variations: Fine (36), Soft (48), Two-tone (96) */
-.pattern-diamonds-1 {
-  background-image: url("/assets/design/pattern-diamonds-1.svg");
-  background-repeat: repeat;
-  background-size: 36px 36px;
-}
-
-.pattern-diamonds-2 {
-  background-image: url("/assets/design/pattern-diamonds-2.svg");
-  background-repeat: repeat;
-  background-size: 48px 48px;
-}
-
-.pattern-diamonds-3 {
-  background-image: url("/assets/design/pattern-diamonds-3.svg");
-  background-repeat: repeat;
-  background-size: 96px 96px;
-}
-
 /* Watercolour paper grounds (illustration cards and the Paper samples) */
 .wash-paper {
   background-image: url("/assets/design/wash-paper.svg");
@@ -125,4 +75,69 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
+}
+
+/* ---------- Illustration cards -------------------------------------------
+   Shared frame for the ten 240 × 200 marker doodles. Pair .illus-card with
+   a .wash-paper ground; the art keeps the blue stroke colour of the tokens. */
+.illus-card {
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 12px 14px;
+  background-color: var(--home-paper);
+  color: var(--home-blue);
+}
+.illus-caption {
+  margin-top: 8px;
+  color: var(--home-muted);
+  font-family: var(--mono);
+  font-size: var(--type-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+}
+.illus-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 184px;
+}
+.illus-art img {
+  display: block;
+  width: 94%;
+  height: 94%;
+  object-fit: contain;
+}
+.illus-cap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.illus-cap .sheet-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-round);
+  background: var(--home-cyan);
+  color: var(--home-cyan-ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+  line-height: 1;
+}
+.illus-cap strong {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+  color: var(--home-text);
+}
+
+@media (max-width: 640px) {
+  .illus-art { height: 160px; }
 }

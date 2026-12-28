@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-  <!-- Keyline diamonds 2 — Soft. Original 48 px grid and 4.5 px diamond markers in home-line-blue. -->
-  <path d="M.5 0V48M0 .5H48" stroke="#dedfd9" stroke-width="1" fill="none"/>
-  <path d="M-4.5 0 L0 -4.5 L4.5 0 L0 4.5 Z" fill="#5f8faa" fill-opacity=".9"/>
-  <path d="M-4.5 48 L0 43.5 L4.5 48 L0 52.5 Z" fill="#5f8faa" fill-opacity=".9"/>
-  <path d="M43.5 0 L48 -4.5 L52.5 0 L48 4.5 Z" fill="#5f8faa" fill-opacity=".9"/>
-  <path d="M43.5 48 L48 43.5 L52.5 48 L48 52.5 Z" fill="#5f8faa" fill-opacity=".9"/>
-</svg>

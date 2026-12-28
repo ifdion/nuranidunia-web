@@ -6,7 +6,7 @@ import NewsSection from "../../components/kabar/NewsSection.astro";
 import Cards from "../../components/shared/Cards.astro";
 import Links from "../../components/shared/Links.astro";
 import { getHomeCopy, homeNewsItems, homeProgramItems, homeLevelItems, homeFigureItems, homePartnerItems, homeTimelineItems, homePublicationItems } from "../../data/home-i18n";
-import HomeFeatureCommunity from "../../components/home/HomeFeatureCommunity.astro";
+import Featured from "../../components/home/Featured.astro";
 import MapSection from "../../components/shared/MapSection.astro";
 import SupportAccounts from "../../components/shared/SupportAccounts.astro";
 
@@ -30,7 +30,6 @@ const home = getHomeCopy(locale);
   <Cards
     variant="Levels"
     title={home.levels.title}
-    tag={home.levels.tag}
     intro={home.levels.intro}
     levelLabel={home.levels.levelLabel}
     items={homeLevelItems(home)}
@@ -41,7 +40,7 @@ const home = getHomeCopy(locale);
     moreLabel={home.programs.all}
     items={homeProgramItems(home)}
   />
-  <HomeFeatureCommunity locale={locale} />
+  <Featured locale={locale} />
   <Cards
     variant="Timeline"
     title={home.timeline.title}

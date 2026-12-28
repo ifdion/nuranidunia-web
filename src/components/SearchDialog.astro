@@ -3,16 +3,15 @@
  * Search overlay. Behaviour lives in src/scripts/site.js; this component only
  * renders the dialog and the localized index from src/data/home-i18n.ts.
  */
-import { getHomeCopy, type HomeCopy, type Locale } from "../data/home-i18n";
+import { getHomeCopy, type Locale } from "../data/home-i18n";
 import { localeFromPath, localeHref } from "../lib/i18n";
 
 interface Props {
   locale?: Locale;
-  copy?: HomeCopy;
 }
 
-const { locale = localeFromPath(Astro.url.pathname), copy: copyProp } = Astro.props;
-const copy = copyProp ?? getHomeCopy(locale);
+const { locale = localeFromPath(Astro.url.pathname) } = Astro.props;
+const copy = getHomeCopy(locale);
 const search = copy.search;
 ---
 

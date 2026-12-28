@@ -1,0 +1,204 @@
+---
+/**
+ * All-pages preview board: every generated content page in one screen,
+ * grouped by locale and section, rendered as live scaled iframes.
+ * Route: /dev/preview/ . Excludes /dev/components/* and /dev/design-token/.
+ */
+import "../../styles/design-tokens.css";
+import "../../styles/design-imagery.css";
+import "../../styles/page-preview.css";
+import DevNav from "../../layouts/DevNav.astro";
+import { localePreviews, totalPreviewPages } from "../../data/page-preview";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Semua halaman — Yayasan Nurani Dunia</title>
+    <meta
+      name="description"
+      content="Papan pratinjau semua halaman konten Yayasan Nurani Dunia dalam satu layar."
+    />
+    <meta name="theme-color" content="#00679f" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body class="pv-page">
+    <a class="pv-skip" href="#main">Lewati ke daftar halaman</a>
+
+    <DevNav />
+
+    <main id="main">
+      <header class="pv-head">
+        <div class="pv-shell pv-head-grid">
+          <h1>Semua halaman<span>.</span></h1>
+          <div class="pv-head-side">
+            <p>
+              {totalPreviewPages} halaman konten dari seluruh bahasa dan bagian situs, dalam satu
+              papan pratinjau. Halaman komponen dan token desain tidak disertakan. Arahkan kursor
+              lalu klik untuk membuka halaman penuh.
+            </p>
+            <dl class="pv-facts">
+              <div>
+                <dt>Halaman</dt>
+                <dd>{totalPreviewPages}</dd>
+              </div>
+              <div>
+                <dt>Bahasa</dt>
+                <dd>{localePreviews.length}</dd>
+              </div>
+              <div>
+                <dt>Per bahasa</dt>
+                <dd>{localePreviews[0]?.count ?? 0}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </header>
+
+      <section class="pv-controls" aria-label="Filter halaman">
+        <div class="pv-shell pv-controls-row">
+          <div class="pv-filters" role="group" aria-label="Filter bahasa">
+            <button
+              type="button"
+              class="pv-chip is-active"
+              data-locale-filter="all"
+              aria-pressed="true"
+            >
+              Semua <span>{totalPreviewPages}</span>
+            </button>
+            {
+              localePreviews.map((locale) => (
+                <button
+                  type="button"
+                  class="pv-chip"
+                  data-locale-filter={locale.locale}
+                  aria-pressed="false"
+                >
+                  {locale.short} <span>{locale.count}</span>
+                </button>
+              ))
+            }
+          </div>
+          <label class="pv-search">
+            <span>Cari</span>
+            <input
+              type="search"
+              data-page-search
+              placeholder="Judul atau URL…"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+      </section>
+
+      <div class="pv-shell pv-board" data-page-board>
+        {
+          localePreviews.map((locale) => (
+            <section
+              class="pv-locale"
+              data-locale-section={locale.locale}
+              aria-labelledby={`locale-${locale.locale}`}
+            >
+              <header class="pv-locale-head">
+                <h2 id={`locale-${locale.locale}`}>{locale.label}</h2>
+                <span class="pv-count">
+                  {locale.count} {locale.locale === "id" ? "halaman" : "pages"}
+                </span>
+              </header>
+
+              {locale.sections.map((section) => (
+                <section class="pv-section" data-page-group>
+                  <header class="pv-section-head">
+                    <h3>{section.label}</h3>
+                    <span>{section.pages.length}</span>
+                  </header>
+                  <div class="pv-grid">
+                    {section.pages.map((page) => (
+                      <article class="pv-card" data-locale={locale.locale}>
+                        <div class="pv-shot">
+                          <iframe
+                            src={page.href}
+                            title={`Pratinjau ${page.title}`}
+                            loading="lazy"
+                            tabindex="-1"
+                            aria-hidden="true"
+                            sandbox=""
+                          />
+                          <a
+                            class="pv-open"
+                            href={page.href}
+                            target="_blank"
+                            rel="noopener"
+                            aria-label={`Buka ${page.title} (${page.href})`}
+                          >
+                            <span aria-hidden="true">Buka halaman ↗</span>
+                          </a>
+                        </div>
+                        <div class="pv-meta">
+                          <h4>{page.title}</h4>
+                          <code>{page.href}</code>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </section>
+          ))
+        }
+        <p class="pv-empty" data-page-empty hidden>Tidak ada halaman yang cocok.</p>
+      </div>
+    </main>
+
+    <script>
+      const chips = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-locale-filter]"));
+      const search = document.querySelector<HTMLInputElement>("[data-page-search]");
+      const cards = Array.from(document.querySelectorAll<HTMLElement>(".pv-card"));
+      const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-page-group]"));
+      const locales = Array.from(document.querySelectorAll<HTMLElement>("[data-locale-section]"));
+      const empty = document.querySelector<HTMLElement>("[data-page-empty]");
+
+      let activeLocale = "all";
+
+      function applyFilters() {
+        const query = (search?.value ?? "").trim().toLowerCase();
+        let visible = 0;
+
+        for (const card of cards) {
+          const localeMatch =
+            activeLocale === "all" || card.dataset.locale === activeLocale;
+          const text = (card.textContent ?? "").toLowerCase();
+          const queryMatch = !query || text.includes(query);
+          const show = localeMatch && queryMatch;
+          card.hidden = !show;
+          if (show) visible += 1;
+        }
+
+        for (const group of groups) {
+          group.hidden = !group.querySelector<HTMLElement>(".pv-card:not([hidden])");
+        }
+        for (const section of locales) {
+          section.hidden = !section.querySelector<HTMLElement>("[data-page-group]:not([hidden])");
+        }
+        if (empty) empty.hidden = visible > 0;
+      }
+
+      for (const chip of chips) {
+        chip.addEventListener("click", () => {
+          activeLocale = chip.dataset.localeFilter ?? "all";
+          for (const item of chips) {
+            const isActive = item === chip;
+            item.classList.toggle("is-active", isActive);
+            item.setAttribute("aria-pressed", String(isActive));
+          }
+          applyFilters();
+        });
+      }
+
+      search?.addEventListener("input", applyFilters);
+    </script>
+  </body>
+</html>

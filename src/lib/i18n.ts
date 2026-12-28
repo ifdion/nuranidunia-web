@@ -3,7 +3,7 @@
  *
  * Indonesian is served at the root. English, Spanish, and Simplified Chinese
  * editions live under `/en/`, `/es/`, and `/zh/` with the same slugs and
- * trailing slash. Component preview routes (`/components/`) are not localized.
+ * trailing slash. Dev preview routes (`/dev/`) are not localized.
  */
 
 export type Locale = "id" | "en" | "es" | "zh";
@@ -47,7 +47,7 @@ export function stripLocale(pathname: string): string {
   return stripped.startsWith("/") ? stripped : `/${stripped}`;
 }
 
-const STATIC_PREFIXES = ["/assets/", "/fonts/", "/components/"];
+const STATIC_PREFIXES = ["/assets/", "/fonts/", "/dev/"];
 
 function isLocalizablePath(href: string): boolean {
   if (!href.startsWith("/") || href.startsWith("//")) return false;

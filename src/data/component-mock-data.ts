@@ -1,5 +1,5 @@
 /**
- * Frozen fixtures for the /components showcase.
+ * Frozen fixtures for the /dev/components showcase.
  *
  * Nothing here imports page content modules. The showcase demos render against
  * these records so editorial changes to programmes, places, partners, or the
@@ -9,7 +9,6 @@ import type { Bank, CardItem, ContactGridContent, LinkItem } from "../lib/types"
 import type { Category, Post } from "./programs";
 import type { ArchiveRow, ArchiveVocabulary } from "./program-archive";
 import type { HomeCopy } from "./home-i18n";
-import type { ProgramMatrixCopy, ProgramModelCopy } from "./i18n/program-model";
 
 export const categories: Category[] = [
   {
@@ -417,8 +416,8 @@ export const mockHomeCopy: HomeCopy = {
   nav: {
     links: [
       { href: "/", label: "Beranda" },
-      { href: "/tentang/", label: "Tentang Kami", dropdown: true },
-      { href: "/program/", label: "Program", dropdown: true },
+      { href: "/tentang/", label: "Tentang Kami" },
+      { href: "/program/", label: "Program" },
       { href: "/kabar/", label: "Kabar" },
       { href: "/mitra/", label: "Mitra" },
     ],
@@ -589,12 +588,9 @@ export const mockHomeCopy: HomeCopy = {
   },
   map: {
     title: "Contoh Sebaran Program",
-    tag: "Sebaran program",
     intro: "Contoh pengantar peta wilayah untuk pratinjau komponen.",
-    caption: "Contoh keterangan peta wilayah.",
     mapTitle: "Contoh Peta Wilayah Kerja",
     mapDescription: "Contoh peta Indonesia untuk pratinjau komponen.",
-    placeCount: "{count} tempat",
     regions: [
       { name: "Contoh Wilayah 1", places: ["Contoh Tempat 1", "Contoh Tempat 2"], count: 2 },
       { name: "Contoh Wilayah 2", places: ["Contoh Tempat 3"], count: 1 },
@@ -625,7 +621,6 @@ export const mockHomeCopy: HomeCopy = {
   },
   support: {
     title: "Contoh Dukungan",
-    tag: "Donasi",
     intro: "Contoh pengantar dukungan untuk pratinjau komponen.",
     accountNames: { idr: "Rekening contoh rupiah", usd: "Rekening contoh dolar" },
     swiftLine: "SWIFT {swift} · {name}",
@@ -661,66 +656,4 @@ export const mockHomeCopy: HomeCopy = {
     privacy: "Kebijakan privasi",
     terms: "Ketentuan penggunaan",
   },
-};
-
-export const mockProgramModelCopy: ProgramModelCopy = {
-  title: "Contoh Cara Kami Terlibat",
-  side: "Contoh catatan samping model keterlibatan.",
-  layerKicker1: "Lapisan 1",
-  layerTitle1: "Contoh Tiga Tipe",
-  layerNote1: "contoh keterangan lapisan pertama",
-  types: [
-    {
-      kicker: "Tipe 1 · contoh",
-      title: "Contoh Tipe 1",
-      paragraphs: ["Contoh paragraf pertama tipe 1.", "Contoh paragraf kedua tipe 1."],
-    },
-    {
-      kicker: "Tipe 2 · contoh",
-      title: "Contoh Tipe 2",
-      paragraphs: ["Contoh paragraf pertama tipe 2.", "Contoh paragraf kedua tipe 2."],
-    },
-    {
-      kicker: "Tipe 3 · contoh",
-      title: "Contoh Tipe 3",
-      paragraphs: ["Contoh paragraf pertama tipe 3.", "Contoh paragraf kedua tipe 3."],
-    },
-  ],
-  layerKicker2: "Lapisan 2",
-  layerTitle2: "Contoh Tiga Sifat",
-  layerNote2: "contoh keterangan lapisan kedua",
-  scaleLow: "Contoh paling rendah",
-  scaleHigh: "Contoh paling tinggi",
-  stops: [
-    { code: "A", title: "Contoh Sifat A", meta: "contoh meta A", body: "Contoh penjelasan sifat A." },
-    { code: "B", title: "Contoh Sifat B", meta: "contoh meta B", body: "Contoh penjelasan sifat B." },
-    { code: "C", title: "Contoh Sifat C", meta: "contoh meta C", body: "Contoh penjelasan sifat C." },
-  ],
-  footHtml: "Contoh catatan kaki model keterlibatan.",
-};
-
-export const mockProgramMatrixCopy: ProgramMatrixCopy = {
-  title: "Contoh Matriks Keterlibatan",
-  side: "Contoh catatan samping matriks.",
-  caption: "Contoh pengantar matriks keterlibatan.",
-  regionAria: "Contoh wilayah matriks",
-  tableAria: "Contoh tabel matriks",
-  cornerAxes: ["Contoh Tipe", "Contoh Sifat"],
-  columns: [
-    { code: "1", title: "Contoh Kolom 1", sub: "contoh" },
-    { code: "2", title: "Contoh Kolom 2", sub: "contoh" },
-    { code: "3", title: "Contoh Kolom 3", sub: "contoh" },
-  ],
-  rows: [
-    { code: "A", title: "Contoh Baris A", sub: "contoh", cells: ["Contoh sel 1A", "Contoh sel 2A", "Contoh sel 3A"] },
-    { code: "B", title: "Contoh Baris B", sub: "contoh", cells: ["Contoh sel 1B", "Contoh sel 2B", "Contoh sel 3B"] },
-    { code: "C", title: "Contoh Baris C", sub: "contoh", cells: ["Contoh sel 1C", "Contoh sel 2C", "Contoh sel 3C"] },
-  ],
-  hint: "Contoh petunjuk matriks.",
-  noteHtml: "Contoh catatan matriks.",
-};
-
-export const mockQuote = {
-  text: "Contoh kutipan untuk pratinjau komponen.",
-  source: "Contoh narasumber",
 };

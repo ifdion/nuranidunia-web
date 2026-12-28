@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="health-title">
+  <title id="health-title">Kesehatan — a hand-drawn heart with a pulse line and a clean water drop</title>
+  <!-- Kesehatan (health) — doodle style: ink line in home-text (#292d30), loose watercolour fills mixed from home-blue (#00679f) and home-cyan (#09bce7). -->
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="43" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".026 .036" numOctaves="2" seed="47" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45"/>
+    </filter>
+  </defs>
+  <g filter="url(#paint)">
+    <path d="M120 150 C 96 136 60 112 60 86 C 60 66 76 52 96 56 C 108 58 116 68 120 78 C 124 68 132 58 144 56 C 164 52 180 66 180 86 C 180 112 144 136 120 150 Z" fill="#3f9fd6" opacity=".85"/>
+    <path d="M82 86 C 82 72 94 64 108 66 C 116 68 120 76 120 82 C 116 96 98 110 84 118 C 82 108 80 98 82 86 Z" fill="#8dcdf1" opacity=".48"/>
+    <path d="M126 142 C 146 132 168 114 174 94 C 174 110 158 130 134 144 Z" fill="#00679f" opacity=".18"/>
+    <path d="M196 44 C 190 54 184 62 186 70 C 188 78 202 80 206 72 C 210 64 202 52 196 44 Z" fill="#8dcdf1" opacity=".78"/>
+    <path d="M38 154 C 66 146 94 160 122 156 C 152 150 184 154 208 160 C 196 178 158 186 112 184 C 70 184 46 174 38 154 Z" fill="#8dcdf1" opacity=".35"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#292d30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 150 C 96 136 60 112 60 86 C 60 66 76 52 96 56 C 108 58 116 68 120 78 C 124 68 132 58 144 56 C 164 52 180 66 180 86 C 180 112 144 136 120 150 Z"/>
+    <path d="M36 112 H76 L88 86 L102 138 L116 102 L126 118 L136 108 H204"/>
+    <path d="M196 44 C 190 54 184 62 186 70 C 188 78 202 80 206 72 C 210 64 202 52 196 44 Z"/>
+    <path d="M196 58 C 194 63 193 67 195 71"/>
+    <path d="M44 52 v14 M37 59 h14"/>
+    <path d="M210 126 v12 M204 132 h12"/>
+    <path d="M74 164 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0"/>
+    <path d="M158 32 q6 -7 11 0 M169 32 q6 -7 11 0"/>
+  </g>
+</svg>

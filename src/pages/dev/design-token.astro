@@ -1,0 +1,755 @@
+---
+/**
+ * Design token preview — standalone reference sheet for the homepage tokens.
+ * Route: /dev/design-token/ . Tokens: src/styles/design-tokens.css .
+ */
+import "../../styles/design-tokens.css";
+import "../../styles/design-token-preview.css";
+import "../../styles/design-imagery.css";
+import DevNav from "../../layouts/DevNav.astro";
+
+const sections = [
+  { href: "#color", label: "Colour" },
+  { href: "#type", label: "Typography" },
+  { href: "#layout", label: "Layout" },
+  { href: "#shape", label: "Shape & depth" },
+  { href: "#imagery", label: "Imagery" },
+  { href: "#motion", label: "Motion" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design tokens — Yayasan Nurani Dunia homepage</title>
+    <meta name="description" content="Colour, typography, layout, shape, elevation and motion tokens extracted from the Yayasan Nurani Dunia homepage, with a live preview." />
+    <meta name="theme-color" content="#00679f" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+  <a class="skip" href="#main">Skip to tokens</a>
+
+  <DevNav sections={sections} />
+
+  <header class="mast" id="top">
+    <div class="shell mast-grid">
+      <h1 class="mast-title">Homepage tokens<span>.</span></h1>
+      <div class="mast-side">
+        <p class="mast-deck">The visual system of the Yayasan Nurani Dunia homepage — colour, type, space, shape, depth and motion lifted out of the stylesheet and consolidated into CSS custom properties.</p>
+        <dl class="mast-facts">
+          <div><dt>Sources</dt><dd>home.css · site.css</dd></div>
+          <div><dt>Captured from</dt><dd>1440 px render</dd></div>
+          <div><dt>Tokens</dt><dd>108 custom properties</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ══ Colour ══════════════════════════════════════════════════════ -->
+    <section class="sec" id="color" aria-labelledby="color-h">
+      <div class="shell">
+        <header class="sec-head">
+          <h2 id="color-h">Colour</h2>
+          <p>A blue field, warm paper and a single cyan signal. Ink runs across four steps, while copy on dark fields is white at fixed alphas instead of grey.</p>
+        </header>
+
+        <div class="brand-grid">
+          <article class="brand brand--blue">
+            <span class="brand-role">Action · hero field · links</span>
+            <div>
+              <p class="brand-name">Primary Blue</p>
+              <code class="brand-token">--home-blue</code>
+              <p class="brand-val">#00679f · white copy 6.1 : 1</p>
+            </div>
+          </article>
+          <article class="brand brand--deep">
+            <span class="brand-role">Hover · history band · footer</span>
+            <div>
+              <p class="brand-name">Deep Blue</p>
+              <code class="brand-token">--home-deep</code>
+              <p class="brand-val">#064a6c · white copy 9.5 : 1</p>
+            </div>
+          </article>
+          <article class="brand brand--cyan">
+            <span class="brand-role">Tags · keylines · active underline</span>
+            <div>
+              <p class="brand-name">Signal Cyan</p>
+              <code class="brand-token">--home-cyan</code>
+              <p class="brand-val">#09bce7 · cyan ink 5.1 : 1</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="sub-head">
+          <h3>Supporting tones</h3>
+          <p class="sub-note">Accents that sit beside the triad — copy on cyan, selection, and the hero photograph treatment.</p>
+        </div>
+        <ul class="tones">
+          <li>
+            <span class="tone-chip" style="background: var(--home-cyan-ink)" aria-hidden="true"></span>
+            <p class="t-name">Cyan Ink</p>
+            <code class="t-tok">--home-cyan-ink</code>
+            <p class="t-val">#073e5a</p>
+            <p class="t-use">Copy on cyan tags and badges</p>
+          </li>
+          <li>
+            <span class="tone-chip" style="background: var(--home-cyan-soft)" aria-hidden="true"></span>
+            <p class="t-name">Soft Cyan</p>
+            <code class="t-tok">--home-cyan-soft</code>
+            <p class="t-val">#a8e5f5</p>
+            <p class="t-use">Text selection ground</p>
+          </li>
+          <li>
+            <span class="tone-chip" style="background: var(--home-photo-field)" aria-hidden="true"></span>
+            <p class="t-name">Photo Field</p>
+            <code class="t-tok">--home-photo-field</code>
+            <p class="t-val">#3aa9d2</p>
+            <p class="t-use">Ground behind the hero photograph</p>
+          </li>
+          <li>
+            <span class="tone-chip" style="background: linear-gradient(var(--home-photo-wash), var(--home-photo-wash)), var(--home-photo-field)" aria-hidden="true"></span>
+            <p class="t-name">Photo Wash</p>
+            <code class="t-tok">--home-photo-wash</code>
+            <p class="t-val">rgba(0, 151, 210, .58)</p>
+            <p class="t-use">Colour-blend wash over the hero photograph</p>
+          </li>
+        </ul>
+
+        <div class="split">
+          <div>
+            <div class="sub-head">
+              <h3>Surfaces</h3>
+              <p class="sub-note">Two grounds alternate down the page.</p>
+            </div>
+            <div class="surfaces">
+              <div class="surface surface--white">
+                <span class="surface-aa" aria-hidden="true">Aa</span>
+                <div>
+                  <p class="t-name">White</p>
+                  <code class="t-tok">--home-white</code>
+                  <p class="t-val">#ffffff</p>
+                  <p class="t-use">Cards, notes, nav pill</p>
+                </div>
+              </div>
+              <div class="surface surface--paper">
+                <span class="surface-aa" aria-hidden="true">Aa</span>
+                <div>
+                  <p class="t-name">Warm Paper</p>
+                  <code class="t-tok">--home-paper</code>
+                  <p class="t-val">#f5f5f0</p>
+                  <p class="t-use">Levels, partners, publications</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="sub-head">
+              <h3>Ink</h3>
+              <p class="sub-note">Four steps; the homepage's many greys fold into these.</p>
+            </div>
+            <ul class="ink-list">
+              <li>
+                <p class="ink-sample ink-sample--1">Headings hold the page</p>
+                <p class="ink-meta"><code>--home-text</code><span>#292d30 · 13.9 : 1 on white</span></p>
+              </li>
+              <li>
+                <p class="ink-sample ink-sample--2">Running copy sits a step softer on white and paper.</p>
+                <p class="ink-meta"><code>--home-text-2</code><span>#41484c · 8.5 : 1 on paper</span></p>
+              </li>
+              <li>
+                <p class="ink-sample ink-sample--3">Meta · captions · secondary labels</p>
+                <p class="ink-meta"><code>--home-muted</code><span>#5c656a · 5.5 : 1 on paper</span></p>
+              </li>
+              <li>
+                <p class="ink-sample ink-sample--4">Source and period lines close the list.</p>
+                <p class="ink-meta"><code>--home-faint</code><span>#626a6f · 5.5 : 1 on white</span></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sub-head">
+          <h3>Lines</h3>
+          <p class="sub-note">Hairlines are 1px and tinted warm so they sit on paper without glare.</p>
+        </div>
+        <ul class="lines">
+          <li>
+            <code>--home-line</code>
+            <span class="line" style="border-color: var(--home-line)" aria-hidden="true"></span>
+            <span class="line-val">#e1e3df</span>
+            <span class="line-use">Card and feature-head outlines</span>
+          </li>
+          <li>
+            <code>--home-line-list</code>
+            <span class="line" style="border-color: var(--home-line-list)" aria-hidden="true"></span>
+            <span class="line-val">#dedfd9</span>
+            <span class="line-use">List and partner-wall dividers</span>
+          </li>
+          <li>
+            <code>--home-line-inset</code>
+            <span class="line" style="border-color: var(--home-line-inset)" aria-hidden="true"></span>
+            <span class="line-val">#d8d9d2</span>
+            <span class="line-use">Inset separators in paper panels</span>
+          </li>
+          <li>
+            <code>--home-line-strong</code>
+            <span class="line" style="border-color: var(--home-line-strong)" aria-hidden="true"></span>
+            <span class="line-val">#c7cacc</span>
+            <span class="line-use">Control outline (language pill)</span>
+          </li>
+          <li>
+            <code>--home-line-blue</code>
+            <span class="line" style="border-color: var(--home-line-blue)" aria-hidden="true"></span>
+            <span class="line-val">#5f8faa</span>
+            <span class="line-use">Level connector rule</span>
+          </li>
+        </ul>
+
+        <div class="ondark">
+          <div class="ondark-intro">
+            <h3>On dark</h3>
+            <p>Secondary copy on blue and deep blue is white at fixed alphas, so it stays tinted to the field beneath it. Every step clears 4.5 : 1 on deep blue.</p>
+          </div>
+          <ul class="alphas">
+            <li>
+              <code>--home-on-dark</code>
+              <span class="alpha-sample alpha-sample--head" style="color: var(--home-on-dark)">Headings and primary copy</span>
+              <span class="alpha-val">#ffffff</span>
+            </li>
+            <li>
+              <code>--home-on-dark-soft</code>
+              <span class="alpha-sample" style="color: var(--home-on-dark-soft)">Intro copy on blue fields</span>
+              <span class="alpha-val">α .85</span>
+            </li>
+            <li>
+              <code>--home-on-dark-muted</code>
+              <span class="alpha-sample" style="color: var(--home-on-dark-muted)">Footer links</span>
+              <span class="alpha-val">α .72</span>
+            </li>
+            <li>
+              <code>--home-on-dark-outline</code>
+              <span class="alpha-sample"><span class="alpha-outline" style="border-color: var(--home-on-dark-outline)">Kabar terbaru yayasan</span></span>
+              <span class="alpha-val">α .90</span>
+            </li>
+            <li>
+              <code>--home-on-dark-line</code>
+              <span class="alpha-line" style="border-color: var(--home-on-dark-line)" aria-hidden="true"></span>
+              <span class="alpha-val">α .65</span>
+            </li>
+            <li>
+              <code>--home-on-dark-line-soft</code>
+              <span class="alpha-line" style="border-color: var(--home-on-dark-line-soft)" aria-hidden="true"></span>
+              <span class="alpha-val">α .32</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sub-head">
+          <h3>Inherited from <code>:root</code></h3>
+          <p class="sub-note">Declared in <code>site.css</code> and loaded on every page. The homepage layer reads <code>--serif</code>, <code>--sans</code>, <code>--mono</code> and <code>--ease</code> from here.</p>
+        </div>
+        <ul class="root-swatches">
+          <li><span class="root-chip" style="background: var(--paper)" aria-hidden="true"></span><code>--paper</code><span>oklch 97.8%</span></li>
+          <li><span class="root-chip" style="background: var(--paper-2)" aria-hidden="true"></span><code>--paper-2</code><span>oklch 94.9%</span></li>
+          <li><span class="root-chip" style="background: var(--paper-3)" aria-hidden="true"></span><code>--paper-3</code><span>oklch 91.5%</span></li>
+          <li><span class="root-chip" style="background: var(--ink)" aria-hidden="true"></span><code>--ink</code><span>oklch 21%</span></li>
+          <li><span class="root-chip" style="background: var(--ink-2)" aria-hidden="true"></span><code>--ink-2</code><span>oklch 35%</span></li>
+          <li><span class="root-chip" style="background: var(--muted)" aria-hidden="true"></span><code>--muted</code><span>oklch 50%</span></li>
+          <li><span class="root-chip" style="background: var(--rule)" aria-hidden="true"></span><code>--rule</code><span>oklch 86%</span></li>
+          <li><span class="root-chip" style="background: var(--rule-2)" aria-hidden="true"></span><code>--rule-2</code><span>oklch 70%</span></li>
+          <li><span class="root-chip" style="background: var(--blue)" aria-hidden="true"></span><code>--blue</code><span>#00518b</span></li>
+          <li><span class="root-chip" style="background: var(--blue-deep)" aria-hidden="true"></span><code>--blue-deep</code><span>#00375c</span></li>
+          <li><span class="root-chip" style="background: var(--amber)" aria-hidden="true"></span><code>--amber</code><span>oklch 52%</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══ Typography ══════════════════════════════════════════════════ -->
+    <section class="sec sec--paper" id="type" aria-labelledby="type-h">
+      <div class="shell">
+        <header class="sec-head">
+          <h2 id="type-h">Typography</h2>
+          <p>Spectral carries the voice, Manrope does the reading, and Fira Mono marks anything that is data — dates, tags, sources and counts.</p>
+        </header>
+
+        <div class="fonts">
+          <article class="font-row">
+            <div class="font-id">
+              <h3>Spectral</h3>
+              <code>--serif</code>
+              <p class="font-use">Display, headings, numerals. Uppercase italic for the hero, roman for everything else.</p>
+              <p class="font-weights">400 · 400 italic · 500 · 600 · 700</p>
+            </div>
+            <div class="font-spec">
+              <p class="spec-hero">People to people aid</p>
+              <p class="spec-roman">Kabar terbaru dari lapangan — 0123456789</p>
+            </div>
+          </article>
+          <article class="font-row">
+            <div class="font-id">
+              <h3>Manrope</h3>
+              <code>--sans</code>
+              <p class="font-use">Body, interface, buttons. A variable face from 200 to 800.</p>
+              <p class="font-weights">200 – 800 variable</p>
+            </div>
+            <div class="font-spec">
+              <p class="spec-para">Yayasan Nurani Dunia adalah lembaga sosial nirlaba dan nonpartisan yang bekerja bersama warga di daerah bencana dan konflik.</p>
+              <p class="spec-weights" aria-label="Manrope weights 200 to 800"><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span></p>
+            </div>
+          </article>
+          <article class="font-row">
+            <div class="font-id">
+              <h3>Fira Mono</h3>
+              <code>--mono</code>
+              <p class="font-use">Tags, dates, sources, counts — set small, tracked and often uppercase.</p>
+              <p class="font-weights">400 · 500</p>
+            </div>
+            <div class="font-spec">
+              <p class="spec-mono">CATATAN LAPANGAN · ACEH · 24 SEPTEMBER 2025</p>
+              <p class="spec-mono spec-mono--quiet">Fira Mono 400 / 500 · tabular numerals 0123456789</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="sub">Type scale</h3>
+        <ul class="scale">
+          <li class="scale-row">
+            <div class="scale-sample"><span class="s-hero">People to people aid</span></div>
+            <div class="scale-spec"><span class="s-role">Hero title</span><code>--type-hero · --serif 500 italic · clamp(43px, 4.05vw, 58px) · 1.06 · -0.032em · uppercase</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><span class="s-figure">134</span></div>
+            <div class="scale-spec"><span class="s-role">Figure</span><code>--type-figure · --serif 400 · 62px · .95 · -0.02em</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><span class="s-band">Enam Program Lintas Level</span></div>
+            <div class="scale-spec"><span class="s-role">Band heading</span><code>--type-band · --serif 400 · 47px · 1.15 · -0.02em · uppercase</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><span class="s-h2">Lima level keterlibatan</span></div>
+            <div class="scale-spec"><span class="s-role">Section heading</span><code>--type-h2 · --serif 400 · 42px · 1.1 · -0.025em</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><span class="s-h3">Catatan dari lapangan</span></div>
+            <div class="scale-spec"><span class="s-role">Heading</span><code>--type-h3 · --serif 400 · 34px · 1.12 · -0.02em</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><span class="s-title">Pusat Pelatihan Meunasah Manyang, Aceh</span></div>
+            <div class="scale-spec"><span class="s-role">Card title</span><code>--type-title · --serif 400 · 22px · 1.22 · -0.015em</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><p class="s-deck"><strong>Yayasan Nurani Dunia</strong> adalah lembaga sosial nirlaba dan nonpartisan yang bekerja bersama warga di daerah bencana dan konflik.</p></div>
+            <div class="scale-spec"><span class="s-role">Deck</span><code>--type-deck · --sans 400 · 17px · 1.63 · strong 700</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><p class="s-body">Aceh Peace and Empowerment Center menjadi ruang belajar, pelatihan kerja, dan pemberdayaan komunitas.</p></div>
+            <div class="scale-spec"><span class="s-role">Body</span><code>--type-body · --sans 400 · 16px · 1.6</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><p class="s-copy">Setelah bencana, YND memfasilitasi peralatan usaha dan pelatihan bagi warga.</p></div>
+            <div class="scale-spec"><span class="s-role">Compact copy</span><code>--type-copy · --sans 400 · 14px · 1.65</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><p class="s-small">Catatan lapangan · Aceh · 24 September 2025</p></div>
+            <div class="scale-spec"><span class="s-role">Small</span><code>--type-small · --sans 400 · 13px · 1.55</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><p class="s-meta">Aceh · 24 September 2025</p></div>
+            <div class="scale-spec"><span class="s-role">Meta</span><code>--type-meta · --mono 400 · 11px · 1.5 · 0.025em</code></div>
+          </li>
+          <li class="scale-row">
+            <div class="scale-sample"><span class="s-tag">Catatan lapangan</span></div>
+            <div class="scale-spec"><span class="s-role">Tag</span><code>--type-tag · --mono 400 · 10px · 1 · 0.06em · uppercase</code></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══ Space & layout ══════════════════════════════════════════════ -->
+    <section class="sec" id="layout" aria-labelledby="layout-h">
+      <div class="shell">
+        <header class="sec-head">
+          <h2 id="layout-h">Space &amp; layout</h2>
+          <p>A 1280 px content cap sits inside a gutter that widens with the viewport. Sections breathe on a 4 px scale, with a steady 96 / 108 px vertical rhythm on desktop.</p>
+        </header>
+
+        <div class="layout-fig">
+          <div class="layout-band">
+            <div class="layout-content">
+              <span>1280px</span>
+              <code>--home-wrap · content cap</code>
+            </div>
+          </div>
+          <p class="cap"><code>--home-pad</code> max(80px, (100vw − 1280px) ÷ 2) — 80px at 1440, 40px at ≤1240, 28px at ≤860, 20px at ≤640. The blue margin either side is the gutter.</p>
+        </div>
+
+        <div class="sub-head">
+          <h3>Spacing scale</h3>
+          <p class="sub-note">4 px base; the homepage repeatedly lands on these steps for gaps, padding and vertical rhythm.</p>
+        </div>
+        <div class="space-cols">
+          <ul class="space-list">
+            <li><code>--space-1</code><span class="bar" style="width: var(--space-1)"></span><span class="px">4</span></li>
+            <li><code>--space-2</code><span class="bar" style="width: var(--space-2)"></span><span class="px">8</span></li>
+            <li><code>--space-3</code><span class="bar" style="width: var(--space-3)"></span><span class="px">12</span></li>
+            <li><code>--space-4</code><span class="bar" style="width: var(--space-4)"></span><span class="px">16</span></li>
+            <li><code>--space-5</code><span class="bar" style="width: var(--space-5)"></span><span class="px">20</span></li>
+            <li><code>--space-6</code><span class="bar" style="width: var(--space-6)"></span><span class="px">24</span></li>
+            <li><code>--space-8</code><span class="bar" style="width: var(--space-8)"></span><span class="px">32</span></li>
+          </ul>
+          <ul class="space-list">
+            <li><code>--space-10</code><span class="bar" style="width: var(--space-10)"></span><span class="px">40</span></li>
+            <li><code>--space-12</code><span class="bar" style="width: var(--space-12)"></span><span class="px">48</span></li>
+            <li><code>--space-14</code><span class="bar" style="width: var(--space-14)"></span><span class="px">56</span></li>
+            <li><code>--space-16</code><span class="bar" style="width: var(--space-16)"></span><span class="px">64</span></li>
+            <li><code>--space-20</code><span class="bar" style="width: var(--space-20)"></span><span class="px">80</span></li>
+            <li><code>--space-24</code><span class="bar" style="width: var(--space-24)"></span><span class="px">96</span></li>
+            <li><code>--space-28</code><span class="bar" style="width: var(--space-28)"></span><span class="px">112</span></li>
+          </ul>
+        </div>
+
+        <div class="layout-tokens">
+          <div><span class="lv">1280<small>px</small></span><code>--home-wrap</code><p>Content cap</p></div>
+          <div><span class="lv">64<small>px</small></span><code>--nav-height</code><p>Navigation pill</p></div>
+          <div><span class="lv">50<small>px</small></span><code>--control-height</code><p>Pill button</p></div>
+          <div><span class="lv">620<small>px</small></span><code>--measure-deck</code><p>Hero deck</p></div>
+          <div><span class="lv">650<small>px</small></span><code>--measure-copy</code><p>Support copy</p></div>
+          <div><span class="lv">96 / 108<small>px</small></span><code>--section-top / --section-bottom</code><p>Section rhythm</p></div>
+        </div>
+
+        <div class="sub-head">
+          <h3>Breakpoints</h3>
+          <p class="sub-note">Declared as custom properties for reference; the stylesheet still writes literal media queries.</p>
+        </div>
+        <ul class="bps">
+          <li><strong>1240</strong><span>Gutter narrows to 40px</span></li>
+          <li><strong>1020</strong><span>Nav collapses; hero stacks; deck goes 2-up</span></li>
+          <li><strong>860</strong><span>Gutter 28px; hero photograph moves below copy</span></li>
+          <li><strong>640</strong><span>Gutter 20px; every grid goes single-column</span></li>
+          <li><strong>380</strong><span>Field-note body stacks</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══ Shape & depth ═══════════════════════════════════════════════ -->
+    <section class="sec sec--paper" id="shape" aria-labelledby="shape-h">
+      <div class="shell">
+        <header class="sec-head">
+          <h2 id="shape-h">Shape &amp; depth</h2>
+          <p>Square panels and full pills share the page; only circles round things off. Surfaces stay flat except for programme sheets and the mobile menu.</p>
+        </header>
+
+        <div class="sub-head">
+          <h3>Radii</h3>
+          <p class="sub-note">Two extremes — zero and a full pill — carry almost everything.</p>
+        </div>
+        <ul class="radii">
+          <li>
+            <div class="radii-stage"><span class="shape shape--cut" aria-hidden="true">Aa</span></div>
+            <code>--radius-cut</code><span class="rval">0px</span><p>Tags and panels</p>
+          </li>
+          <li>
+            <div class="radii-stage"><span class="shape shape--soft" aria-hidden="true">Aa</span></div>
+            <code>--radius-soft</code><span class="rval">7px</span><p>Certification stamp</p>
+          </li>
+          <li>
+            <div class="radii-stage"><span class="shape shape--menu" aria-hidden="true">Menu</span></div>
+            <code>--radius-menu</code><span class="rval">15px</span><p>Mobile menu at ≤640</p>
+          </li>
+          <li>
+            <div class="radii-stage"><span class="shape shape--menulg" aria-hidden="true">Menu</span></div>
+            <code>--radius-menu-lg</code><span class="rval">20px</span><p>Mobile menu above 640</p>
+          </li>
+          <li>
+            <div class="radii-stage"><span class="shape shape--pill">Dukung Kami</span></div>
+            <code>--radius-pill</code><span class="rval">999px</span><p>Buttons, nav, pills</p>
+          </li>
+          <li>
+            <div class="radii-stage"><span class="shape shape--round" aria-hidden="true">1</span></div>
+            <code>--radius-round</code><span class="rval">50%</span><p>Icon buttons, badges</p>
+          </li>
+        </ul>
+
+        <div class="sub-head">
+          <h3>Keylines</h3>
+          <p class="sub-note">Cyan marks structure; blue carries weight.</p>
+        </div>
+        <ul class="keylines">
+          <li>
+            <div class="key key--card" aria-hidden="true"></div>
+            <code>1px --home-line</code>
+            <span>Card and feature-head outline</span>
+          </li>
+          <li>
+            <div class="key key--cyan" aria-hidden="true"><i></i><i></i><i></i></div>
+            <code>2px --home-cyan</code>
+            <span>Facts and place-grid top rule</span>
+          </li>
+          <li>
+            <div class="key key--bar" aria-hidden="true"><i></i></div>
+            <code>104 × 3px --home-blue</code>
+            <span>Heading rule under centred section intros</span>
+          </li>
+        </ul>
+
+        <div class="sub-head">
+          <h3>Elevation</h3>
+          <p class="sub-note">Three shadows in the whole system, all tinted deep blue.</p>
+        </div>
+        <div class="elev">
+          <figure class="elev-item">
+            <div class="elev-stage">
+              <div class="sheet sheet--rest">
+                <div class="sheet-art" aria-hidden="true">
+                  <svg viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M120 62c-22-15-48-18-78-12v105c30-6 56-2 78 13 22-15 48-19 78-13V50c-30-6-56-3-78 12v106ZM63 76c15-1 28 2 39 8M63 98c15-1 28 2 39 8M139 84c11-6 24-9 39-8M139 106c11-6 24-9 39-8"/><ellipse cx="176" cy="34" rx="8" ry="10"/><path d="M164 46c8-6 16-6 24 0M172 44l-16 16M182 44l-14 18"/></svg>
+                </div>
+                <div class="sheet-cap"><span class="sheet-num">1</span><strong>Dream School</strong></div>
+              </div>
+            </div>
+            <figcaption><code>--shadow-lift</code><span>0 12px 25px rgba(0, 46, 72, .13) · sheet at rest</span></figcaption>
+          </figure>
+          <figure class="elev-item">
+            <div class="elev-stage">
+              <div class="sheet sheet--hover">
+                <div class="sheet-art" aria-hidden="true">
+                  <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 34c-11-8-24-9-39-6v52c15-3 28-1 39 7 11-8 24-11 39-7V28c-15-3-28-2-39 6v53ZM32 41c7-.5 14 1 19 4M32 52c7-.5 14 1 19 4M69 45c5-3 12-4.5 20-4M69 56c5-3 12-4.5 20-4"/></svg>
+                </div>
+                <div class="sheet-cap"><span class="sheet-num">1</span><strong>Dream School</strong></div>
+              </div>
+            </div>
+            <figcaption><code>--shadow-lift-hover</code><span>0 18px 32px rgba(0, 46, 72, .2) · lifts −5px on hover</span></figcaption>
+          </figure>
+          <figure class="elev-item">
+            <div class="elev-stage">
+              <div class="menu-demo">
+                <span>Beranda</span>
+                <span>Tentang Kami</span>
+                <span>Berita &amp; Publikasi</span>
+              </div>
+            </div>
+            <figcaption><code>--shadow-menu</code><span>0 18px 35px rgba(0, 47, 71, .18) · collapsed mobile menu</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ Imagery & pattern ══════════════════════════════════════════ -->
+    <section class="sec sec--blue" id="imagery" aria-labelledby="imagery-h">
+      <div class="shell">
+        <header class="sec-head">
+          <h2 id="imagery-h">Imagery &amp; pattern</h2>
+          <p>Complementary artwork drawn from the same tokens: contour backdrops, watercolour paper grounds, plus ten hand-drawn marker doodles with loose watercolor fills.</p>
+        </header>
+
+        <div class="sub-head">
+          <h3>Contours — variations</h3>
+          <p class="sub-note">Three contour shapes rather than recolours: an elongated ridge, a five-lobed bloom for light grounds, and a single-centre pear drop.</p>
+        </div>
+        <ul class="pattern-grid">
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch backdrop-contours-1" style="background-color: var(--home-blue)"></div></div>
+              <figcaption><strong>Ridge</strong><code>.backdrop-contours-1</code><span>960 × 560 backdrop · elongated ridge contours, white alphas + cyan</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch backdrop-contours-2" style="background-color: var(--home-paper)"></div></div>
+              <figcaption><strong>Lobed</strong><code>.backdrop-contours-2</code><span>960 × 560 backdrop · five-lobed contours in blue and cyan for light grounds</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch backdrop-contours-3" style="background-color: var(--home-blue)"></div></div>
+              <figcaption><strong>Pear</strong><code>.backdrop-contours-3</code><span>960 × 560 backdrop · single-centre pear contours, white alphas + cyan</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <div class="sub-head">
+          <h3>Paper</h3>
+          <p class="sub-note">Three watercolour paper grounds in the giant gradient-blob style — warm, sky and deep. The first is the background behind the illustration cards; apply them with <code>.wash-paper</code>, <code>.wash-paper-2</code> and <code>.wash-paper-3</code>.</p>
+        </div>
+        <ul class="pattern-grid">
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch wash-paper" style="background-color: var(--home-paper)"></div></div>
+              <figcaption><strong>Warm paper</strong><code>.wash-paper</code><span>720 × 420 ground · cream and ivory gradient blobs with soft blue hints · used behind the illustration cards</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch wash-paper-2" style="background-color: var(--home-white)"></div></div>
+              <figcaption><strong>Sky paper</strong><code>.wash-paper-2</code><span>720 × 420 ground · pale sky-blue gradient blobs with white cloud cores</span></figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="pat">
+              <div class="pat-stage"><div class="pat-swatch wash-paper-3" style="background-color: var(--home-deep)"></div></div>
+              <figcaption><strong>Deep paper</strong><code>.wash-paper-3</code><span>720 × 420 ground · deep teal-blue gradient blobs with a glowing cyan core</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <div class="sub-head">
+          <h3>Illustrations</h3>
+          <p class="sub-note">240 × 200 hand-drawn doodles: wobbly ink linework in <code>--home-text</code> over loose watercolor fills mixed from <code>--home-blue</code> and <code>--home-cyan</code>, each on a <code>.wash-paper</code> ground. Files live in <code>public/assets/design/</code>.</p>
+        </div>
+        <div class="illus-grid">
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-bridge.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">01</span><strong>Jembatan</strong></div>
+            </div>
+            <figcaption><code>illus-bridge.svg</code><span>Bridges, access and infrastructure figures.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-map.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">02</span><strong>Peta</strong></div>
+            </div>
+            <figcaption><code>illus-map.svg</code><span>Wilayah headers, routes and place pages.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-boat.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">03</span><strong>Perahu</strong></div>
+            </div>
+            <figcaption><code>illus-boat.svg</code><span>Disaster response, aid convoys and island logistics.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-report.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">04</span><strong>Laporan</strong></div>
+            </div>
+            <figcaption><code>illus-report.svg</code><span>Laporan, publications and accountability reports.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-notebook.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">05</span><strong>Catatan</strong></div>
+            </div>
+            <figcaption><code>illus-notebook.svg</code><span>Kabar, field notes and story headers.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-partners.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">06</span><strong>Mitra</strong></div>
+            </div>
+            <figcaption><code>illus-partners.svg</code><span>Mitra, collaboration and partnership blocks.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-disaster.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">07</span><strong>Bencana</strong></div>
+            </div>
+            <figcaption><code>illus-disaster.svg</code><span>Penanganan bencana alam — emergency shelter, aid supplies and field response.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-reconciliation.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">08</span><strong>Rekonsiliasi</strong></div>
+            </div>
+            <figcaption><code>illus-reconciliation.svg</code><span>Rekonsiliasi konflik sosial — handshake, dialogue and shared peace.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-empowerment.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">09</span><strong>Pemberdayaan</strong></div>
+            </div>
+            <figcaption><code>illus-empowerment.svg</code><span>Pemberdayaan masyarakat — watering cans and growing community livelihoods.</span></figcaption>
+          </figure>
+          <figure class="illus">
+            <div class="illus-card wash-paper">
+              <div class="illus-art"><img src="/assets/design/illus-health.svg" alt="" width="240" height="200"></div>
+              <div class="illus-cap"><span class="sheet-num">10</span><strong>Kesehatan</strong></div>
+            </div>
+            <figcaption><code>illus-health.svg</code><span>Kesehatan — heart, pulse and clean water.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ Motion ══════════════════════════════════════════════════════ -->
+    <section class="sec" id="motion" aria-labelledby="motion-h">
+      <div class="shell">
+        <header class="sec-head">
+          <h2 id="motion-h">Motion</h2>
+          <p>Motion is reserved for feedback: a button's colour, a sheet's lift, a photograph losing its grey. Three durations, two curves, nothing longer than 240 ms on the homepage.</p>
+        </header>
+
+        <div class="motion-grid">
+          <ul class="motion-list">
+            <li>
+              <span class="ms">140<small>ms</small></span>
+              <div><code>--dur-micro</code><p>Inherited primitive duration for shared micro-interactions.</p></div>
+            </li>
+            <li>
+              <span class="ms">180<small>ms</small></span>
+              <div><code>--dur-quick</code><p>Button colour, border and filter; grayscale photo releases on card hover.</p></div>
+            </li>
+            <li>
+              <span class="ms">240<small>ms</small></span>
+              <div><code>--dur-base</code><p>Programme sheet lift and shadow on hover.</p></div>
+            </li>
+          </ul>
+          <div class="motion-demos">
+            <figure class="demo">
+              <div class="demo-stage demo-stage--btn">
+                <button class="btn btn--white" type="button">Telusuri Program</button>
+              </div>
+              <figcaption><code>180ms ease</code><span>Hover the white button — the ground shifts to cyan and the copy to cyan ink.</span></figcaption>
+            </figure>
+            <figure class="demo">
+              <div class="demo-stage demo-stage--paper">
+                <div class="sheet sheet--live" tabindex="0">
+                  <div class="sheet-art" aria-hidden="true">
+                    <svg viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 160h176M82 160V58h24v102M76 58h36V40H76zM106 70h50c22 0 29 11 29 29v15M156 70v35h29M180 110v8M186 108v8M172 124h24l-4 18h-16z"/><ellipse cx="52" cy="42" rx="8" ry="10"/><path d="M52 52c-4 16-2 30 4 42M56 94l-6 44M56 94l8 42M54 62l52 10M56 70l52 10"/><ellipse cx="212" cy="92" rx="7" ry="9"/><path d="M212 101c2 10 2 20-2 28M210 129l-4 28M210 129l8 26M210 108l-14 12"/></svg>
+                  </div>
+                  <div class="sheet-cap"><span class="sheet-num">6</span><strong>Kesehatan</strong></div>
+                </div>
+              </div>
+              <figcaption><code>240ms ease</code><span>Hover or focus the sheet — it lifts 5 px and deepens its shadow.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="ease-row">
+          <figure class="ease">
+            <svg viewBox="0 0 140 110" width="140" height="110" role="img" aria-label="Easing curve cubic-bezier(0.2, 0.7, 0.2, 1)">
+              <path class="ease-axis" d="M10 100 H130 M10 100 V10"/>
+              <path class="ease-curve" d="M10 100 C 34 37, 34 10, 130 10"/>
+            </svg>
+            <figcaption><code>--ease</code><span>cubic-bezier(0.2, 0.7, 0.2, 1) — inherited curve for shared primitives.</span></figcaption>
+          </figure>
+          <div class="ease-note">
+            <h3 class="sub">Curves in use</h3>
+            <p>Homepage transitions use the keyword <code>ease</code> (<code>--ease-ui</code>) at 180 ms and 240 ms. The steeper inherited <code>--ease</code> curve belongs to <code>site.css</code> primitives.</p>
+            <p class="note-inline"><span class="note-mark" aria-hidden="true"></span><strong>Reduced motion.</strong> Under <code>prefers-reduced-motion: reduce</code> every homepage transition and animation collapses to 0.01 ms and smooth scrolling turns off.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="shell foot-grid">
+      <div>
+        <p class="foot-brand">Nurani Dunia<span>.</span></p>
+        <p class="foot-note">Homepage design tokens, extracted on 25 December 2026 from the rendered homepage at 1440 px and consolidated into <code>design-tokens.css</code> — now imported by <code>home.css</code> and used across the existing components.</p>
+      </div>
+      <dl class="foot-meta">
+        <div><dt>Token file</dt><dd>design-tokens.css</dd></div>
+        <div><dt>Sources</dt><dd>src/styles/home.css · src/styles/site.css</dd></div>
+        <div><dt>Typefaces</dt><dd>Spectral · Manrope · Fira Mono</dd></div>
+      </dl>
+    </div>
+  </footer>
+  </body>
+</html>

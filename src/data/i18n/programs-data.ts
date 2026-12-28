@@ -688,6 +688,7 @@ export const programIndexCopy: Record<Locale, ProgramIndexCopy> = {
         { term: "Program", detail: "26" },
         { term: "Tempat", detail: "33" },
         { term: "Model", detail: "3 tipe × 3 sifat" },
+        { term: "Arsip", detail: '<a href="/arsip-program/">Buka arsip program →</a>' },
       ],
     },
     categorySection: {
@@ -709,6 +710,7 @@ export const programIndexCopy: Record<Locale, ProgramIndexCopy> = {
         { term: "Programmes", detail: "26" },
         { term: "Places", detail: "33" },
         { term: "Model", detail: "3 types × 3 natures" },
+        { term: "Archive", detail: '<a href="/arsip-program/">Open programme archive →</a>' },
       ],
     },
     categorySection: {
@@ -730,6 +732,7 @@ export const programIndexCopy: Record<Locale, ProgramIndexCopy> = {
         { term: "Programas", detail: "26" },
         { term: "Lugares", detail: "33" },
         { term: "Modelo", detail: "3 tipos × 3 naturalezas" },
+        { term: "Archivo", detail: '<a href="/arsip-program/">Abrir archivo de programas →</a>' },
       ],
     },
     categorySection: {
@@ -751,6 +754,7 @@ export const programIndexCopy: Record<Locale, ProgramIndexCopy> = {
         { term: "项目", detail: "26" },
         { term: "地点", detail: "33" },
         { term: "模型", detail: "3 种类型 × 3 种性质" },
+        { term: "档案", detail: '<a href="/arsip-program/">打开项目档案 →</a>' },
       ],
     },
     categorySection: {
@@ -914,7 +918,6 @@ export type ArsipPageCopy = {
   trail: { href?: string; label: string }[];
   title: string;
   description: string;
-  pills: string[];
   headTitle: string;
   content: string[];
   meta: { term: string; detail: string }[];
@@ -929,16 +932,15 @@ export const arsipPageCopy: Record<Locale, ArsipPageCopy> = {
     ],
     title: "Arsip program — Yayasan Nurani Dunia",
     description: "Arsip lengkap program Yayasan Nurani Dunia: semua post terbit, dengan filter level, tema, mitra, tahun, dan wilayah.",
-    pills: ["Program", "Arsip"],
     headTitle: "Arsip program",
     content: [
       "Semua program yang pernah dan sedang berjalan. Filter menurut level, tema, mitra, tahun, dan wilayah.",
-      '<a href="/program/">← Kembali ke program pilihan</a>',
     ],
     meta: [
       { term: "Program", detail: "{n} post terbit" },
       { term: "Level", detail: "L1–L5 (contoh)" },
       { term: "Urut", detail: "Terbaru" },
+      { term: "Lima Tingkat Keterlibatan", detail: '<a href="/program/">Lihat →</a>' },
     ],
   },
   en: {
@@ -949,16 +951,15 @@ export const arsipPageCopy: Record<Locale, ArsipPageCopy> = {
     ],
     title: "Programme archive — Yayasan Nurani Dunia",
     description: "Complete archive of Yayasan Nurani Dunia programmes: every published post, filterable by level, theme, partner, year, and region.",
-    pills: ["Programmes", "Archive"],
     headTitle: "Programme archive",
     content: [
       "Every programme past and present. Filter by level, theme, partner, year, and region.",
-      '<a href="/program/">← Back to selected programmes</a>',
     ],
     meta: [
       { term: "Programmes", detail: "{n} published posts" },
       { term: "Level", detail: "L1–L5 (sample)" },
       { term: "Sort", detail: "Newest first" },
+      { term: "Five Levels of Engagement", detail: '<a href="/program/">View →</a>' },
     ],
   },
   es: {
@@ -969,16 +970,15 @@ export const arsipPageCopy: Record<Locale, ArsipPageCopy> = {
     ],
     title: "Archivo de programas — Yayasan Nurani Dunia",
     description: "Archivo completo de los programas de Yayasan Nurani Dunia: todas las entradas publicadas, filtrables por nivel, tema, socio, año y región.",
-    pills: ["Programas", "Archivo"],
     headTitle: "Archivo de programas",
     content: [
       "Todos los programas pasados y presentes. Filtra por nivel, tema, socio, año y región.",
-      '<a href="/program/">← Volver a los programas seleccionados</a>',
     ],
     meta: [
       { term: "Programas", detail: "{n} entradas publicadas" },
       { term: "Nivel", detail: "L1–L5 (ejemplo)" },
       { term: "Orden", detail: "Más recientes primero" },
+      { term: "Cinco Niveles de Participación", detail: '<a href="/program/">Ver →</a>' },
     ],
   },
   zh: {
@@ -989,16 +989,15 @@ export const arsipPageCopy: Record<Locale, ArsipPageCopy> = {
     ],
     title: "项目档案 — Yayasan Nurani Dunia",
     description: "Yayasan Nurani Dunia 项目完整档案：所有已发布文章，可按层级、主题、合作伙伴、年份和地区筛选。",
-    pills: ["项目", "档案"],
     headTitle: "项目档案",
     content: [
       "所有曾开展和正在开展的项目。可按层级、主题、合作伙伴、年份和地区筛选。",
-      '<a href="/program/">← 返回精选项目</a>',
     ],
     meta: [
       { term: "项目", detail: "{n} 篇已发布文章" },
       { term: "层级", detail: "L1–L5（示例）" },
       { term: "排序", detail: "按最新排序" },
+      { term: "五个参与层级", detail: '<a href="/program/">查看 →</a>' },
     ],
   },
 };

@@ -4,9 +4,12 @@
  * CTA buttons and a field-note image carousel (Hero variant), the
  * "Catatan Lapangan" lead (HeroNotes variant): warm paper copy column beside
  * a full-colour documentary photograph with the field-note card pinned across
- * the photo's edge, or the poster lead (HeroPoster variant): a full-bleed
- * field photograph behind a blue headline plate and a paper field-note docket.
+ * the photo's edge, the poster lead (HeroPoster variant): a full-bleed
+ * field photograph behind a blue headline plate and a paper field-note docket,
+ * or the campaign lead (HeroRibbon variant): a blue field with the hero
+ * headline and actions above a full-bleed ribbon of the three field notes.
  */
+import "../../styles/hero-redesign-2.css";
 import "../../styles/hero-redesign-4.css";
 import Section from "./Section.astro";
 import ProgramList from "./ProgramList.astro";
@@ -18,7 +21,7 @@ import { localeHref, localizeHtml } from "../../lib/i18n";
 export type { HeroCta, HeroImage };
 
 interface Props {
-  variant?: "Programs" | "Hero" | "HeroNotes" | "HeroPoster";
+  variant?: "Programs" | "Hero" | "HeroNotes" | "HeroPoster" | "HeroRibbon";
   title?: string;
   subTitle?: string;
   posts?: Post[];
@@ -117,11 +120,124 @@ const noteCtas = ctas.map((item, index): { href: string; label: string; kind: "p
   kind: (item.style ?? (index === 0 ? "white" : "outline-light")) === "outline-light" ? "ghost" : "primary",
 }));
 const noteDeck = localizeHtml(locale, hero.deck);
+
+/** HeroRibbon: two display lines, with the closing word carried in soft cyan. */
+const ribbonTitle = title ?? hero.title;
+const ribbonWords = ribbonTitle.trim().split(/\s+/).filter(Boolean);
+const ribbonMid = Math.ceil(ribbonWords.length / 2);
+const ribbonLineOne = ribbonWords.slice(0, ribbonMid).join(" ");
+const ribbonTail = ribbonWords.slice(ribbonMid);
+const ribbonAccent = ribbonTail.pop() ?? "";
+const ribbonLineTwo = ribbonTail.join(" ");
+const sectionClass = `ProgramsSection ProgramsSection--${variant}`;
 ---
 
-{variant === "HeroPoster" ? (
+{variant === "HeroRibbon" ? (
   <section
-    class="hp-hero hero:primary"
+    class={`hb-hero hero:primary ${sectionClass}`}
+    aria-labelledby="home-title"
+    data-hb-carousel
+    data-hb-pause-label={hero.pauseAuto}
+    data-hb-play-label={hero.playAuto}
+  >
+    <div class="hb-top">
+      <div class="hb-shell">
+        <div class="hb-head">
+          <div class="hb-copy">
+            <h1 id="home-title" class="hb-title" lang={titleLang}>
+              <span class="hb-title-line">{ribbonLineOne}</span>
+              <span class="hb-title-line">
+                {ribbonLineTwo}{ribbonLineTwo && ribbonAccent ? " " : ""}
+                {ribbonAccent && <span class="hb-title-accent">{ribbonAccent}</span>}
+              </span>
+            </h1>
+            <p class="hb-deck" set:html={noteDeck} />
+            <div class="hb-actions">
+              {noteCtas.map((item) => (
+                <a class:list={["hb-btn", `hb-btn--${item.kind}`]} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="hb-nav" data-hb-pause>
+            <div class="hb-count">
+              <strong data-hb-current>01</strong>
+              <span>/ {totalLabel}</span>
+            </div>
+            <div class="hb-controls">
+              <button type="button" class="hb-round hb-toggle" data-hb-toggle aria-label={hero.pauseAuto}>
+                <svg class="hb-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+                <svg class="hb-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" /></svg>
+              </button>
+              <button type="button" class="hb-round" data-hb-prev aria-label={hero.prevAria}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+              </button>
+              <button type="button" class="hb-round hb-round--solid" data-hb-next aria-label={hero.nextAria}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="hb-stories"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={hero.notesAria}
+      data-hb-stories
+      data-hb-pause
+    >
+      {noteSlides.map((slide) => (
+        <a
+          class:list={["hb-story", { "is-active": slide.index === 0 }]}
+          href={slide.href}
+          data-hb-story
+          data-index={slide.index}
+          aria-label={slide.openLabel}
+          aria-current={slide.index === 0 ? "true" : undefined}
+        >
+          <span class="hb-story-media">
+            <img
+              class="hb-story-img"
+              src={slide.visual}
+              alt=""
+              width="1600"
+              height="1199"
+              loading={slide.index === 0 ? "eager" : "lazy"}
+              fetchpriority={slide.index === 0 ? "high" : undefined}
+              decoding={slide.index === 0 ? "sync" : "async"}
+            />
+            <span class="hb-story-progress" aria-hidden="true"><i></i></span>
+            <span class="hb-story-top">
+              <span class="hb-story-id">
+                <strong>{slide.number}</strong>
+                <span>{hero.fieldNotePill}</span>
+              </span>
+              <span class="hb-story-go" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </span>
+            </span>
+          </span>
+          <span class="hb-story-panel">
+            <span class="hb-story-extra">
+              <span class="hb-story-note">{slide.note}</span>
+              <span class="hb-story-meta">{slide.meta}</span>
+            </span>
+            <span class="hb-story-title">{slide.title}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <p class="hb-sr" aria-live="polite" aria-atomic="true" data-hb-status></p>
+  </section>
+) : variant === "HeroPoster" ? (
+  <section
+    class={`hp-hero hero:primary ${sectionClass}`}
     aria-labelledby="home-title"
     aria-roledescription="carousel"
     aria-label={hero.notesAria}
@@ -226,18 +342,14 @@ const noteDeck = localizeHtml(locale, hero.deck);
     </div>
   </section>
 ) : variant === "Hero" ? (
-  <section class="home-hero hero:primary" aria-labelledby="home-title">
+  <section class={`home-hero hero:primary ${sectionClass}`} aria-labelledby="home-title">
     <div class="home-hero-visuals" aria-hidden="true">
-      {slides.map((slide, index) => (
-        <img
-          src={slide.visual}
-          alt=""
-          data-hero-visual={index}
-          hidden={index !== 0}
-          fetchpriority={index === 0 ? "high" : undefined}
-          decoding="sync"
-        />
-      ))}
+      <img
+        src="/assets/img/hero-children-peace.jpg"
+        alt=""
+        fetchpriority="high"
+        decoding="sync"
+      />
     </div>
 
     <div class="home-hero-copy">
@@ -305,7 +417,7 @@ const noteDeck = localizeHtml(locale, hero.deck);
   </section>
 ) : variant === "HeroNotes" ? (
   <section
-    class="hr-hero hero:primary"
+    class={`hr-hero hero:primary ${sectionClass}`}
     aria-labelledby="home-title"
     aria-roledescription="carousel"
     aria-label={hero.notesAria}
@@ -445,7 +557,7 @@ const noteDeck = localizeHtml(locale, hero.deck);
     </div>
   </section>
 ) : (
-  <Section title={title ?? ""} side={subTitle}>
+  <Section title={title ?? ""} side={subTitle} class={sectionClass}>
     <ProgramList posts={posts} />
   </Section>
 )}
@@ -665,6 +777,179 @@ const noteDeck = localizeHtml(locale, hero.deck);
   }
 
   document.querySelectorAll<HTMLElement>("[data-hr-carousel]").forEach(initHeroNotes);
+
+  const HB_DURATION = 8000;
+
+  function initHeroRibbon(hero: HTMLElement) {
+    const stories = hero.querySelector<HTMLElement>("[data-hb-stories]");
+    const tiles = Array.from(hero.querySelectorAll<HTMLAnchorElement>("[data-hb-story]"));
+    const prev = hero.querySelector<HTMLButtonElement>("[data-hb-prev]");
+    const next = hero.querySelector<HTMLButtonElement>("[data-hb-next]");
+    const toggle = hero.querySelector<HTMLButtonElement>("[data-hb-toggle]");
+    const current = hero.querySelector<HTMLElement>("[data-hb-current]");
+    const status = hero.querySelector<HTMLElement>("[data-hb-status]");
+    if (tiles.length === 0) return;
+
+    const pauseZones = Array.from(hero.querySelectorAll<HTMLElement>("[data-hb-pause]"));
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pauseLabel = hero.dataset.hbPauseLabel ?? "Pause";
+    const playLabel = hero.dataset.hbPlayLabel ?? "Play";
+    const pad = (value: number) => String(value + 1).padStart(2, "0");
+
+    let index = 0;
+    let timer: number | undefined;
+    let remaining = HB_DURATION;
+    let startedAt = 0;
+    let userPaused = false;
+    let hovering = false;
+    let focusWithin = false;
+
+    const clearTimer = () => {
+      if (timer === undefined) return;
+      window.clearTimeout(timer);
+      timer = undefined;
+    };
+
+    const hold = () => {
+      if (timer === undefined) return;
+      window.clearTimeout(timer);
+      timer = undefined;
+      remaining = Math.max(0, remaining - (performance.now() - startedAt));
+    };
+
+    const isHeld = () =>
+      motionQuery.matches || userPaused || hovering || focusWithin || document.hidden;
+
+    const schedule = () => {
+      clearTimer();
+      if (isHeld()) return;
+      startedAt = performance.now();
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        show(index + 1, false);
+      }, Math.max(remaining, 250));
+    };
+
+    const syncPause = () => {
+      const held = isHeld();
+      if (held) hold();
+      else if (timer === undefined) schedule();
+
+      hero.classList.toggle("is-live", !motionQuery.matches);
+      hero.classList.toggle("is-paused", held);
+      hero.classList.toggle("is-user-paused", userPaused);
+      stories?.classList.toggle("is-paused", held);
+
+      if (toggle) {
+        const label = userPaused ? playLabel : pauseLabel;
+        toggle.setAttribute("aria-label", label);
+        toggle.setAttribute("title", label);
+      }
+      if (status) {
+        status.setAttribute("aria-live", userPaused || motionQuery.matches ? "polite" : "off");
+      }
+    };
+
+    const markTile = (tile: HTMLAnchorElement, active: boolean) => {
+      if (active) {
+        // Restart the CSS progress bar whenever a note becomes active.
+        if (tile.classList.contains("is-active")) {
+          tile.classList.remove("is-active");
+          void tile.offsetWidth;
+        }
+        tile.classList.add("is-active");
+        tile.setAttribute("aria-current", "true");
+      } else {
+        tile.classList.remove("is-active");
+        tile.removeAttribute("aria-current");
+      }
+    };
+
+    function show(nextIndex: number, manual: boolean) {
+      index = (nextIndex + tiles.length) % tiles.length;
+
+      tiles.forEach((tile, i) => markTile(tile, i === index));
+
+      if (current) current.textContent = pad(index);
+      if (status) status.textContent = tiles[index]?.getAttribute("aria-label") ?? "";
+
+      if (manual) userPaused = true;
+      hold();
+      clearTimer();
+      remaining = HB_DURATION;
+      syncPause();
+    }
+
+    tiles.forEach((tile, i) => {
+      tile.addEventListener("pointerenter", () => {
+        if (i !== index) show(i, false);
+      });
+      tile.addEventListener("focus", () => {
+        if (i !== index) show(i, false);
+      });
+    });
+
+    prev?.addEventListener("click", () => show(index - 1, true));
+    next?.addEventListener("click", () => show(index + 1, true));
+
+    toggle?.addEventListener("click", () => {
+      userPaused = !userPaused;
+      if (!userPaused) {
+        // Resume at once, even though pointer or focus is still inside the hero.
+        hovering = false;
+        focusWithin = false;
+        show(index, false);
+        return;
+      }
+      syncPause();
+    });
+
+    pauseZones.forEach((zone) => {
+      zone.addEventListener("pointerenter", () => {
+        hovering = true;
+        syncPause();
+      });
+      zone.addEventListener("pointerleave", () => {
+        hovering = false;
+        syncPause();
+      });
+    });
+
+    hero.addEventListener("focusin", (event) => {
+      const target = event.target;
+      focusWithin = target instanceof Element && target.matches(":focus-visible");
+      syncPause();
+    });
+
+    hero.addEventListener("focusout", (event) => {
+      const nextTarget = (event as FocusEvent).relatedTarget as Node | null;
+      if (nextTarget && hero.contains(nextTarget)) return;
+      focusWithin = false;
+      syncPause();
+    });
+
+    hero.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        show(index - 1, true);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        show(index + 1, true);
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => syncPause());
+
+    motionQuery.addEventListener("change", () => {
+      if (motionQuery.matches) userPaused = false;
+      syncPause();
+    });
+
+    syncPause();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-hb-carousel]").forEach(initHeroRibbon);
 
   const HP_DURATION = 8000;
 

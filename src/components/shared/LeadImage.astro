@@ -21,11 +21,11 @@ const { src, alt, caption, credit = ui.photoCredit, variant } = Astro.props;
 ---
 
 {variant === "hero" ? (
-  <figure class="ds03-hero ds03-bleed">
+  <figure class="ds03-hero ds03-bleed LeadImage LeadImage--hero">
     <img src={src} alt={alt} decoding="sync" />
   </figure>
 ) : (
-  <figure class="ds03-figure">
+  <figure class={`ds03-figure LeadImage LeadImage--${variant ?? "Default"}`}>
     <img src={src} alt={alt} decoding="sync" />
     <figcaption>
       <span>{caption ?? ""}</span>

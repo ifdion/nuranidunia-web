@@ -1,0 +1,85 @@
+---
+/**
+ * Redesign 2 for the ProgramsSection "Hero" variant — "HeroRibbon".
+ * Route: /dev/components/programs-section/hero/2/
+ *
+ * Rebuilt on the /design-token system and carried by the "HeroRibbon" variant
+ * of ProgramsSection: a primary-blue field (Spectral italic headline, Manrope
+ * deck, pill actions, Spectral index and round controls) above a full-bleed
+ * ribbon of the three field notes, each on warm paper with the photo-field
+ * wash and cyan active signal.
+ */
+import "../../../../../../styles/design-tokens.css";
+import "../../../../../../styles/hero-redesign-2.css";
+
+import spectral400Italic from "../../../../../../fonts/spectral-400-italic-latin.woff2?url";
+import manrope from "../../../../../../fonts/manrope-var-latin.woff2?url";
+
+import ProgramsSection from "../../../../../../components/shared/ProgramsSection.astro";
+import { getHomeCopy } from "../../../../../../data/home-i18n";
+
+const home = getHomeCopy("id");
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProgramsSection · Hero 2 — HeroRibbon — Yayasan Nurani Dunia</title>
+    <meta
+      name="description"
+      content="Varian HeroRibbon ProgramsSection: bidang biru utama dengan judul Spectral miring, tombol pil, dan pita penuh tiga catatan lapangan di atas kertas hangat."
+    />
+    <meta name="theme-color" content="#00679f" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href={spectral400Italic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <style is:global>
+      body.hb-page {
+        margin: 0;
+        overflow-x: clip;
+        background: var(--home-paper);
+        color: var(--home-text);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body.hb-page astro-dev-toolbar {
+        display: none !important;
+      }
+
+      .hb-skip {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 100;
+        padding: 10px 16px;
+        border-radius: var(--radius-pill);
+        background: var(--home-white);
+        color: var(--home-blue);
+        font-family: var(--sans);
+        font-size: var(--type-small);
+        text-decoration: none;
+        transform: translateY(-180%);
+        transition: transform 160ms var(--ease-ui);
+      }
+
+      .hb-skip:focus-visible {
+        transform: translateY(0);
+        outline: 2px solid var(--home-cyan);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+
+  <body class="hb-page">
+    <a class="hb-skip" href="#hb-main">Lewati ke konten</a>
+
+    <main id="hb-main">
+      <ProgramsSection variant="HeroRibbon" locale="id" copy={home} />
+    </main>
+  </body>
+</html>

@@ -234,7 +234,6 @@
     });
   }
   var fieldNoteSlides = Array.prototype.slice.call(document.querySelectorAll(".hero-slide[data-slide]"));
-  var heroVisuals = Array.prototype.slice.call(document.querySelectorAll("[data-hero-visual]"));
   var slideDots = Array.prototype.slice.call(document.querySelectorAll(".slide-dot"));
   var slideCount = document.querySelector(".slide-count");
   var slidePrev = document.querySelector(".slide-prev");
@@ -250,9 +249,6 @@
       slideIndex = (next + fieldNoteSlides.length) % fieldNoteSlides.length;
       fieldNoteSlides.forEach(function (slide, index) {
         slide.hidden = index !== slideIndex;
-      });
-      heroVisuals.forEach(function (visual, index) {
-        visual.hidden = index !== slideIndex;
       });
       slideDots.forEach(function (dot, index) {
         var current = index === slideIndex;

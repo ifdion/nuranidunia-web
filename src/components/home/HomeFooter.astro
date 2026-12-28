@@ -1,14 +1,13 @@
 ---
-import { getHomeCopy, type HomeCopy, type Locale } from "../../data/home-i18n";
+import { getHomeCopy, type Locale } from "../../data/home-i18n";
 import { localeFromPath, localeHref } from "../../lib/i18n";
 
 interface Props {
   locale?: Locale;
-  copy?: HomeCopy;
 }
 
-const { locale = localeFromPath(Astro.url.pathname), copy: copyProp } = Astro.props;
-const copy = copyProp ?? getHomeCopy(locale);
+const { locale = localeFromPath(Astro.url.pathname) } = Astro.props;
+const copy = getHomeCopy(locale);
 const columns = copy.footer.columns;
 ---
 

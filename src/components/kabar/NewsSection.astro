@@ -26,13 +26,14 @@ const { variant, items, title = {
   press: ui.newsPress,
   compact: "Kabar",
 }[variant], moreLabel } = Astro.props;
-const moreHref = variant === "highlights" ? "/kabar/" : undefined;
 const compactLead = items[0];
 const compactLeadHref = compactLead?.href ? localeHref(locale, compactLead.href) : undefined;
+const kickerPills = (kicker?: string) =>
+  kicker ? kicker.split("·").map((part) => part.trim()).filter(Boolean) : [];
 ---
 
 {variant === "compact" ? (
-  <section class="home-news wrap news-archive:compact" id="kabar" aria-labelledby="news-title">
+  <section class="home-news wrap news-archive:compact NewsSection NewsSection--compact" id="kabar" aria-labelledby="news-title">
     <header class="home-section-heading">
       <h2 id="news-title">{title}</h2>
       <a class="home-button home-button--outline" href={localeHref(locale, "/kabar/")}>
@@ -48,9 +49,12 @@ const compactLeadHref = compactLead?.href ? localeHref(locale, compactLead.href)
             <a href={compactLeadHref}>
               {compactLead.image && <img src={compactLead.image} alt={compactLead.alt ?? ""} />}
               <div class="home-news-body">
-                {compactLead.kicker && <span class="home-meta-pill">{compactLead.kicker}</span>}
+                {compactLead.kicker && (
+                  <div class="home-news-pills">
+                    {kickerPills(compactLead.kicker).map((pill) => <span class="home-meta-pill">{pill}</span>)}
+                  </div>
+                )}
                 <h3>{compactLead.title}</h3>
-                {compactLead.deck && <p>{compactLead.deck}</p>}
                 {compactLead.meta && <div class="home-news-meta"><span>{compactLead.meta}</span></div>}
               </div>
             </a>
@@ -58,9 +62,12 @@ const compactLeadHref = compactLead?.href ? localeHref(locale, compactLead.href)
             <div>
               {compactLead.image && <img src={compactLead.image} alt={compactLead.alt ?? ""} />}
               <div class="home-news-body">
-                {compactLead.kicker && <span class="home-meta-pill">{compactLead.kicker}</span>}
+                {compactLead.kicker && (
+                  <div class="home-news-pills">
+                    {kickerPills(compactLead.kicker).map((pill) => <span class="home-meta-pill">{pill}</span>)}
+                  </div>
+                )}
                 <h3>{compactLead.title}</h3>
-                {compactLead.deck && <p>{compactLead.deck}</p>}
                 {compactLead.meta && <div class="home-news-meta"><span>{compactLead.meta}</span></div>}
               </div>
             </div>
@@ -80,9 +87,12 @@ const compactLeadHref = compactLead?.href ? localeHref(locale, compactLead.href)
                 <span class="home-news-card-image"><img src={item.image} alt={item.alt ?? ""} /></span>
               ))}
               <div class="home-news-body">
-                {item.kicker && <span class="home-meta-pill">{item.kicker}</span>}
+                {item.kicker && (
+                  <div class="home-news-pills">
+                    {kickerPills(item.kicker).map((pill) => <span class="home-meta-pill">{pill}</span>)}
+                  </div>
+                )}
                 <h3>{localHref ? <a href={localHref}>{item.title}</a> : item.title}</h3>
-                {item.deck && <p>{item.deck}</p>}
                 {item.meta && <span class="home-news-meta">{item.meta}</span>}
               </div>
               {localHref && (
@@ -97,9 +107,8 @@ const compactLeadHref = compactLead?.href ? localeHref(locale, compactLead.href)
 ) : (
 <Section
   title={title}
+  class={`NewsSection NewsSection--${variant}`}
   variant={variant === "feed" ? "paper" : undefined}
-  moreHref={moreHref}
-  moreLabel={variant === "highlights" ? ui.viewAllNews : undefined}
   foot={variant === "feed" ? ui.newsFeedFoot : undefined}
 >
   {variant === "press" ? (

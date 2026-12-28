@@ -30,7 +30,7 @@ const { prose, rail } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 ---
 
-<div class="about-intro">
+<div class="about-intro ProseRail ProseRail--Default">
   <div class="prose">
     {prose.map((paragraph) => <p set:html={localizeHtml(locale, paragraph)} />)}
   </div>

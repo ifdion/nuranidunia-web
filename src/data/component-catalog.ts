@@ -1,5 +1,5 @@
 /**
- * Registry for the /components showcase. One entry per component: where it
+ * Registry for the /dev/components showcase. One entry per component: where it
  * lives, what it does, its props, live demos (props + slot HTML), and a usage
  * snippet. Demos reuse the site's real data so they render exactly as they do
  * on the pages.
@@ -26,23 +26,18 @@ import {
   universityPartners,
   ngoPartners,
   internationalPartners,
-  places,
   placeRegion,
   placePages,
   placeCoords,
   placePageList,
   mapLocationContent,
   mapPlaceContent,
-  mapPlacesContent,
   archiveRows,
   archiveVocabulary,
   categoryPages,
   linkDocuments,
   linkPages,
   mockHomeCopy,
-  mockProgramModelCopy,
-  mockProgramMatrixCopy,
-  mockQuote,
 } from "./component-mock-data";
 
 export type PropDoc = {
@@ -107,7 +102,7 @@ const programStackItems = mockHomeCopy.programs.items.map(({ code, name, href })
 const levelItems = mockHomeCopy.levels.items.map((level) => ({
   title: level.title,
   subTitle: level.meta,
-  role: level.role,
+
   body: level.body.map((paragraph) => `<p>${paragraph}</p>`).join(""),
 }));
 
@@ -125,6 +120,8 @@ const sectionChrome: PropDoc[] = [
   { name: "variant", type: '"paper"', description: "\"paper\" untuk bidang grey-green; tanpa prop ini putih." },
   { name: "id", type: "string", description: "id pada section." },
   { name: "brush", type: "boolean", description: "Garis brush cyan di atas kepala band." },
+  { name: "art", type: '"bridge" | "map" | "boat" | "report" | "notebook" | "partners"', description: "Opsional. Kartu ilustrasi sistem desain di kepala band." },
+  { name: "pattern", type: '"contours" | "contours-2"', description: "Opsional. Pola atau latar dari design-imagery.css di belakang band." },
 ];
 
 function sectionProps(...names: string[]): PropDoc[] {
@@ -297,22 +294,55 @@ export const catalog: ComponentEntry[] = [
 />`,
   },
   {
+    slug: "illustration",
+    name: "Illustration",
+    file: "shared/Illustration.astro",
+    summary:
+      "Kartu ilustrasi sistem desain: salah satu dari sepuluh doodle marker 240 × 200 (jembatan, peta, perahu, laporan, catatan, mitra, bencana, rekonsiliasi, pemberdayaan, kesehatan) di atas latar kertas cat air (.illus-card + .wash-paper dari design-imagery.css). Label mengikuti locale; nomor mengikuti urutan ilustrasi. Dipakai di kepala band (Section).",
+    props: [
+      { name: "name", type: '"bridge" | "map" | "boat" | "report" | "notebook" | "partners" | "disaster" | "reconciliation" | "empowerment" | "health"', description: "Wajib. Ilustrasi yang ditampilkan; memilih label lokal dan nomor urut." },
+      { name: "caption", type: "string", description: "Opsional. Catatan mono di bawah kartu." },
+    ],
+    demos: [
+      { title: "Peta", props: { name: "map" } },
+      { title: "Laporan", props: { name: "report", caption: "Dipakai pada band laporan dan publikasi." } },
+      { title: "Mitra", props: { name: "partners" } },
+      { title: "Perahu", props: { name: "boat" } },
+    ],
+    usage: `<Illustration name="map" />
+<Illustration name="report" caption="Laporan pertanggungjawaban" />`,
+  },
+  {
     slug: "section",
     name: "Section",
     file: "shared/Section.astro",
     summary:
-      "Band konten DS03 (ds03-band, full-bleed): judul serif uppercase di atas garis hairline, aksi outline opsional di kanan, isi (slot), dan catatan sumber dua bagian (ds03-band-foot) opsional. Varian \"paper\" memakai bidang grey-green. Cards dan Links memakai Section sebagai kerangka; slot bebas hanya untuk isi yang benar-benar unik.",
+      "Band konten DS03 (ds03-band, full-bleed): judul serif uppercase di atas garis hairline, aksi outline opsional di kanan, isi (slot), dan catatan sumber dua bagian (ds03-band-foot) opsional. Varian \"paper\" memakai bidang paper hangat. Bila diberi art, kartu ilustrasi sistem desain tampil di kepala band; pattern memasang pola atau latar dari design-imagery.css. Cards dan Links memakai Section sebagai kerangka; slot bebas hanya untuk isi yang benar-benar unik.",
     props: [
       { name: "title", type: "string", description: "Judul seksi (h2.ds03-title)." },
       { name: "side", type: "string", description: "Catatan pendek mono di kanan judul." },
       { name: "moreHref", type: "string", description: "Tautan \"more\" outline di kanan judul." },
       { name: "moreLabel", type: "string", description: "Label tautan more." },
-      { name: "variant", type: '"paper"', description: "\"paper\" untuk bidang grey-green; tanpa prop ini putih." },
+      { name: "variant", type: '"paper"', description: "\"paper\" untuk bidang paper hangat; tanpa prop ini putih." },
       { name: "id", type: "string", description: "id pada section." },
       { name: "foot", type: "[string, string]", description: "Dua bagian catatan sumber (ds03-band-foot)." },
       { name: "brush", type: "boolean", description: "Garis brush cyan di atas kepala band." },
+      { name: "art", type: '"bridge" | "map" | "boat" | "report" | "notebook" | "partners" | "disaster" | "reconciliation" | "empowerment" | "health"', description: "Opsional. Kartu ilustrasi sistem desain (Illustration) di kepala band." },
+      { name: "pattern", type: '"contours" | "contours-2"', description: "Opsional. Pola/latar dari design-imagery.css di belakang band." },
+      { name: "class", type: "string", description: "Opsional. Kelas tambahan pada band (identitas komponen atau hook halaman)." },
     ],
     demos: [
+      {
+        title: "Dengan ilustrasi dan pola",
+        props: {
+          title: "Akuntabilitas",
+          side: "Angka yang diterbitkan, bukan klaim dampak.",
+          variant: "paper",
+          art: "report",
+          pattern: "contours-2",
+        },
+        slot: "<p>Isi seksi dengan kepala berilustrasi.</p>",
+      },
       {
         title: "Dengan catatan samping",
         props: {
@@ -367,28 +397,24 @@ export const catalog: ComponentEntry[] = [
     slug: "cards",
     name: "Cards",
     file: "shared/Cards.astro",
-    summary: "Satu band kartu dengan tiga belas varian: Basic, Numbered, RoleGrid, Steps, Images, Figures, History, SubPrograms, ProgramStack, Levels, Numbers, PartnerWall, dan Timeline. Semua memakai CardItem[] yang sama: title wajib; subTitle, body, file, alt, href, dan role opsional.",
+    summary: "Satu band kartu dengan tiga belas varian: Basic, Numbered, RoleGrid, Steps, Images, Figures, History, SubPrograms, ProgramStack, Levels, Numbers, PartnerWall, dan Timeline. Semua memakai CardItem[] yang sama: title wajib; subTitle, body, file, alt, dan href opsional.",
     props: [
       { name: "variant", type: '"Basic" | "Numbered" | "RoleGrid" | "Steps" | "Images" | "Figures" | "History" | "SubPrograms" | "ProgramStack" | "Levels" | "Numbers" | "PartnerWall" | "Timeline"', description: "Wajib. Memilih tata letak; kontrak items sama untuk semua varian." },
       ...sectionProps("title", "foot"),
       { name: "subTitle", type: "string", description: "Opsional. Teks pendamping judul bagian." },
       { name: "items", type: "CardItem[]", description: "Wajib. Satu antarmuka untuk semua varian, diekspor dari lib/types.ts dan Cards.astro." },
       { name: "items[].title", type: "string", description: "Wajib. Judul utama; pernyataan untuk Numbered, nama mitra untuk Images/PartnerWall, nilai angka untuk Figures, judul tonggak untuk History/Timeline, nama tema untuk ProgramStack. Teks biasa." },
-      { name: "items[].subTitle", type: "string", description: "Opsional. Nama Inggris pada RoleGrid, label angka pada Figures, tahun/periode pada History/Timeline, atau kode tema (01–06) untuk ProgramStack. Teks biasa." },
+      { name: "items[].subTitle", type: "string", description: "Opsional. Nama Inggris pada RoleGrid, label angka pada Figures, tahun/periode pada History/Timeline, kode tema (01–06) untuk ProgramStack, atau keterangan level untuk Levels. Teks biasa." },
       { name: "items[].body", type: "string", description: "Opsional. Penjelasan pada Basic/RoleGrid/Steps/SubPrograms, jenis/periode pada Figures, isi tonggak pada History/Timeline, atau paragraf HTML pada Levels. Steps, History, Levels, dan Timeline merender HTML; escape teks dari data yang tidak tepercaya." },
       { name: "items[].file", type: "string", description: "Opsional. Nama berkas logo di /assets/img/partners/ untuk Images/PartnerWall, atau URL foto untuk History; tanpa berkas, title menjadi teks pengganti pada Images/PartnerWall dan entri History memakai tata letak tanpa foto." },
       { name: "items[].alt", type: "string", description: "Opsional. PartnerWall/History: teks alternatif gambar pada file; tanpa alt, PartnerWall memakai templat logoAlt dan History memakai title." },
       { name: "items[].href", type: "string", description: "Opsional. ProgramStack: URL tujuan lembar program; tanpa href, tautan jatuh ke /program/." },
-      { name: "items[].role", type: "string", description: "Opsional. Levels: lencana peran singkat di bawah judul." },
       { name: "moreLabel", type: "string", default: '"Lihat semua program"', description: "ProgramStack/PartnerWall: label tautan bagian; default \"Lihat semua program\" untuk ProgramStack dan allCta beranda untuk PartnerWall." },
-      { name: "moreHref", type: "string", default: '"/program/" / "/mitra/"', description: "ProgramStack/PartnerWall: URL tujuan tautan bagian; default /program/ untuk ProgramStack dan /mitra/ untuk PartnerWall." },
-      { name: "tag", type: "string", description: "Khusus Levels: pill tag di atas judul." },
       { name: "intro", type: "string", description: "Khusus Levels/Numbers/PartnerWall/Timeline: paragraf pengantar di bawah judul." },
       { name: "categories", type: "string[]", description: "Khusus PartnerWall: label kategori di bawah grid logo." },
       { name: "logoAlt", type: "string", description: "Khusus PartnerWall: templat teks alternatif logo, misalnya \"Logo {name}\"; default label UI terjemahan." },
       { name: "levelLabel", type: "string", default: '"Level {n}"', description: "Khusus Levels: template label nomor level." },
       { name: "ctaLabel", type: "string", description: "Khusus Numbers/Timeline: label tombol CTA; tanpa nilai ini tombol tidak ditampilkan." },
-      { name: "ctaHref", type: "string", default: '"/laporan/" / "/tentang/sejarah/"', description: "Khusus Numbers/Timeline: URL tujuan tombol CTA; default /laporan/ untuk Numbers dan /tentang/sejarah/ untuk Timeline." },
       { name: "source", type: "string (HTML)", description: "Khusus Numbers: catatan sumber HTML di bawah pengantar." },
       { name: "shape", type: '"streams" | "ladder"', default: '"streams"', description: "Khusus Steps: bentuk lingkup kerja atau langkah transfer." },
       { name: "columns", type: "4", description: "Khusus Steps: empat kolom untuk ladder." },
@@ -466,10 +492,6 @@ export const catalog: ComponentEntry[] = [
         props: {
           variant: "History",
           title: "Linimasa",
-          foot: [
-            "Disusun dari catatan pendiri, Tentang Kami, dan halaman program yayasan.",
-            "Arsip asli disimpan oleh yayasan.",
-          ],
           items: [
             { subTitle: "1999", title: "Yayasan berdiri", body: "Bersama akademisi, wartawan, dan aktivis, YND didirikan dengan semangat <em>Kita Semua Bersaudara</em>." },
             { subTitle: "2004", title: "Aceh", body: "Gempa dan tsunami memicu respon cepat; bantuan darurat berlanjut menjadi rehabilitasi dan rekonstruksi partisipatif.", file: "/assets/img/hero-aceh.jpg", alt: "Upacara bendera di depan bangunan yang rusak di Aceh." },
@@ -501,7 +523,6 @@ export const catalog: ComponentEntry[] = [
         props: {
           variant: "Levels",
           title: mockHomeCopy.levels.title,
-          tag: mockHomeCopy.levels.tag,
           intro: mockHomeCopy.levels.intro,
           levelLabel: mockHomeCopy.levels.levelLabel,
           items: levelItems,
@@ -553,7 +574,7 @@ export const catalog: ComponentEntry[] = [
 <Cards variant="History" title="Linimasa" items={[{ subTitle: "1999", title: "Yayasan berdiri", body: "Bersama akademisi, wartawan, dan aktivis, YND didirikan." }]} />
 <Cards variant="SubPrograms" title="Sub program" subTitle="Bagian-bagian di dalam program ini." items={subPrograms[category.slug]} />
 <Cards variant="ProgramStack" title="Contoh Enam Program" moreLabel="Lihat semua program" items={homeProgramItems(home)} />
-<Cards variant="Levels" title="Lima level keterlibatan" tag="Cara kami bekerja" intro="Pengantar level." levelLabel="Level {n}" items={homeLevelItems(home)} />
+<Cards variant="Levels" title="Lima level keterlibatan" intro="Pengantar level." levelLabel="Level {n}" items={homeLevelItems(home)} />
 <Cards variant="Numbers" title="Hasil kerja kami" intro="Pengantar angka." ctaLabel="Lihat Laporan Lengkap" source="Angka kegiatan, bukan klaim dampak." items={homeFigureItems(home)} />
 <Cards variant="PartnerWall" title="Mitra kami" intro="Pengantar mitra." categories={["Pemerintah", "Korporasi"]} logoAlt="Logo {name}" moreLabel="Semua Mitra" items={[{ title: "PwC", file: "pwc.png" }]} />
 <Cards variant="Timeline" title="Sejarah Yayasan" intro="Pengantar linimasa." ctaLabel="Lihat Selengkapnya" items={homeTimelineItems(home)} />`,
@@ -578,7 +599,6 @@ export const catalog: ComponentEntry[] = [
       { name: "items[].alt", type: "string", description: "Opsional. Compact: teks alternatif gambar mini; default dekoratif." },
       { name: "paper", type: "boolean", description: "Opsional. Latar grey-green untuk band; gunakan ini alih-alih variant=\"paper\"." },
       { name: "moreLabel", type: "string", description: "Khusus Compact: label tautan ke halaman laporan; default allCta beranda." },
-      { name: "moreHref", type: "string", default: '"/laporan/"', description: "Khusus Compact: URL tujuan tautan header dan tombol detail baris." },
       { name: "detailLabel", type: "string", description: "Khusus Compact: label tombol detail tiap baris; default detail beranda." },
       { name: "downloadLabel", type: "string", description: "Khusus Compact: label tombol unduh; default download beranda." },
       { name: "archiveNote", type: "string", description: "Khusus Compact: catatan untuk baris tanpa tautan; default archiveNote beranda." },
@@ -643,15 +663,16 @@ export const catalog: ComponentEntry[] = [
     slug: "programs-section",
     name: "ProgramsSection",
     file: "shared/ProgramsSection.astro",
-    summary: "Tiga tampilan: Programs (bawaan) membungkus ProgramList — kartu rekaman program atau catatan kosong; Hero menampilkan lead beranda dengan CTA opsional dan carousel catatan lapangan; HeroNotes adalah lead \"Catatan Lapangan\" — kolom salinan di atas kertas hangat bersanding foto dokumenter berwarna dengan kartu catatan yang menyatu pada tepi foto.",
+    summary: "Lima tampilan: Programs (bawaan) membungkus ProgramList — kartu rekaman program atau catatan kosong; Hero menampilkan lead beranda dengan CTA opsional dan carousel catatan lapangan; HeroNotes adalah lead \"Catatan Lapangan\" — kolom salinan di atas kertas hangat bersanding foto dokumenter berwarna dengan kartu catatan yang menyatu pada tepi foto; HeroPoster adalah lead poster — foto lapangan penuh warna, pelat judul biru, dan docket catatan lapangan di atas kertas; HeroRibbon adalah lead kampanye — bidang biru dengan judul Spectral miring dan tombol pil di atas pita penuh tiga catatan lapangan di atas kertas hangat.",
     props: [
-      { name: "variant", type: '"Programs" | "Hero" | "HeroNotes"', default: '"Programs"', description: "Opsional. Programs untuk daftar rekaman; Hero untuk lead beranda; HeroNotes untuk lead Catatan Lapangan (pratinjau: /components/programs-section/hero/1/)." },
+      { name: "variant", type: '"Programs" | "Hero" | "HeroNotes" | "HeroPoster" | "HeroRibbon"', default: '"Programs"', description: "Opsional. Programs untuk daftar rekaman; Hero untuk lead beranda; HeroNotes untuk lead Catatan Lapangan (pratinjau: /dev/components/programs-section/hero/1/); HeroPoster untuk lead poster (pratinjau: /dev/components/programs-section/hero/4/); HeroRibbon untuk lead kampanye berpita catatan lapangan (pratinjau: /dev/components/programs-section/hero/2/)." },
       { name: "posts", type: "Post[]", description: "Varian Programs: rekaman program." },
       ...sectionProps("title"),
       { name: "subTitle", type: "string", description: "Opsional. Teks pendamping judul bagian (varian Programs)." },
       { name: "cta", type: "HeroCta[]", description: "Khusus Hero dan HeroNotes: tombol CTA opsional; default dua tombol beranda. HeroNotes memetakan item pertama ke tombol utama dan gaya outline-light ke tombol hantu." },
       { name: "image", type: "HeroImage[]", description: "Khusus Hero dan HeroNotes: gambar dan kartu catatan lapangan opsional; default fieldNotes beranda." },
-      { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Khusus Hero dan HeroNotes: bahasa teks bawaan; tautan dan deck mengikuti locale." },
+      { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Khusus varian Hero (Hero, HeroNotes, HeroPoster, HeroRibbon): bahasa teks bawaan; tautan dan deck mengikuti locale." },
+      { name: "copy", type: "HomeCopy", description: "Opsional. Salinan beranda pengganti untuk varian Hero; default dari locale." },
     ],
     demos: [
       {
@@ -671,67 +692,41 @@ export const catalog: ComponentEntry[] = [
         props: { variant: "HeroNotes", copy: mockHomeCopy },
         usage: `<ProgramsSection variant="HeroNotes" />`,
       },
+      {
+        title: "HeroPoster — poster catatan lapangan",
+        description: "Foto lapangan penuh warna di belakang pelat judul biru, dengan docket catatan lapangan di atas kertas: judul, ringkasan, tempat dan tanggal, tab 01–03, serta kontrol jeda dan navigasi.",
+        fullBleed: true,
+        props: { variant: "HeroPoster", copy: mockHomeCopy },
+        usage: `<ProgramsSection variant="HeroPoster" />`,
+      },
+      {
+        title: "HeroRibbon — pita catatan lapangan",
+        description: "Bidang biru utama dengan judul Spectral miring, deck Manrope, tombol pil, dan indeks 01–03; di bawahnya pita penuh tiga catatan lapangan di atas kertas hangat — foto berwarna saat aktif, tag cyan, bilah progres, serta kontrol jeda dan navigasi.",
+        fullBleed: true,
+        props: { variant: "HeroRibbon", copy: mockHomeCopy },
+        usage: `<ProgramsSection variant="HeroRibbon" />`,
+      },
     ],
     usage: `<ProgramsSection title="Program di kategori ini" posts={list} />
 <ProgramsSection variant="Hero" cta={heroCtas} image={heroImages} />
-<ProgramsSection variant="HeroNotes" locale="id" />`,
-  },
-  {
-    slug: "prose-section",
-    name: "ProseSection",
-    file: "shared/ProseSection.astro",
-    summary: "Section + ProseRail: kolom prose dengan rail opsional, keduanya props data yang diteruskan ke ProseRail.",
-    props: [
-      { name: "prose", type: "string[]", description: "Paragraf kolom prose; HTML." },
-      { name: "rail", type: "ProseRailData", description: "Opsional: judul + blok rail (facts/links/rule/note/link)." },
-      ...sectionProps("title", "side"),
-    ],
-    demos: [
-      {
-        title: "Prose + rail",
-        props: {
-          title: "Cara membaca daftar ini",
-          side: "Tempat yang tercatat, bukan klaim jangkauan menyeluruh.",
-          prose: [
-            "Daftar ini memuat tempat yang muncul dalam program-program yayasan.",
-            "Satu tempat dapat berisi lebih dari satu program.",
-          ],
-          rail: {
-            title: "Jumlah",
-            blocks: [
-              { kind: "facts", items: [{ term: "Kelompok wilayah", detail: "4" }, { term: "Tempat", detail: "33" }, { term: "Kategori program", detail: "6" }] },
-              { kind: "rule" },
-              { kind: "link", href: "/program/", label: "Lihat program →" },
-            ],
-          },
-        },
-      },
-    ],
-    usage: `<ProseSection
-  title="Cara membaca daftar ini"
-  prose={["Paragraf pengantar."]}
-  rail={{ title: "Jumlah", blocks: [{ kind: "facts", items: [{ term: "Tempat", detail: "33" }] }] }}
-/>`,
+<ProgramsSection variant="HeroNotes" locale="id" />
+<ProgramsSection variant="HeroPoster" locale="id" />
+<ProgramsSection variant="HeroRibbon" locale="id" />`,
   },
   {
     slug: "map-section",
     name: "MapSection",
     file: "shared/MapSection.astro",
-    summary: "Dua varian: Default (peta ds03 dalam map-grid dengan content HTML di sampingnya) dan Overview (peta titik beranda dengan daftar wilayah/tempat).",
+    summary: "Tiga varian: Default (peta ds03 dalam map-grid dengan content HTML di sampingnya), Overview (peta titik beranda dengan label wilayah/tempat), dan Cities (peta titik beranda yang sama dengan daftar kota yang halaman detailnya tersedia).",
     props: [
-      { name: "variant", type: '"Default" | "Overview"', default: '"Default"', description: "Opsional. Default untuk peta halaman dalam; Overview untuk blok wilayah beranda." },
+      { name: "variant", type: '"Default" | "Overview" | "Cities"', default: '"Default"', description: "Opsional. Default untuk peta halaman dalam; Overview untuk blok wilayah beranda; Cities untuk daftar kota berhalaman detail." },
       { name: "content", type: "string (HTML)", description: "Varian Default: HTML di samping peta; escape teks dari data yang tidak tepercaya." },
       { name: "subTitle", type: "string", description: "Opsional. Teks pendamping judul bagian (Default)." },
       { name: "focus", type: "Focus | Focus[] | null", description: "Varian Default: satu tempat untuk detail, array tempat untuk peta wilayah; null untuk jangkauan luas tanpa titik." },
       ...sectionProps("title", "brush"),
-      { name: "tag", type: "string", description: "Overview: teks pill tag di atas judul." },
-      { name: "intro", type: "string", description: "Overview: paragraf pengantar di samping judul." },
-      { name: "caption", type: "string", description: "Overview: keterangan di bawah peta." },
-      { name: "mapTitle", type: "string", description: "Overview: judul aksesibel SVG peta." },
-      { name: "mapDescription", type: "string", description: "Overview: deskripsi aksesibel SVG peta." },
-      { name: "placeCount", type: "string", description: "Overview: template jumlah tempat, misalnya \"{count} tempat\"." },
-      { name: "regions", type: "{ name: string; places: string[]; count: number }[]", description: "Overview: kelompok wilayah dan daftar tempatnya." },
-      { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Overview: bahasa teks bawaan." },
+      { name: "intro", type: "string", description: "Overview/Cities: paragraf pengantar di samping judul." },
+      { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Overview/Cities: bahasa teks bawaan." },
+      { name: "copy", type: "HomeCopy", description: "Overview/Cities: salinan beranda pengganti; default dari locale." },
     ],
     demos: [
       {
@@ -741,12 +736,12 @@ export const catalog: ComponentEntry[] = [
         usage: `<MapSection variant="Overview" copy={home} />`,
       },
       {
-        title: "/wilayah/ — semua tempat",
+        title: "/wilayah/ — kota tersedia",
+        fullBleed: true,
         props: {
+          variant: "Cities",
           title: "Peta & daftar",
-          subTitle: "Peta dan daftar berasal dari data yang sama; daftar selalu tersedia.",
-          focus: places.map((name) => ({ name, ...placeCoords[name] })),
-          content: mapPlacesContent("id", places.map((name) => ({ name, href: placePages[name] }))),
+          intro: "Peta dan daftar kota yang halaman detailnya sudah tersedia.",
         },
       },
       {
@@ -776,15 +771,15 @@ export const catalog: ComponentEntry[] = [
       },
     ],
     usage: `<MapSection
+  variant="Cities"
   title="Peta & daftar"
-   subTitle="Peta dan daftar berasal dari data yang sama; daftar selalu tersedia."
-  focus={places.map((name) => ({ name, ...placeCoords[name] }))}
-  content={mapPlacesContent(places.map((name) => ({ name, href: placePages[name] })))}
+  intro="Peta dan daftar kota yang halaman detailnya sudah tersedia."
+  locale={locale}
 />
 
 <MapSection
   title="Peta tempat"
-   subTitle="Peta skematis; daftar lengkap di halaman Wilayah."
+  subTitle="Peta skematis; daftar lengkap di halaman Wilayah."
   brush
   focus={point ? { name: place.name, ...point } : null}
   content={mapPlaceContent(place.mapContent)}
@@ -849,11 +844,11 @@ export const catalog: ComponentEntry[] = [
     name: "ClosingCta",
     file: "shared/ClosingCta.astro",
     summary:
-      "Pita penutup navy DS03 (ds03-navy): tepi brush cyan, blob sudut, tag cyan, judul serif uppercase, satu paragraf (HTML), dan deretan aksi — tombol pill putih plus tautan teks. body adalah HTML.",
+      "Pita penutup sistem desain (closing-cta): bidang sky paper, judul serif uppercase di kiri, salinan HTML dan deretan aksi pill biru/outline di kanan. body adalah HTML.",
     props: [
       { name: "title", type: "string", description: "Judul pita (h2)." },
       { name: "body", type: "string (HTML)", description: "Paragraf ajakan." },
-      { name: "actions", type: "{ href: string; label: string }[]", description: "Item pertama menjadi tombol pill putih; sisanya tautan teks. Semua tautan membuka di tab yang sama." },
+      { name: "actions", type: "array of { href: string; label: string }", description: "Item pertama menjadi tombol pill biru; sisanya tombol pill outline biru. Semua tautan membuka di tab yang sama." },
     ],
     demos: [
       {
@@ -1079,12 +1074,11 @@ export const catalog: ComponentEntry[] = [
     name: "SupportGrid",
     file: "shared/SupportGrid.astro",
     summary:
-      "Grid dukungan: judul, intro (HTML), rekening resmi, dan gambar QR dari URL opsional. Tanpa URL QR, tampil catatan bahwa QRIS resmi belum tersedia.",
+      "Grid dukungan: judul, intro (HTML), rekening resmi, dan gambar QR donasi resmi di sampingnya.",
     props: [
       { name: "title", type: "string", description: "Judul dukungan (h2)." },
       { name: "intro", type: "string (HTML)", description: "Paragraf di bawah judul." },
       { name: "banks", type: "Bank[]", description: "Rekening yang ditampilkan." },
-      { name: "qrSrc", type: "string", description: "Opsional. URL gambar QR resmi; tanpa URL tampil catatan belum tersedia. Gambar demo bukan kode pembayaran." },
     ],
     demos: [
       {
@@ -1100,7 +1094,6 @@ export const catalog: ComponentEntry[] = [
   title="Dukung lewat rekening resmi."
   intro="Transfer ke rekening resmi yayasan."
   banks={banks}
-  qrSrc="/assets/img/qr-example.svg"
 />`,
   },
   {
@@ -1108,13 +1101,12 @@ export const catalog: ComponentEntry[] = [
     name: "SupportAccounts",
     file: "shared/SupportAccounts.astro",
     summary:
-      "Seksi dukungan dengan dua varian: Default membungkus SupportGrid dengan judul, rekening resmi, dan URL gambar QR opsional untuk halaman Dukung; Compact menampilkan blok dukungan beranda (bank pertama dengan tombol salin, ilustrasi QR).",
+      "Seksi dukungan dengan dua varian: Default membungkus SupportGrid dengan judul, rekening resmi, dan gambar QR untuk halaman Dukung; Compact menampilkan blok dukungan beranda (bank pertama dengan tombol salin, gambar QR donasi).",
     props: [
       { name: "variant", type: '"Default" | "Compact"', default: '"Default"', description: "Default: SupportGrid halaman Dukung. Compact: blok dukungan beranda." },
       { name: "title", type: "string", description: "Default: judul dukungan (h2)." },
       { name: "intro", type: "string (HTML)", description: "Default: paragraf di bawah judul." },
       { name: "banks", type: "Bank[]", description: "Rekening yang ditampilkan; default data rekening resmi." },
-      { name: "qrSrc", type: "string", description: "Default: opsional. URL gambar QR resmi; tanpa URL tampil catatan belum tersedia. Gambar demo bukan kode pembayaran." },
       { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Compact: opsional. Bahasa teks dukungan beranda." },
       { name: "copy", type: "HomeCopy", description: "Compact: opsional. Salinan beranda pengganti; default dari locale." },
     ],
@@ -1138,7 +1130,6 @@ export const catalog: ComponentEntry[] = [
   title="Dukung lewat rekening resmi."
   intro="Transfer ke rekening resmi yayasan."
   banks={banks}
-  qrSrc="/assets/img/qr-example.svg"
 />
 <SupportAccounts variant="Compact" locale={locale} copy={home} />`,
   },
@@ -1183,6 +1174,7 @@ export const catalog: ComponentEntry[] = [
         type: "ArticleRail",
         description: "note: anchors + kicker; summary: title + facts (detail HTML) + note + links.",
       },
+      { name: "class", type: "string", description: "Opsional. Kelas tambahan pada akar artikel (misalnya ProgramArticle)." },
     ],
     demos: [
       {
@@ -1367,12 +1359,12 @@ export const catalog: ComponentEntry[] = [
     slug: "news-section",
     name: "NewsSection",
     file: "kabar/NewsSection.astro",
-    summary: "Satu antarmuka NewsItem[] untuk empat tampilan: highlights (kartu sorotan), feed (kartu bertanggal dengan contoh pagination), press (baris rilis pers contoh), dan compact (blok beranda: satu cerita utama plus kartu ringkas). Tautan, foto, label kategori, tanggal, ringkasan, dan meta opsional; hanya title wajib.",
+    summary: "Satu antarmuka NewsItem[] untuk empat tampilan: highlights (kartu sorotan), feed (kartu bertanggal dengan contoh pagination), press (baris rilis pers contoh), dan compact (blok beranda: satu cerita utama plus kartu ringkas). Tautan, foto, label kategori, tanggal, dan meta opsional; hanya title wajib.",
     props: [
       { name: "variant", type: '"highlights" | "feed" | "press" | "compact"', description: "Wajib. Memilih tata letak, judul default, dan chrome seksi." },
       { name: "title", type: "string", description: "Opsional. Timpa judul default: Sorotan / Kabar lainnya / Rilis pers / Kabar." },
       { name: "moreLabel", type: "string", description: "Khusus compact. Label tautan ke halaman kabar; default \"Lihat Semua Kabar\"." },
-      { name: "items", type: "NewsItem[]", description: "Antarmuka bersama untuk semua varian. title wajib; href, image, alt, kicker, linkLabel, date, dateLabel, deck, meta opsional. Compact memakai item pertama sebagai cerita utama dan sisanya sebagai kartu ringkas." },
+      { name: "items", type: "NewsItem[]", description: "Antarmuka bersama untuk semua varian. title wajib; href, image, alt, kicker, linkLabel, date, dateLabel, meta opsional. Compact memakai item pertama sebagai cerita utama dan sisanya sebagai kartu ringkas." },
     ],
     demos: [
       {
@@ -1419,12 +1411,11 @@ export const catalog: ComponentEntry[] = [
               alt: "Contoh foto berita utama.",
               kicker: "Catatan lapangan",
               title: "Contoh Berita Utama untuk Pratinjau Komponen",
-              deck: "Ringkasan contoh berita utama yang dipakai di halaman pratinjau komponen.",
               meta: "Kota Contoh · 24 September 2025",
             },
-            { href: "/kabar/contoh-catatan-1/", image: "/assets/img/school-two-storey.jpg", alt: "Contoh foto catatan 1.", kicker: "Catatan lapangan", title: "Contoh Catatan Lapangan 1", deck: "Ringkasan contoh untuk kartu catatan pertama.", meta: "Kota Contoh · 24 September 2025" },
-            { href: "/kabar/contoh-catatan-2/", image: "/assets/img/training-wood.jpg", alt: "Contoh foto catatan 2.", kicker: "Catatan lapangan", title: "Contoh Catatan Lapangan 2", deck: "Ringkasan contoh untuk kartu catatan kedua.", meta: "Kota Contoh · 23 September 2025" },
-            { href: "/kabar/contoh-catatan-3/", image: "/assets/img/hero-aceh.jpg", alt: "Contoh foto catatan 3.", kicker: "Catatan lapangan", title: "Contoh Catatan Lapangan 3", deck: "Ringkasan contoh untuk kartu catatan ketiga.", meta: "Kota Contoh · 22 September 2025" },
+            { href: "/kabar/contoh-catatan-1/", image: "/assets/img/school-two-storey.jpg", alt: "Contoh foto catatan 1.", kicker: "Catatan lapangan", title: "Contoh Catatan Lapangan 1", meta: "Kota Contoh · 24 September 2025" },
+            { href: "/kabar/contoh-catatan-2/", image: "/assets/img/training-wood.jpg", alt: "Contoh foto catatan 2.", kicker: "Catatan lapangan", title: "Contoh Catatan Lapangan 2", meta: "Kota Contoh · 23 September 2025" },
+            { href: "/kabar/contoh-catatan-3/", image: "/assets/img/hero-aceh.jpg", alt: "Contoh foto catatan 3.", kicker: "Catatan lapangan", title: "Contoh Catatan Lapangan 3", meta: "Kota Contoh · 22 September 2025" },
           ],
         },
       },
@@ -1448,11 +1439,12 @@ export const catalog: ComponentEntry[] = [
     slug: "language-picker",
     name: "LanguagePicker",
     file: "LanguagePicker.astro",
-    summary: "Pemilih bahasa pada navigasi. Pada semua halaman konten (id/en/es/zh) memilih bahasa akan berpindah ke edisi bahasa yang sama dengan slug yang sama; halaman pratinjau komponen (/components/) tidak memakai pemilih ini.",
+    summary: "Pemilih bahasa pada navigasi. Pada semua halaman konten (id/en/es/zh) memilih bahasa akan berpindah ke edisi bahasa yang sama dengan slug yang sama; halaman pratinjau komponen (/dev/components/) tidak memakai pemilih ini.",
     props: [
       { name: "class", type: "string", description: "Opsional. Kelas tampilan dari header: home-lang atau lang." },
       { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Opsional. Bahasa halaman saat ini; menentukan opsi terpilih dan label aksesibilitas." },
       { name: "translated", type: "boolean", default: "true", description: "Opsional. true pada halaman konten yang memiliki edisi di semua bahasa; opsi lain aktif dan bernavigasi lewat site.js." },
+      { name: "copy", type: "HomeCopy", description: "Opsional. Salinan beranda pengganti; default dari locale." },
     ],
     demos: [
       { title: "Navigasi pill", props: { class: "home-lang", copy: mockHomeCopy }, usage: `<LanguagePicker class="home-lang" />` },
@@ -1474,7 +1466,7 @@ export const catalog: ComponentEntry[] = [
         title: "Dialog (tersembunyi)",
         description:
           "Dirender tersembunyi; terbuka lewat tombol pencarian di masthead ketika site.js dimuat. Di showcase ini tidak ada JS, jadi yang tampak hanya catatan ini.",
-        props: { copy: mockHomeCopy },
+        props: {},
         usage: `<SearchDialog />`,
       },
     ],
@@ -1486,15 +1478,15 @@ export const catalog: ComponentEntry[] = [
     slug: "home-header",
     name: "HomeHeader",
     file: "home/HomeHeader.astro",
-    summary: "Navigasi pill beranda dan halaman dalam; varian interior memakai tautan serif tanpa tombol pencarian.",
+    summary: "Navigasi pill beranda dan halaman dalam; varian interior memakai tautan serif. Di layar sempit bilah atas hanya menampilkan logo, pencarian, dan tombol menu; tautan, Dukung Kami, dan pemilih bahasa ada di panel menu.",
     props: [
       { name: "variant", type: '"home" | "interior"', default: '"home"', description: "Gaya navigasi beranda atau halaman dalam." },
       { name: "active", type: "string", description: "Seksi navigasi yang ditandai aktif." },
       { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Opsional. Bahasa teks navigasi pada edisi beranda." },
     ],
     demos: [
-      { title: "Beranda", props: { variant: "home", copy: mockHomeCopy }, usage: `<HomeHeader variant="home" />` },
-      { title: "Halaman dalam", props: { variant: "interior", active: "program", copy: mockHomeCopy }, usage: `<HomeHeader variant="interior" active="program" />` },
+      { title: "Beranda", props: { variant: "home" }, usage: `<HomeHeader variant="home" />` },
+      { title: "Halaman dalam", props: { variant: "interior", active: "program" }, usage: `<HomeHeader variant="interior" active="program" />` },
     ],
     usage: `<HomeHeader variant="interior" active="program" />`,
   },
@@ -1502,21 +1494,23 @@ export const catalog: ComponentEntry[] = [
     slug: "home-footer",
     name: "HomeFooter",
     file: "home/HomeFooter.astro",
-    summary: "Colophon navy pada beranda dan halaman DS03: logo yayasan, navigasi, alamat, kontak, dan logo NGOsource.",
+    summary: "Colophon deep-blue pada beranda dan halaman DS03: logo yayasan, navigasi, alamat, kontak, dan logo NGOsource.",
     props: [
       { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Opsional. Bahasa teks footer pada edisi beranda." },
     ],
-    demos: [{ title: "Footer beranda dan halaman dalam", props: { copy: mockHomeCopy }, usage: `<HomeFooter />` }],
+    demos: [{ title: "Footer beranda dan halaman dalam", props: {}, usage: `<HomeFooter />` }],
     usage: `<HomeFooter />`,
   },
   {
-    slug: "home-feature-community",
-    name: "HomeFeatureCommunity",
-    file: "home/HomeFeatureCommunity.astro",
-    summary: "Sorotan Grassroot Movement: salinan, tiga fakta, dan satu foto.",
-    props: [],
-    demos: [{ title: "Sorotan usaha warga", props: { copy: mockHomeCopy }, usage: `<HomeFeatureCommunity />` }],
-    usage: `<HomeFeatureCommunity />`,
+    slug: "featured",
+    name: "Featured",
+    file: "home/Featured.astro",
+    summary: "Sorotan usaha warga: salinan, tiga fakta, dan galeri foto yang dapat diganti dengan tombol.",
+    props: [
+      { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Opsional. Bahasa teks sorotan." },
+    ],
+    demos: [{ title: "Sorotan usaha warga", props: { locale: "id" }, usage: `<Featured />` }],
+    usage: `<Featured />`,
   },
   // ---------------------------------------------------------------- Program
   {
@@ -1529,7 +1523,7 @@ export const catalog: ComponentEntry[] = [
       { name: "post", type: "Post", description: "Rekaman program." },
       { name: "category", type: "Category", description: "Kategori rekaman." },
     ],
-    demos: [{ title: "Dari data", props: { post: samplePost, category: sampleCategory, quote: mockQuote }, usage: `<ProgramArticle post={post} category={category} />` }],
+    demos: [{ title: "Dari data", props: { post: samplePost, category: sampleCategory }, usage: `<ProgramArticle post={post} category={category} />` }],
     usage: `<ProgramArticle post={post} category={category} />`,
   },
   {
@@ -1538,7 +1532,7 @@ export const catalog: ComponentEntry[] = [
     file: "program/ProgramModel.astro",
     summary: "\"Cara kami terlibat\" di indeks program: dua lapisan model (tiga tipe, tiga sifat) dengan ikon, skala, dan catatan kode sel. Konten contoh tetap di komponen; tanpa props.",
     props: [],
-    demos: [{ title: "Seperti di indeks program", props: { copy: mockProgramModelCopy }, usage: `<ProgramModel />` }],
+    demos: [{ title: "Seperti di indeks program", props: {}, usage: `<ProgramModel />` }],
     usage: `<ProgramModel />`,
   },
   {
@@ -1547,7 +1541,7 @@ export const catalog: ComponentEntry[] = [
     file: "program/ProgramMatrix.astro",
     summary: "\"Matriks keterlibatan\" di indeks program: lensa 3 × 3 tipe/sifat dengan contoh penempatan, bukan klasifikasi resmi. Tanpa props.",
     props: [],
-    demos: [{ title: "Seperti di indeks program", props: { copy: mockProgramMatrixCopy }, usage: `<ProgramMatrix />` }],
+    demos: [{ title: "Seperti di indeks program", props: {}, usage: `<ProgramMatrix />` }],
     usage: `<ProgramMatrix />`,
   },
   {
@@ -1557,6 +1551,11 @@ export const catalog: ComponentEntry[] = [
     summary: "\"Enam kategori program\" di indeks program: satu CategoryBlock per kategori dengan tiga rekaman terbaru. Chrome seksi tetap; kategori adalah data.",
     props: [
       { name: "categories", type: "Category[]", description: "Kategori; nomor dan kartu dibangkitkan dari postsIn()." },
+      { name: "title", type: "string", default: '"Enam kategori program"', description: "Opsional. Judul seksi." },
+      { name: "side", type: "string", description: "Opsional. Catatan pendamping di kanan judul." },
+      { name: "moreLabel", type: "string", default: '"Buka arsip program"', description: "Opsional. Label tautan ke arsip program." },
+      { name: "foot", type: "[string, string]", description: "Opsional. Dua bagian catatan sumber di kaki seksi." },
+      { name: "postsBySlug", type: "Record<string, Post[]>", description: "Opsional. Peta slug kategori ke daftar rekaman; default postsIn(category.slug)." },
     ],
     demos: [
       {
@@ -1581,9 +1580,19 @@ export const catalog: ComponentEntry[] = [
       { name: "title", type: "string", description: "Judul aksesibel peta (title SVG)." },
       { name: "description", type: "string", description: "Deskripsi aksesibel peta." },
       { name: "focus", type: "Focus | Focus[] | null", default: "null", description: "Satu tempat untuk detail atau beberapa tempat untuk peta wilayah; null untuk jangkauan luas tanpa titik." },
+      { name: "labels", type: "MapLabel[]", description: "Khusus home: pill tautan berisi nama, koordinat, dan href tempat yang ditempatkan di sekitar titik." },
     ],
     demos: [
-      { title: "Beranda (home)", props: { variant: "home" } },
+      {
+        title: "Beranda (home) dengan label",
+        props: {
+          variant: "home",
+          labels: [
+            { name: "Banda Aceh", ...placeCoords["Banda Aceh"], href: "/wilayah/banda-aceh/" },
+            { name: "Jakarta", ...placeCoords.Jakarta, href: "/wilayah/jakarta/" },
+          ],
+        },
+      },
       { title: "DS03 tanpa sorotan", props: { variant: "ds03" } },
       {
         title: "DS03 dengan label pill",

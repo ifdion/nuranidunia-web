@@ -9,26 +9,53 @@ import ProgramsSection from "../components/shared/ProgramsSection.astro";
 import NewsSection from "../components/kabar/NewsSection.astro";
 import Cards from "../components/shared/Cards.astro";
 import Links from "../components/shared/Links.astro";
-import { getHomeCopy, homeNewsItems, homeProgramItems, homeLevelItems, homeFigureItems, homePartnerItems, homeTimelineItems, homePublicationItems } from "../data/home-i18n";
-import HomeFeatureCommunity from "../components/home/HomeFeatureCommunity.astro";
+import { getHomeCopy, homeProgramItems, homeLevelItems, homeFigureItems, homePartnerItems, homeTimelineItems, homePublicationItems } from "../data/home-i18n";
+import { berita } from "../data/berita-terbaru";
+import { programs as rollingPrograms } from "../data/program-bergulir";
+import Featured from "../components/home/Featured.astro";
 import MapSection from "../components/shared/MapSection.astro";
 import SupportAccounts from "../components/shared/SupportAccounts.astro";
 
-const home = getHomeCopy("id");
+const baseHome = getHomeCopy("id");
+const home = {
+  ...baseHome,
+  hero: { ...baseHome.hero, fieldNotePill: "Program bergulir", notesAria: "Program Bergulir (Terkini)" },
+};
+const heroNotes = rollingPrograms.map((program) => ({
+  src: program.image,
+  visual: program.image,
+  alt: program.alt,
+  href: `/program-bergulir/${program.slug}/`,
+  title: program.listTitle,
+  note: program.summary,
+  meta: program.place,
+}));
+const heroCta: { href: string; label: string; style: "white" | "outline-light" }[] = [
+  { href: "/arsip-program/", label: "Program Bergulir", style: "white" },
+  { href: "/kabar/", label: "Tulisan terbaru Imam Prasodjo", style: "outline-light" },
+];
+const newsItems = berita.slice(0, 4).map((item, index) => ({
+  href: `/berita/${item.slug}/`,
+  image: item.image,
+  alt: item.alt,
+  kicker: item.kicker,
+  title: item.title,
+  deck: item.summary,
+  meta: index === 0 ? `${item.place} · ${item.dateLabel}` : item.dateLabel,
+}));
 ---
 
 <HomeLayout locale="id">
-  <ProgramsSection variant="Hero" locale="id" copy={home} />
+  <ProgramsSection variant="Hero" locale="id" copy={home} cta={heroCta} image={heroNotes} />
   <NewsSection
     variant="compact"
-    title={home.news.title}
-    moreLabel={home.news.allCta}
-    items={homeNewsItems(home)}
+    title="Berita Terbaru"
+    moreLabel="Lihat Semua Berita"
+    items={newsItems}
   />
   <Cards
     variant="Levels"
     title={home.levels.title}
-    tag={home.levels.tag}
     intro={home.levels.intro}
     levelLabel={home.levels.levelLabel}
     items={homeLevelItems(home)}
@@ -39,7 +66,7 @@ const home = getHomeCopy("id");
     moreLabel={home.programs.all}
     items={homeProgramItems(home)}
   />
-  <HomeFeatureCommunity locale="id" />
+  <Featured locale="id" />
   <Cards
     variant="Timeline"
     title={home.timeline.title}

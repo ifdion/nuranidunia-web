@@ -1,0 +1,84 @@
+---
+/**
+ * Design-system illustration card: one of the six 240 × 200 marker doodles
+ * from public/assets/design/ drawn over a watercolour paper ground
+ * (.illus-card + .wash-paper from design-imagery.css). Labels are localized;
+ * `number` defaults to the artwork's 01–06 order.
+ */
+import { localeFromPath } from "../../lib/i18n";
+
+export type IllustrationName =
+  | "bridge"
+  | "map"
+  | "boat"
+  | "report"
+  | "notebook"
+  | "partners"
+  | "disaster"
+  | "reconciliation"
+  | "empowerment"
+  | "health";
+
+interface Props {
+  name: IllustrationName;
+  /** Optional note below the card. */
+  caption?: string;
+}
+
+const artwork: Record<IllustrationName, { number: string; labels: Record<string, string> }> = {
+  bridge: {
+    number: "01",
+    labels: { id: "Jembatan", en: "Bridge", es: "Puente", zh: "桥梁" },
+  },
+  map: {
+    number: "02",
+    labels: { id: "Peta", en: "Map", es: "Mapa", zh: "地图" },
+  },
+  boat: {
+    number: "03",
+    labels: { id: "Perahu", en: "Boat", es: "Bote", zh: "船只" },
+  },
+  report: {
+    number: "04",
+    labels: { id: "Laporan", en: "Report", es: "Informe", zh: "报告" },
+  },
+  notebook: {
+    number: "05",
+    labels: { id: "Catatan", en: "Notebook", es: "Cuaderno", zh: "笔记" },
+  },
+  partners: {
+    number: "06",
+    labels: { id: "Mitra", en: "Partners", es: "Socios", zh: "伙伴" },
+  },
+  disaster: {
+    number: "07",
+    labels: { id: "Bencana", en: "Disaster", es: "Desastre", zh: "灾害" },
+  },
+  reconciliation: {
+    number: "08",
+    labels: { id: "Rekonsiliasi", en: "Reconciliation", es: "Reconciliación", zh: "和解" },
+  },
+  empowerment: {
+    number: "09",
+    labels: { id: "Pemberdayaan", en: "Empowerment", es: "Empoderamiento", zh: "赋能" },
+  },
+  health: {
+    number: "10",
+    labels: { id: "Kesehatan", en: "Health", es: "Salud", zh: "健康" },
+  },
+};
+
+const { name, caption } = Astro.props;
+const art = artwork[name];
+const locale = localeFromPath(Astro.url.pathname);
+const text = art.labels[locale] ?? art.labels.id;
+const index = art.number;
+---
+
+<div class="illus-card wash-paper">
+  <div class="illus-cap">
+    <span class="sheet-num" aria-hidden="true">{index}</span>
+    <strong>{text}</strong>
+  </div>
+  {caption && <p class="illus-caption">{caption}</p>}
+</div>

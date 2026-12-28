@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="disaster-title">
+  <title id="disaster-title">Bencana — a hand-drawn emergency shelter tent beside an aid box with a heart</title>
+  <!-- Bencana (disaster response) — doodle style: ink line in home-text (#292d30), loose watercolour fills mixed from home-blue (#00679f) and home-cyan (#09bce7). -->
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="23" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".026 .036" numOctaves="2" seed="31" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45"/>
+    </filter>
+  </defs>
+  <g filter="url(#paint)">
+    <path d="M24 160 C 54 148 90 164 122 158 C 154 150 186 154 216 160 C 208 180 168 188 120 188 C 72 188 34 180 24 160 Z" fill="#3f9fd6" opacity=".88"/>
+    <path d="M86 146 C 98 118 110 88 124 58 C 138 86 152 116 166 146 C 144 152 108 152 86 146 Z" fill="#8dcdf1" opacity=".62"/>
+    <path d="M100 144 C 108 126 116 108 124 88 C 132 106 142 126 152 144 Z" fill="#00679f" opacity=".16"/>
+    <path d="M162 122 C 176 118 192 120 204 124 C 206 136 204 148 200 156 C 188 160 174 158 162 154 C 160 144 160 132 162 122 Z" fill="#3f9fd6" opacity=".82"/>
+    <path d="M172 126 C 180 124 190 126 197 128 C 197 132 196 134 195 136 C 188 137 180 136 173 134 Z" fill="#8dcdf1" opacity=".55"/>
+    <circle cx="208" cy="44" r="11" fill="#8dcdf1" opacity=".55"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#292d30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 154 C 60 150 90 158 120 154 C 152 150 184 156 214 152"/>
+    <path d="M78 146 C 92 118 108 84 124 48 C 140 84 156 116 172 146"/>
+    <path d="M124 48 C 122 60 120 74 118 86"/>
+    <path d="M112 146 C 116 128 120 108 124 92 C 128 108 134 128 140 146"/>
+    <path d="M124 92 C 120 88 118 82 120 76"/>
+    <path d="M70 150 L74 158 M178 148 L174 158"/>
+    <path d="M162 120 C 176 116 192 118 204 122 C 208 136 204 150 200 156 C 188 160 174 158 162 154 C 160 142 160 130 162 120 Z"/>
+    <path d="M162 122 L170 130 M204 124 L196 132"/>
+    <path d="M170 130 C 178 128 188 129 196 132"/>
+    <path d="M185 138 C 182 134 176 134 174 139 C 172 144 178 149 185 153 C 192 149 198 144 196 139 C 194 134 188 134 185 138 Z" fill="#8dcdf1"/>
+    <circle cx="208" cy="44" r="10.5"/>
+    <path d="M208 27 v-5 M208 61 v5 M191 44 h-5 M225 44 h5 M198 34 l-3.6 -3.6 M218 54 l3.6 3.6 M218 34 l3.6 -3.6 M198 54 l-3.6 3.6"/>
+    <path d="M36 46 q8 -9 15 0 M50 47 q8 -9 15 0 M70 34 q6 -7 11 0 M81 34 q6 -7 11 0"/>
+  </g>
+</svg>

@@ -8,7 +8,6 @@ import PageHead from "../../components/shared/PageHead.astro";
 import Cards from "../../components/shared/Cards.astro";
 import ClosingCta from "../../components/shared/ClosingCta.astro";
 import { localeFromPath } from "../../lib/i18n";
-import { fillUi } from "../../data/i18n/ui";
 import { mitraCopy } from "../../data/i18n/pages-data";
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -31,8 +30,6 @@ const d = mitraCopy[locale];
     <Cards
       variant="Images"
       title={section.title}
-      subTitle={fillUi(d.partnerCount, { n: section.items.length })}
-      foot={d.partnerFoot}
       items={section.items.map(({ name, file }) => ({ title: name, file }))}
     />
   ))}

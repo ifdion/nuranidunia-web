@@ -50,7 +50,7 @@ export type SejarahCopy = {
   lead: { src: string; alt: string; caption: string; credit: string };
   head: { title: string; content: string[]; meta?: PageMeta[] };
   prose: { prose: string[] };
-  timeline: { title: string; foot: [string, string]; items: CardItem[] };
+  timeline: { title: string; items: CardItem[] };
   cta: { title: string; body: string; actions: { href: string; label: string }[] };
 };
 
@@ -699,10 +699,6 @@ export const sejarahCopy: Record<Locale, SejarahCopy> = {
     },
     timeline: {
       title: "Linimasa",
-      foot: [
-        "Disusun dari catatan pendiri, Tentang Kami, dan halaman program yayasan.",
-        "Arsip asli disimpan oleh yayasan.",
-      ],
       items: [
         { subTitle: "1997", title: "Pulang ke Indonesia", body: "Imam Budidarmawan Prasodjo menyelesaikan doktor di Brown University dan kembali mengajar di Fakultas Ilmu Sosial dan Ilmu Politik Universitas Indonesia." },
         { subTitle: "1998", title: "Reformasi Damai", body: "Di tengah gelombang reformasi, ia terlibat gerakan mahasiswa dan mengusulkan konsep <em>Reformasi Damai</em> agar protes berlangsung tanpa kekerasan." },
@@ -758,10 +754,6 @@ export const sejarahCopy: Record<Locale, SejarahCopy> = {
     },
     timeline: {
       title: "Timeline",
-      foot: [
-        "Compiled from the founder's notes, About Us, and the foundation's programme pages.",
-        "The original archive is kept by the foundation.",
-      ],
       items: [
         { subTitle: "1997", title: "Return to Indonesia", body: "Imam Budidarmawan Prasodjo completed his doctorate at Brown University and returned to teach at the Faculty of Social and Political Sciences, University of Indonesia." },
         { subTitle: "1998", title: "Peaceful Reform", body: "During the reform wave, he joined the student movement and proposed the concept of <em>Peaceful Reform</em> so protests could take place without violence." },
@@ -817,10 +809,6 @@ export const sejarahCopy: Record<Locale, SejarahCopy> = {
     },
     timeline: {
       title: "Cronología",
-      foot: [
-        "Elaborada a partir de las notas del fundador, Sobre nosotros y las páginas de programas de la fundación.",
-        "El archivo original lo conserva la fundación.",
-      ],
       items: [
         { subTitle: "1997", title: "Regreso a Indonesia", body: "Imam Budidarmawan Prasodjo completó su doctorado en la Universidad de Brown y volvió a enseñar en la Facultad de Ciencias Sociales y Políticas de la Universidad de Indonesia." },
         { subTitle: "1998", title: "Reforma Pacífica", body: "En medio de la ola reformista, participó en el movimiento estudiantil y propuso el concepto de <em>Reforma Pacífica</em> para que las protestas transcurrieran sin violencia." },
@@ -876,10 +864,6 @@ export const sejarahCopy: Record<Locale, SejarahCopy> = {
     },
     timeline: {
       title: "时间线",
-      foot: [
-        "根据创始人记录、关于我们以及基金会项目页面整理。",
-        "原始档案由基金会保存。",
-      ],
       items: [
         { subTitle: "1997", title: "回到印度尼西亚", body: "Imam Budidarmawan Prasodjo 在布朗大学完成博士学位，回到印度尼西亚大学社会与政治科学学院任教。" },
         { subTitle: "1998", title: "和平改革", body: "在改革浪潮中，他参与学生运动，并提出<em>和平改革</em>理念，让抗议以非暴力方式进行。" },
@@ -948,10 +932,10 @@ export const tataKelolaCopy: Record<Locale, TataKelolaCopy> = {
     roles: {
       title: "Empat organ",
       items: [
-        { title: "Pembina", subTitle: "Trustees", body: "Individu pendiri dan/atau orang yang memiliki visi dan misi sama dengan yayasan. Pembina menetapkan arah dan mengawasi penyelenggaraan yayasan." },
-        { title: "Pengawas", subTitle: "Supervisors", body: "Mengawasi dan memberi nasihat kepada Pengurus dalam menjalankan kegiatan yayasan. Pengawas diangkat oleh Pembina." },
-        { title: "Pengurus", subTitle: "Management", body: "Menjalankan pengelolaan yayasan; sekurangnya terdiri dari ketua, sekretaris, dan bendahara. Pengurus menyusun rencana kerja, laporan, dan kerja sama dengan berbagai pihak." },
-        { title: "Pelaksana", subTitle: "Executors", body: "Membantu Pengurus menjalankan kegiatan harian. Pelaksana diangkat, diberhentikan, dan bertanggung jawab kepada Pengurus." },
+        { title: "Pembina", body: "Individu pendiri dan/atau orang yang memiliki visi dan misi sama dengan yayasan. Pembina menetapkan arah dan mengawasi penyelenggaraan yayasan." },
+        { title: "Pengawas", body: "Mengawasi dan memberi nasihat kepada Pengurus dalam menjalankan kegiatan yayasan. Pengawas diangkat oleh Pembina." },
+        { title: "Pengurus", body: "Menjalankan pengelolaan yayasan; sekurangnya terdiri dari ketua, sekretaris, dan bendahara. Pengurus menyusun rencana kerja, laporan, dan kerja sama dengan berbagai pihak." },
+        { title: "Pelaksana", body: "Membantu Pengurus menjalankan kegiatan harian. Pelaksana diangkat, diberhentikan, dan bertanggung jawab kepada Pengurus." },
       ],
     },
     cta: {
@@ -1005,10 +989,10 @@ export const tataKelolaCopy: Record<Locale, TataKelolaCopy> = {
     roles: {
       title: "Four bodies",
       items: [
-        { title: "Trustees", subTitle: "Pembina", body: "Founding individuals and/or people who share the foundation's vision and mission. Trustees set direction and oversee the foundation's operation." },
-        { title: "Supervisors", subTitle: "Pengawas", body: "Oversee and advise Management in running the foundation's activities. Supervisors are appointed by the Trustees." },
-        { title: "Management", subTitle: "Pengurus", body: "Runs the foundation's management; at minimum a chair, secretary, and treasurer. Management prepares work plans, reports, and cooperation with various parties." },
-        { title: "Executors", subTitle: "Pelaksana", body: "Assist Management in daily activities. Executors are appointed, dismissed, and accountable to Management." },
+        { title: "Trustees", body: "Founding individuals and/or people who share the foundation's vision and mission. Trustees set direction and oversee the foundation's operation." },
+        { title: "Supervisors", body: "Oversee and advise Management in running the foundation's activities. Supervisors are appointed by the Trustees." },
+        { title: "Management", body: "Runs the foundation's management; at minimum a chair, secretary, and treasurer. Management prepares work plans, reports, and cooperation with various parties." },
+        { title: "Executors", body: "Assist Management in daily activities. Executors are appointed, dismissed, and accountable to Management." },
       ],
     },
     cta: {
@@ -1062,10 +1046,10 @@ export const tataKelolaCopy: Record<Locale, TataKelolaCopy> = {
     roles: {
       title: "Cuatro órganos",
       items: [
-        { title: "Patronos", subTitle: "Pembina", body: "Personas fundadoras y/o personas que comparten la visión y misión de la fundación. Los patronos fijan la dirección y supervisan el funcionamiento de la fundación." },
-        { title: "Supervisores", subTitle: "Pengawas", body: "Supervisan y asesoran a los directivos en la ejecución de las actividades. Los supervisores son nombrados por los patronos." },
-        { title: "Directivos", subTitle: "Pengurus", body: "Gestionan la fundación; como mínimo un presidente, un secretario y un tesorero. Los directivos elaboran planes de trabajo, informes y cooperación con diversas partes." },
-        { title: "Ejecutores", subTitle: "Pelaksana", body: "Ayudan a los directivos en las actividades diarias. Los ejecutores son nombrados, cesados y responden ante los directivos." },
+        { title: "Patronos", body: "Personas fundadoras y/o personas que comparten la visión y misión de la fundación. Los patronos fijan la dirección y supervisan el funcionamiento de la fundación." },
+        { title: "Supervisores", body: "Supervisan y asesoran a los directivos en la ejecución de las actividades. Los supervisores son nombrados por los patronos." },
+        { title: "Directivos", body: "Gestionan la fundación; como mínimo un presidente, un secretario y un tesorero. Los directivos elaboran planes de trabajo, informes y cooperación con diversas partes." },
+        { title: "Ejecutores", body: "Ayudan a los directivos en las actividades diarias. Los ejecutores son nombrados, cesados y responden ante los directivos." },
       ],
     },
     cta: {
@@ -1119,10 +1103,10 @@ export const tataKelolaCopy: Record<Locale, TataKelolaCopy> = {
     roles: {
       title: "四个机构",
       items: [
-        { title: "理事会", subTitle: "Pembina", body: "创始个人及/或认同基金会愿景与使命的人士。理事会确定方向并监督基金会的运作。" },
-        { title: "监事会", subTitle: "Pengawas", body: "监督并就管理层执行基金会活动提供建议。监事会由理事会任命。" },
-        { title: "管理层", subTitle: "Pengurus", body: "负责基金会的管理；至少包括主席、秘书和财务。管理层制定工作计划、报告并与各方开展合作。" },
-        { title: "执行团队", subTitle: "Pelaksana", body: "协助管理层开展日常活动。执行团队由管理层任命、解聘，并向管理层负责。" },
+        { title: "理事会", body: "创始个人及/或认同基金会愿景与使命的人士。理事会确定方向并监督基金会的运作。" },
+        { title: "监事会", body: "监督并就管理层执行基金会活动提供建议。监事会由理事会任命。" },
+        { title: "管理层", body: "负责基金会的管理；至少包括主席、秘书和财务。管理层制定工作计划、报告并与各方开展合作。" },
+        { title: "执行团队", body: "协助管理层开展日常活动。执行团队由管理层任命、解聘，并向管理层负责。" },
       ],
     },
     cta: {

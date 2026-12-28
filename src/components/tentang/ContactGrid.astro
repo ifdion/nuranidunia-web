@@ -15,7 +15,7 @@ const locale = localeFromPath(Astro.url.pathname);
 const ui = getUi(locale);
 ---
 
-<div class="contact-grid">
+<div class="contact-grid ContactGrid ContactGrid--Default">
   <section class="section-detail" aria-labelledby="detail-title">
     <h2 class="label" id="detail-title" style="color:var(--muted)">{details.title}</h2>
     <dl class="contact-list">

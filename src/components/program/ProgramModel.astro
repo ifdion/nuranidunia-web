@@ -6,15 +6,10 @@
  */
 import Section from "../shared/Section.astro";
 import { localeFromPath } from "../../lib/i18n";
-import { programModelCopy, type ProgramModelCopy } from "../../data/i18n/program-model";
-
-interface Props {
-  copy?: ProgramModelCopy;
-}
+import { programModelCopy } from "../../data/i18n/program-model";
 
 const locale = localeFromPath(Astro.url.pathname);
-const { copy: copyProp } = Astro.props;
-const copy = copyProp ?? programModelCopy[locale];
+const copy = programModelCopy[locale];
 const icons = [
   `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 19h6l14-8v26l-14-8h-6z"/><path d="M12 19a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3"/><path d="M19 29v7a3 3 0 0 0 3 3h1a3 3 0 0 0 3-3v-3"/><path d="M37 17a9 9 0 0 1 0 14"/><path d="M41 12a16 16 0 0 1 0 24"/></svg>`,
   `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M24 6l14 5v11c0 9-6 15-14 19-8-4-14-10-14-19V11z"/><path d="M24 18v12"/><path d="M18 24h12"/></svg>`,
@@ -22,7 +17,7 @@ const icons = [
 ];
 ---
 
-<Section title={copy.title} side={copy.side}>
+<Section title={copy.title} side={copy.side} class="ProgramModel ProgramModel--Default">
   <div class="model-part">
     <div class="model-head">
       <span class="model-kicker">{copy.layerKicker1}</span>

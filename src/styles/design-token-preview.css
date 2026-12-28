@@ -1,8 +1,8 @@
-/* Design token preview (/design-token/) — layout and specimens only.
+/* Design token preview (/dev/design-token/) — layout and specimens only.
    Every value comes from design-tokens.css. */
 /* ── Base ─────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 140px; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   margin: 0;
   overflow-x: clip;
@@ -249,11 +249,8 @@ h3.sub { margin: 52px 0 16px; }
 .pat figcaption code, .illus figcaption code { font-size: var(--type-meta); letter-spacing: .01em; color: var(--home-on-dark); }
 .illus-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 26px; }
 .illus { display: flex; flex-direction: column; min-width: 0; }
-.illus-card { padding: 12px 12px 14px; background-color: var(--home-paper); color: var(--home-blue); }
-.illus-art { display: flex; align-items: center; justify-content: center; height: 184px; }
-.illus-art img { display: block; width: 94%; height: 94%; object-fit: contain; }
-.illus-cap { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-.illus-cap strong { font-family: var(--serif); font-size: 19px; font-weight: var(--weight-regular); line-height: 1.2; color: var(--home-text); }
+.illus > .illus-card { max-width: none; }
+/* .illus-card, .illus-art, .illus-cap and .sheet-num live in design-imagery.css. */
 
 /* ── Motion ───────────────────────────────────────────────────────── */
 .motion-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px 56px; align-items: start; }

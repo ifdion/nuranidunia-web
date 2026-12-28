@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="reconciliation-title">
+  <title id="reconciliation-title">Rekonsiliasi — two hands clasped in a handshake beneath a heart</title>
+  <!-- Rekonsiliasi (reconciliation) — doodle style: ink line in home-text (#292d30), loose watercolour fills mixed from home-blue (#00679f) and home-cyan (#09bce7). -->
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="29" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".026 .036" numOctaves="2" seed="37" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45"/>
+    </filter>
+  </defs>
+  <g filter="url(#paint)">
+    <path d="M34 106 C 54 100 74 104 90 112 C 94 124 92 136 86 144 C 66 140 48 138 32 140 C 28 128 28 116 34 106 Z" fill="#3f9fd6" opacity=".86"/>
+    <path d="M206 104 C 188 98 168 104 150 112 C 148 124 150 136 154 144 C 174 138 194 136 210 138 C 214 126 212 114 206 104 Z" fill="#8dcdf1" opacity=".72"/>
+    <path d="M86 106 C 110 92 146 94 164 106 C 172 122 158 150 124 156 C 96 156 78 136 86 106 Z" fill="#8dcdf1" opacity=".36"/>
+    <path d="M120 54 C 116 46 102 44 98 55 C 94 66 108 76 120 84 C 132 76 146 66 142 55 C 138 44 124 46 120 54 Z" fill="#3f9fd6" opacity=".8"/>
+    <path d="M108 124 C 122 118 138 120 148 128 C 148 138 136 146 122 146 C 110 142 104 134 108 124 Z" fill="#00679f" opacity=".16"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#292d30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 106 C 46 98 68 102 88 110"/>
+    <path d="M28 142 C 48 136 68 138 86 142"/>
+    <path d="M88 110 C 84 120 84 132 86 142"/>
+    <path d="M212 104 C 192 96 170 102 152 110"/>
+    <path d="M210 140 C 190 134 170 136 154 142"/>
+    <path d="M152 110 C 156 122 156 132 154 142"/>
+    <path d="M88 114 C 102 108 116 108 130 114 C 138 118 142 124 138 130"/>
+    <path d="M86 138 C 100 140 114 142 126 140 C 134 138 138 134 142 130"/>
+    <path d="M152 114 C 140 108 128 110 118 116 C 110 120 108 128 114 132 C 120 136 130 134 138 130"/>
+    <path d="M152 138 C 140 140 130 138 122 134"/>
+    <path d="M122 118 C 126 120 130 122 134 122 M118 124 C 122 126 126 128 130 128 M114 130 C 118 132 122 132 126 132"/>
+    <path d="M96 118 C 102 120 106 126 104 132 M142 118 C 136 122 132 126 128 132"/>
+    <path d="M120 54 C 116 46 102 44 98 55 C 94 66 108 76 120 84 C 132 76 146 66 142 55 C 138 44 124 46 120 54 Z"/>
+    <path d="M92 40 l-5 -5 M148 40 l5 -5 M120 22 v-6 M104 32 l-3 -5 M136 32 l3 -5"/>
+    <path d="M56 166 C 84 172 140 174 180 166"/>
+  </g>
+</svg>

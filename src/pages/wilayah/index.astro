@@ -3,10 +3,7 @@
 import PageLayout from "../../layouts/PageLayout.astro";
 import PageHead from "../../components/shared/PageHead.astro";
 import MapSection from "../../components/shared/MapSection.astro";
-import ProseSection from "../../components/shared/ProseSection.astro";
-import { mapPlacesContent } from "../../lib/map-content";
 import { localeFromPath } from "../../lib/i18n";
-import { places, placeCoords, placePages } from "../../data/places";
 import { wilayahHubCopy } from "../../data/i18n/pages-data";
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -27,16 +24,9 @@ const d = wilayahHubCopy[locale];
   />
 
   <MapSection
+    variant="Cities"
     title={d.mapTitle}
-    subTitle={d.mapSubTitle}
-    focus={places.map((name) => ({ name, ...placeCoords[name] }))}
-    content={mapPlacesContent(locale, places.map((name) => ({ name, href: placePages[name] })))}
-  />
-
-  <ProseSection
-    title={d.proseTitle}
-    side={d.proseSide}
-    prose={d.prose}
-    rail={d.rail}
+    intro={d.mapSubTitle}
+    locale={locale}
   />
 </PageLayout>

@@ -1,0 +1,66 @@
+---
+/**
+ * Shared navigation for the /dev/ surfaces: developer hub, design tokens,
+ * component showcase, and page preview. Keeps one pill, one link set, and one
+ * active state across all development routes.
+ */
+import "../styles/dev-nav.css";
+
+interface Props {
+  /** Show the component-list toggle on showcase detail pages. */
+  listCount?: number;
+  /** Optional in-page anchor links (used by the design-token reference). */
+  sections?: { href: string; label: string }[];
+}
+
+const { listCount, sections = [] } = Astro.props;
+const path = Astro.url.pathname;
+const current = path.startsWith("/dev/design-token")
+  ? "design-token"
+  : path.startsWith("/dev/components")
+    ? "components"
+    : undefined;
+---
+
+<header class="dev-nav">
+  <div class="dev-nav-shell">
+    <nav class="dev-nav-pill" aria-label="Navigasi pengembang">
+      <div class="dev-nav-start">
+        <a class="dev-nav-brand" href="/dev/">
+          Nurani Dunia<span>.</span> <em>Dev</em>
+        </a>
+        {listCount !== undefined && (
+          <button
+            type="button"
+            class="dev-nav-toggle"
+            data-flyout-toggle
+            aria-controls="component-list"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            Daftar komponen
+            <span class="dev-nav-count">({listCount})</span>
+          </button>
+        )}
+      </div>
+      <div class="dev-nav-links">
+        <a
+          href="/dev/design-token/"
+          aria-current={current === "design-token" ? "page" : undefined}
+        >Token desain</a>
+        <a
+          href="/dev/components/"
+          aria-current={current === "components" ? "page" : undefined}
+        >Komponen</a>
+        <a class="dev-nav-site" href="/">Situs →</a>
+      </div>
+    </nav>
+    {sections.length > 0 && (
+      <nav class="dev-nav-sections" aria-label="Bagian halaman">
+        {sections.map((section) => (
+          <a href={section.href}>{section.label}</a>
+        ))}
+      </nav>
+    )}
+  </div>
+</header>

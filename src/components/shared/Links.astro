@@ -21,8 +21,6 @@ interface Props extends Pick<SectionChrome, "title" | "foot"> {
   paper?: boolean;
   /** Compact: label for the link to the reports hub. */
   moreLabel?: string;
-  /** Compact: destination of the header and row detail links; defaults to /laporan/. */
-  moreHref?: string;
   /** Compact: row detail button label. */
   detailLabel?: string;
   /** Compact: download button label. */
@@ -36,7 +34,7 @@ const { variant, items, paper, title, subTitle, foot } = props;
 const locale = localeFromPath(Astro.url.pathname);
 const publicationCopy = getHomeCopy(locale).publications;
 const moreLabel = props.moreLabel ?? publicationCopy.allCta;
-const moreHref = props.moreHref ?? "/laporan/";
+const moreHref = "/laporan/";
 const detailLabel = props.detailLabel ?? publicationCopy.detail;
 const downloadLabel = props.downloadLabel ?? publicationCopy.download;
 const archiveNote = props.archiveNote ?? publicationCopy.archiveNote;
@@ -44,7 +42,7 @@ const defaultPublicationImage = "/assets/img/community-meeting.jpg";
 ---
 
 {variant === "Compact" ? (
-  <section class="home-publications document:compact" aria-labelledby="publications-title">
+  <section class="home-publications document:compact Links Links--Compact" aria-labelledby="publications-title">
     <div class="wrap">
       <header class="home-section-heading">
         <h2 id="publications-title">{title}</h2>
@@ -81,7 +79,13 @@ const defaultPublicationImage = "/assets/img/community-meeting.jpg";
     </div>
   </section>
 ) : (
-  <Section title={title} side={subTitle} foot={foot} variant={paper ? "paper" : undefined}>
+  <Section
+    title={title}
+    side={subTitle}
+    foot={foot}
+    class={`Links Links--${variant}`}
+    variant={paper ? "paper" : undefined}
+  >
     {variant === "Documents" ? <PubList items={items} /> : <LinkIndex items={items} />}
   </Section>
 )}

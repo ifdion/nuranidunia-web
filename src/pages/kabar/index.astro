@@ -3,13 +3,32 @@
 import PageLayout from "../../layouts/PageLayout.astro";
 import PageHead from "../../components/shared/PageHead.astro";
 import NewsSection from "../../components/kabar/NewsSection.astro";
+import { berita } from "../../data/berita-terbaru";
 import { localeFromPath } from "../../lib/i18n";
-import { getLocalizedNotes, kabarHubCopy } from "../../data/i18n/pages-data";
+import { kabarHubCopy } from "../../data/i18n/pages-data";
 
 const locale = localeFromPath(Astro.url.pathname);
 const d = kabarHubCopy[locale];
-const notes = getLocalizedNotes(locale);
-const support = d.highlightsSupport;
+const breakingNews = berita.slice(0, 3).map((item) => ({
+  href: `/berita/${item.slug}/`,
+  image: item.image,
+  alt: item.alt,
+  kicker: item.kicker,
+  title: item.title,
+  date: item.date,
+  dateLabel: item.dateLabel,
+  linkLabel: "Baca berita →",
+}));
+const restNews = berita.slice(3).map((item) => ({
+  href: `/berita/${item.slug}/`,
+  image: item.image,
+  alt: item.alt,
+  kicker: item.kicker,
+  title: item.title,
+  date: item.date,
+  dateLabel: item.dateLabel,
+}));
+const feedItems = [...restNews, ...d.feedItems];
 ---
 
 <PageLayout
@@ -25,22 +44,9 @@ const support = d.highlightsSupport;
     meta={d.head.meta}
   />
 
-  <NewsSection
-    variant="highlights"
-    items={[
-      { href: support.href, image: support.image, alt: support.alt, kicker: support.kicker, title: support.title, linkLabel: support.linkLabel },
-      ...notes.map((note) => ({
-        href: `/kabar/${note.slug}/`,
-        image: note.highlight.image,
-        alt: note.highlight.alt,
-        kicker: note.highlight.kicker,
-        title: note.title,
-        linkLabel: d.readStory,
-      })),
-    ]}
-  />
+  <NewsSection variant="highlights" title="Berita Terbaru" items={breakingNews} />
 
-  <NewsSection variant="feed" items={d.feedItems} />
+  <NewsSection variant="feed" items={feedItems} />
 
   <NewsSection variant="press" items={d.pressItems} />
 </PageLayout>

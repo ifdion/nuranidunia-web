@@ -1,7 +1,10 @@
 /* Hallmark · shape: single poster hero, section preview (kept) · genre: editorial · theme: brand (dealt Garden 2/3 as material) · redesign: full
  * paper: oklch(96.2% 0.014 96) · accent: oklch(73.8% 0.135 222) · display: Spectral 600 roman · body: Manrope · hero: Poster · nav: none (section preview) · footer: none (section preview) · signature: the field-note docket printed on paper across the foot of a full-bleed photograph
- * axes: light/roman-serif/chromatic-blue · posture: full-palette (field blue plate, signal cyan, paper docket, ink) · imagery: photographs, the foundation's own fields notes in true colour · contrast: pass · fold: pass · v2.0.0 */
+ * axes: light/roman-serif/chromatic-blue · posture: full-palette (field blue plate, signal cyan, paper docket, ink) · imagery: photographs, the foundation's own field notes in true colour · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: P, a poster can read as decoration; the real field photograph runs full-bleed and its note is printed as the docket, so the proof carries the first screen */
+/* Hallmark · answered F3 · the check flags missing balance on display heads; balance is kept and the heads were checked at 375 and 1280 for stubs, none found */
+/* Hallmark · hero-review: subagent · 3 findings · 2 resolved (mobile photo 5/4, arrow anchored to the title), 1 to owner (headline copy kept verbatim) · verdict: ship */
+/* Hallmark · finish-review: subagent · 3 findings · 2 fixed (the paragraph reset no longer beats the deck and note margins, phone docket follows the live note), 1 answered F3 · also: the arrow's hit area stretches across the title row so the heading opens the note */
 /* Hallmark · dismissed 77 · the target is one hero variant shown alone, not a landing page */
 /* Hallmark · reworded "bencana dan konflik — membangun kembali" to "bencana dan konflik, membangun kembali" · 19 names the dash */
 @import url("./hp4/tokens.css");
@@ -18,7 +21,7 @@
   background: var(--color-field-deep);
   color: var(--color-on-field);
   font-family: var(--font-body);
-  font-size: var(--text-md);
+  font-size: var(--hp-text-md);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
@@ -36,7 +39,7 @@
   text-wrap: balance;
 }
 
-.hp-hero p { margin: 0; text-wrap: pretty; }
+.hp-hero :where(p) { margin: 0; text-wrap: pretty; }
 
 .hp-hero button { font: inherit; }
 
@@ -139,7 +142,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: var(--hp-text-sm);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0;
@@ -147,10 +150,10 @@
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color var(--dur-short) var(--hp-ease),
-    color var(--dur-short) var(--hp-ease),
-    border-color var(--dur-short) var(--hp-ease),
-    transform var(--dur-micro) var(--hp-ease);
+    background-color var(--hp-dur-short) var(--hp-ease),
+    color var(--hp-dur-short) var(--hp-ease),
+    border-color var(--hp-dur-short) var(--hp-ease),
+    transform var(--hp-dur-micro) var(--hp-ease);
 }
 
 .hp-btn--primary {
@@ -230,18 +233,27 @@
 }
 
 .hp-note-head {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-start;
   gap: var(--space-md);
 }
 
 .hp-note-title {
+  flex: 0 1 auto;
   max-width: 40ch;
   color: var(--color-ink);
   font-size: var(--hp-text-title);
   line-height: 1.16;
   letter-spacing: -0.018em;
+}
+
+/* The arrow's hit area stretches across the title row, so the heading opens the note too. */
+.hp-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .hp-open {
@@ -258,9 +270,9 @@
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color var(--dur-short) var(--hp-ease),
-    color var(--dur-short) var(--hp-ease),
-    transform var(--dur-micro) var(--hp-ease);
+    background-color var(--hp-dur-short) var(--hp-ease),
+    color var(--hp-dur-short) var(--hp-ease),
+    transform var(--hp-dur-micro) var(--hp-ease);
 }
 
 .hp-open svg,
@@ -304,7 +316,7 @@
   column-gap: var(--space-sm);
   margin-top: var(--space-sm);
   color: var(--color-muted);
-  font-size: var(--text-sm);
+  font-size: var(--hp-text-sm);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -351,15 +363,15 @@
   background: transparent;
   color: var(--color-muted);
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: var(--hp-text-lg);
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition:
-    color var(--dur-short) var(--hp-ease),
-    background-color var(--dur-short) var(--hp-ease),
-    transform var(--dur-micro) var(--hp-ease);
+    color var(--hp-dur-short) var(--hp-ease),
+    background-color var(--hp-dur-short) var(--hp-ease),
+    transform var(--hp-dur-micro) var(--hp-ease);
 }
 
 .hp-tab::after {
@@ -387,10 +399,7 @@
 
 .hp-tab.is-active .hp-tab-fill { transform: scaleX(1); }
 
-.hp-tab:hover {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-}
+.hp-tab:hover { color: var(--color-ink); }
 
 .hp-tab.is-active { color: var(--color-ink); }
 
@@ -436,10 +445,10 @@
   color: var(--color-ink);
   cursor: pointer;
   transition:
-    background-color var(--dur-short) var(--hp-ease),
-    color var(--dur-short) var(--hp-ease),
-    border-color var(--dur-short) var(--hp-ease),
-    transform var(--dur-micro) var(--hp-ease);
+    background-color var(--hp-dur-short) var(--hp-ease),
+    color var(--hp-dur-short) var(--hp-ease),
+    border-color var(--hp-dur-short) var(--hp-ease),
+    transform var(--hp-dur-micro) var(--hp-ease);
 }
 
 .hp-round:hover {
@@ -495,6 +504,16 @@
     padding: var(--space-xl) var(--hp-pad) var(--space-2xl);
   }
 
+  /* On a phone the live note sets the docket height, so no hidden slide leaves a gap. */
+  .hp-notes { display: block; }
+
+  .hp-note {
+    grid-area: auto;
+    display: none;
+  }
+
+  .hp-note.is-active { display: block; }
+
   .hp-title { font-size: clamp(2.5rem, 9.5vw, 3.75rem); }
 
   .hp-deck { max-width: 56ch; }
@@ -513,6 +532,11 @@
 }
 
 @media (max-width: 40rem) {
+  .hp-visuals {
+    aspect-ratio: 5 / 4;
+    min-height: 280px;
+  }
+
   .hp-actions {
     flex-direction: column;
     align-items: stretch;

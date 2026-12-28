@@ -187,7 +187,6 @@ const objectFields: Record<string, PropDoc[]> = {
     ["file", "string", "Opsional. Nama berkas logo di /assets/img/partners/ untuk Images, atau URL foto untuk History; tanpa berkas, title menjadi teks pengganti pada Images dan entri History memakai tata letak tanpa foto."],
     ["alt", "string", "Opsional. History: teks alternatif foto pada file; tanpa alt, title dipakai."],
     ["href", "string", "Opsional. ProgramStack: URL tujuan lembar program; tanpa href, tautan jatuh ke /program/."],
-    ["role", "string", "Opsional. Levels: lencana peran singkat di bawah judul."],
   ]),
 
   "programs-section": [
@@ -214,7 +213,6 @@ const objectFields: Record<string, PropDoc[]> = {
     ["title", "string", "Wajib. Nama prinsip; teks biasa."],
     ["body", "string", "Wajib. Penjelasan prinsip; teks biasa, bukan HTML."],
   ]),
-  "prose-section": proseRail(),
   "prose-rail": proseRail(),
   "closing-cta": fields("actions[]", link),
   "support-grid": fields("banks[]", bank),
@@ -237,7 +235,6 @@ const objectFields: Record<string, PropDoc[]> = {
     ["linkLabel", "string", "Opsional. Teks aksi highlights; default Baca cerita →. Diabaikan oleh feed/press/compact."],
     ["date", "string", "Opsional. Tanggal ISO untuk datetime, ditampilkan pada feed/press jika diisi."],
     ["dateLabel", "string", "Opsional. Tanggal yang ditampilkan; tanpa nilai ini memakai date."],
-    ["deck", "string", "Khusus compact. Ringkasan pada cerita utama atau kartu ringkas."],
     ["meta", "string", "Khusus compact. Baris meta mono (tempat · tanggal)."],
   ]),
   "archive-list": archiveRows(),

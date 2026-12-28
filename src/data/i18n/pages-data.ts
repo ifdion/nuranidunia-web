@@ -5,7 +5,7 @@ import { homeCopy } from "../home-i18n";
 import { notes as idNotes, type KabarNote } from "../kabar";
 import { placePageList as idPlacePages, type PlacePage } from "../place-pages";
 import { placeRegions as idPlaceRegions, placeRegion as idPlaceRegion } from "../places";
-import { archiveRows as idArchiveRows, type ArchiveRow, type ArchiveVocabulary } from "../program-archive";
+import { archiveRows as idArchiveRows, archiveCategories, type ArchiveRow, type ArchiveVocabulary } from "../program-archive";
 import { getLocalizedCategories, getLocalizedPosts } from "./programs-data";
 import { getHomeCopy } from "../home-i18n";
 import { noteTranslations } from "./kabar-notes";
@@ -477,8 +477,8 @@ export const kabarHubCopy: Record<Locale, KabarHubCopy> = {
       title: "Kabar Terbaru Yayasan",
       content: ["Apa yang sedang terjadi?", "Sorotan terbaru, catatan dari program, dan bahan yang bisa dikutip media."],
       meta: [
-        { term: "Terbaru", detail: "24 September 2025" },
-        { term: "Sumber", detail: "Catatan yayasan" },
+        { term: "Terbaru", detail: "27 Desember 2026" },
+        { term: "Sumber", detail: "Berita terbaru & catatan yayasan" },
         { term: "Arsip", detail: "Menyusul" },
       ],
     },
@@ -750,12 +750,12 @@ export const wilayahHubCopy: Record<Locale, WilayahHubCopy> = {
       ],
     },
     mapTitle: "Peta & daftar",
-    mapSubTitle: "Peta dan daftar berasal dari data yang sama; daftar selalu tersedia.",
+    mapSubTitle: "Peta dan daftar kota yang halaman detailnya sudah tersedia.",
     proseTitle: "Cara membaca daftar ini",
     proseSide: "Tempat yang tercatat, bukan klaim jangkauan menyeluruh.",
     prose: [
       "Daftar ini memuat tempat yang muncul dalam program-program yayasan. Satu tempat dapat berisi lebih dari satu program, dan tidak semua program berjalan di setiap tempat.",
-      "Tempat dengan isi yang sudah disiapkan memiliki tautan ke halaman detail; tempat lain tetap tercantum tanpa tautan. Peta bersifat skematis: titik menandai tempat, bukan batas administratif atau klaim bahwa seluruh wilayah telah terlayani.",
+      "Kota yang halaman detailnya sudah disiapkan tercantum di daftar ini; tempat lain dapat muncul di peta program. Peta bersifat skematis: titik menandai tempat, bukan batas administratif atau klaim bahwa seluruh wilayah telah terlayani.",
     ],
     rail: {
       title: "Jumlah",
@@ -786,12 +786,12 @@ export const wilayahHubCopy: Record<Locale, WilayahHubCopy> = {
       ],
     },
     mapTitle: "Map & list",
-    mapSubTitle: "The map and list come from the same data; the list is always available.",
+    mapSubTitle: "Map and list of cities with available detail pages.",
     proseTitle: "How to read this list",
     proseSide: "Recorded places, not a claim of comprehensive reach.",
     prose: [
       "This list contains places that appear in the foundation's programmes. One place may host more than one programme, and not every programme runs in every place.",
-      "Places with prepared content have links to detail pages; other places stay listed without links. The map is schematic: dots mark places, not administrative boundaries or a claim that entire regions have been served.",
+      "Cities with prepared detail pages appear in this list; other places may appear on programme maps. The map is schematic: dots mark places, not administrative boundaries or a claim that entire regions have been served.",
     ],
     rail: {
       title: "Counts",
@@ -822,12 +822,12 @@ export const wilayahHubCopy: Record<Locale, WilayahHubCopy> = {
       ],
     },
     mapTitle: "Mapa y lista",
-    mapSubTitle: "El mapa y la lista provienen de los mismos datos; la lista siempre está disponible.",
+    mapSubTitle: "Mapa y lista de ciudades con páginas de detalle disponibles.",
     proseTitle: "Cómo leer esta lista",
     proseSide: "Lugares registrados, no una afirmación de cobertura total.",
     prose: [
       "Esta lista contiene lugares que aparecen en los programas de la fundación. Un lugar puede albergar más de un programa, y no todos los programas se ejecutan en cada lugar.",
-      "Los lugares con contenido preparado tienen enlaces a páginas de detalle; los demás siguen listados sin enlaces. El mapa es esquemático: los puntos marcan lugares, no límites administrativos ni una afirmación de que toda la región haya sido atendida.",
+      "Las ciudades con páginas de detalle preparadas aparecen en esta lista; otros lugares pueden aparecer en los mapas de programas. El mapa es esquemático: los puntos marcan lugares, no límites administrativos ni una afirmación de que toda la región haya sido atendida.",
     ],
     rail: {
       title: "Recuento",
@@ -858,12 +858,12 @@ export const wilayahHubCopy: Record<Locale, WilayahHubCopy> = {
       ],
     },
     mapTitle: "地图与列表",
-    mapSubTitle: "地图与列表来自同一份数据；列表始终可用。",
+    mapSubTitle: "地图与已有详情页的城市列表。",
     proseTitle: "如何阅读这份列表",
     proseSide: "记录在案的地点，并非覆盖全部地区的声明。",
     prose: [
       "此列表包含基金会项目中出现的地点。一个地点可能包含多个项目，并非所有项目都在每个地点开展。",
-      "已准备好内容的地点有详情页链接；其他地点仍列出，但不带链接。地图为示意图：圆点标示地点，并非行政边界，也不表示整个地区都已得到服务。",
+      "已有详细页面的城市列在这里；其他地点可能出现在项目地图中。地图为示意图：圆点标示地点，并非行政边界，也不表示整个地区都已得到服务。",
     ],
     rail: {
       title: "数量",
@@ -1033,18 +1033,22 @@ export function getLocalizedArchive(locale: Locale): {
     if (key === "Pengelola unit") return ui.archivePartnerUnit;
     return key;
   };
-  const rows: ArchiveRow[] = idArchiveRows.map((row) => {
-    const post = postById.get(row.post.id) ?? row.post;
-    const cat = categories.find((c) => c.slug === row.categorySlug);
-    return {
-      ...row,
-      post,
-      href: `/program/${row.post.category}/${row.post.slug}/`,
-      partner: partnerLabel(row.partner),
-      region: localizedRegionName(locale, row.region),
-      categoryName: cat?.name ?? row.categoryName,
-    };
-  });
+  const rows: ArchiveRow[] = idArchiveRows
+    .filter((row) => locale === "id" || !row.programBergulir)
+    .map((row) => {
+      if (row.programBergulir) return row;
+      const post = postById.get(row.post.id) ?? row.post;
+      const cat = categories.find((c) => c.slug === row.categorySlug);
+      return {
+        ...row,
+        post,
+        href: `/program/${row.post.category}/${row.post.slug}/`,
+        partner: partnerLabel(row.partner),
+        region: localizedRegionName(locale, row.region),
+        categoryName: cat?.name ?? row.categoryName,
+      };
+    });
+  const vocabCategories = locale === "id" ? archiveCategories : categories;
   const levels = homeCopy[locale].levels.items;
   const regions = idPlaceRegions.map((region) => ({
     name: localizedRegionName(locale, region.name),
@@ -1057,7 +1061,7 @@ export function getLocalizedArchive(locale: Locale): {
     rows,
     vocabulary: {
       levels,
-      categories,
+      categories: vocabCategories,
       partners,
       years,
       regions,

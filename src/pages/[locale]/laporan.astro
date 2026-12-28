@@ -32,14 +32,12 @@ const publications = homePublicationsFor(locale);
   <Cards
     variant="Figures"
     title={d.figures.title}
-    foot={d.figures.foot}
     items={figures.map(({ value, label }) => ({ title: value, subTitle: label }))}
   />
 
   <Links
     variant="Documents"
     title={d.publications.title}
-    foot={d.publications.foot}
     items={linkDocuments(publications)}
   />
 </PageLayout>

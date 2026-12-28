@@ -1,0 +1,47 @@
+---
+/**
+ * Shared components list: the catalog entries that are not direct children of
+ * interior `div.wrap.page` or homepage Layout — internals composed by components and layouts.
+ */
+import Showcase from "../../../layouts/Showcase.astro";
+import Section from "../../../components/shared/Section.astro";
+import LinkIndex from "../../../components/shared/LinkIndex.astro";
+import { showcaseEntriesOf } from "../../../data/page-components";
+import { escapeHtml } from "../../../lib/html";
+
+const entries = showcaseEntriesOf("Shared");
+const topCount = showcaseEntriesOf("Top level").length;
+---
+
+<Showcase
+  title="Komponen shared — Komponen — Yayasan Nurani Dunia"
+  description="Blok penyusun internal: dipakai komponen lain dan Layout, bukan anak langsung halaman."
+>
+  <div class="wrap">
+    <div class="showcase-intro">
+      <h1>Komponen shared</h1>
+      <p>
+        {entries.length} komponen penyusun internal: dipakai oleh komponen lain dan oleh
+        Layout, bukan komponen isi tingkat halaman (beranda maupun halaman dalam). Daftar
+        diturunkan dari audit halaman saat build, jadi tidak bisa basi.
+      </p>
+      <p>
+        <a class="text-link" href="/dev/components/">← Katalog komponen</a>
+        &nbsp;·&nbsp;
+        <a class="text-link" href="/dev/components/top-level/">Top level ({topCount}) →</a>
+      </p>
+    </div>
+
+    <Section title="Daftar komponen" side={`${entries.length} komponen`}>
+      <LinkIndex
+        items={entries.map((entry) => ({
+          href: `/dev/components/${entry.slug}/`,
+          title: entry.name,
+          // Summaries are prose (some mention tags like <em> literally);
+          // LinkIndex bodies are HTML, so escape them here.
+          body: escapeHtml(entry.summary),
+        }))}
+      />
+    </Section>
+  </div>
+</Showcase>

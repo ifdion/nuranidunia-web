@@ -101,6 +101,23 @@ posts used by the homepage and Kabar templates; the record pages use the fuller 
 - Bank account numbers on `/dukung/` are placeholders (zeros); the published Mandiri accounts are replaced for this design stage. No QR payload is encoded.
 - Map geometry: Natural Earth `ne_50m_admin_0_countries` (public domain), filtered to Indonesia; points are the 33 places listed on the foundation's Program page.
 
+## Site-update deck (`update website YND_271226`, 27 December 2026)
+
+Added as sample content, not WordPress archive data:
+
+- `src/data/program-bergulir.ts` — six rolling programmes from slides 3–20
+  (Kebun Pangan Perempuan, Tobong Biomassa, Kelas Literasi Digital, Pusat
+  Nutrisi, Rumah SPRIN / Rumah Perempuan Indonesia, Kebun Vertikal). Copy follows
+  the deck; editorial headings and anchor ids structure the article template.
+- `src/data/berita-terbaru.ts` — four Berita Terbaru articles from slides 20–31
+  (Gilang Ramadhan / Yayasan Rawindra Kata Hara visit; Kebun Vertikal mentoring
+  at Rumah Susun Tanah Abang; Rumah Perempuan Indonesia inauguration; FKUI–POGI
+  community service). The full article copy follows slides 21–31.
+- Photos embedded in the deck (slides 7, 10, 17, 23–25) were extracted from the
+  exported PPTX and copied into `public/assets/img/` for the programme and news
+  records; programmes without a dedicated slide photo keep the bundled
+  foundation photograph as illustrative imagery.
+
 ## Editorial treatment
 
 - Copy is lightly edited for page length and hierarchy; no new programme, partner, beneficiary, financial, or outcome claims were added.

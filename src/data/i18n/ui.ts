@@ -6,7 +6,6 @@ import type { Locale } from "../../lib/i18n";
 
 export type UiCopy = {
   breadcrumbAria: string;
-  closingTag: string;
   seeAll: string;
   photoCredit: string;
   articleAria: string;
@@ -59,8 +58,7 @@ export type UiCopy = {
   bankUsd: string;
   bankHolder: string;
   supportQrAlt: string;
-  supportQrCaptionAvailable: string;
-  supportQrCaptionMissing: string;
+  supportQrCaption: string;
   mapDefaultTitle: string;
   mapDefaultDescription: string;
   mapDescriptionFocus: string;
@@ -74,10 +72,10 @@ export type UiCopy = {
   mapOtherRegions: string;
   mapRecordedPlaces: string;
   mapPlaceCount: string;
+  mapAvailableCities: string;
+  mapCityCount: string;
   archiveFilterTitle: string;
-  archiveFilterSide: string;
   archiveResultsTitle: string;
-  archiveResultsSide: string;
   archiveLevel: string;
   archiveTheme: string;
   archivePartner: string;
@@ -90,16 +88,13 @@ export type UiCopy = {
   allRegions: string;
   regionGroup: string;
   recordedPlacesGroup: string;
-  filterNoteHtml: string;
   archiveShowing: string;
   archiveAllPrefix: string;
   archiveClear: string;
-  archiveFoot: string;
   archiveEmptyDefault: string;
   archiveEmptyLevel: string;
   archiveEmptyHint: string;
   archivePaginationAria: string;
-  archivePerPage: string;
   before2023: string;
   archivePartnerLocal: string;
   archivePartnerCoalition: string;
@@ -124,7 +119,6 @@ export type UiCopy = {
 
 const id: UiCopy = {
   breadcrumbAria: "Jejak halaman",
-  closingTag: "Langkah berikutnya",
   seeAll: "Lihat Semua",
   photoCredit: "Foto: Yayasan Nurani Dunia",
   articleAria: "Isi artikel",
@@ -160,7 +154,7 @@ const id: UiCopy = {
   sideSupportProgram: "Dukung Program",
   newsHighlights: "Sorotan",
   newsMore: "Kabar lainnya",
-  newsPress: "Rilis pers",
+  newsPress: "Tulisan Terbaru Imam Prasodjo",
   viewAllNews: "Lihat Semua Kabar",
   newsFeedFoot: ["Judul, tanggal, dan isi mengikuti catatan yayasan.", "Foto: Yayasan Nurani Dunia"],
   pressIntro: "Contoh isi untuk menguji tata letak; bukan pernyataan resmi.",
@@ -176,9 +170,8 @@ const id: UiCopy = {
   bankRupiah: "Rupiah",
   bankUsd: "Dolar AS",
   bankHolder: "Atas nama",
-  supportQrAlt: "Ilustrasi QR — bukan kode pembayaran",
-  supportQrCaptionAvailable: "Contoh tata letak QR, bukan kode pembayaran. Gunakan rekening bank di samping.",
-  supportQrCaptionMissing: "QRIS resmi belum tersedia. Gunakan rekening bank di samping.",
+  supportQrAlt: "Kode QR donasi resmi",
+  supportQrCaption: "Pindai kode QR untuk berdonasi.",
   mapDefaultTitle: "Peta wilayah kerja Yayasan Nurani Dunia",
   mapDefaultDescription: "Peta Indonesia dengan titik-titik tempat yang tercatat dalam program yayasan, dari Banda Aceh sampai Nabire.",
   mapDescriptionFocus: "Peta skematis Indonesia menandai {places}. Bukan batas administratif.",
@@ -192,10 +185,10 @@ const id: UiCopy = {
   mapOtherRegions: "Wilayah Kerja Lainnya",
   mapRecordedPlaces: "Tempat tercatat",
   mapPlaceCount: "{count} tempat",
+  mapAvailableCities: "Kota tersedia",
+  mapCityCount: "{count} kota",
   archiveFilterTitle: "Filter arsip",
-  archiveFilterSide: "Filter dapat digabungkan; URL memakai query parameter.",
   archiveResultsTitle: "Hasil",
-  archiveResultsSide: "Level adalah pengelompokan utama; tema sub-layer di tiap baris.",
   archiveLevel: "Level",
   archiveTheme: "Tema",
   archivePartner: "Mitra",
@@ -208,16 +201,13 @@ const id: UiCopy = {
   allRegions: "Semua wilayah",
   regionGroup: "Kelompok wilayah",
   recordedPlacesGroup: "Tempat tercatat",
-  filterNoteHtml: "Filter memakai query parameter (<code>?level=L3&amp;tema=pendidikan-dream-school</code>), dapat digabungkan, dan tidak membuat URL halaman baru.",
   archiveShowing: "Menampilkan {shown} dari {total} program · {summary}",
   archiveAllPrefix: "semua",
   archiveClear: "Hapus filter",
-  archiveFoot: "Level dan mitra pada baris adalah contoh tata letak, bukan klasifikasi resmi yayasan; tema, tahun, dan wilayah mengikuti post terbit.",
   archiveEmptyDefault: "Tidak ada program untuk kombinasi filter ini.",
   archiveEmptyLevel: "Belum ada program pada {level} untuk kombinasi filter ini. Level tetap tersedia di filter; filter aktif tidak diubah otomatis.",
   archiveEmptyHint: "Lihat program pilihan →",
   archivePaginationAria: "Halaman arsip",
-  archivePerPage: "20 program per halaman · urut terbaru.",
   before2023: "Sebelum 2023",
   archivePartnerLocal: "Mitra lokal",
   archivePartnerCoalition: "Koalisi masyarakat",
@@ -242,7 +232,6 @@ const id: UiCopy = {
 
 const en: UiCopy = {
   breadcrumbAria: "Breadcrumb",
-  closingTag: "Next step",
   seeAll: "View All",
   photoCredit: "Photo: Yayasan Nurani Dunia",
   articleAria: "Article content",
@@ -294,9 +283,8 @@ const en: UiCopy = {
   bankRupiah: "Indonesian rupiah",
   bankUsd: "US dollar",
   bankHolder: "Account holder",
-  supportQrAlt: "QR illustration — not a payment code",
-  supportQrCaptionAvailable: "Sample QR layout, not a payment code. Use the bank account alongside.",
-  supportQrCaptionMissing: "Official QRIS is not available yet. Use the bank account alongside.",
+  supportQrAlt: "Official donation QR code",
+  supportQrCaption: "Scan the QR code to donate.",
   mapDefaultTitle: "Yayasan Nurani Dunia programme area map",
   mapDefaultDescription: "Map of Indonesia with dots for places recorded in the foundation's programmes, from Banda Aceh to Nabire.",
   mapDescriptionFocus: "Schematic map of Indonesia marking {places}. Not administrative boundaries.",
@@ -310,10 +298,10 @@ const en: UiCopy = {
   mapOtherRegions: "Other Work Regions",
   mapRecordedPlaces: "Recorded places",
   mapPlaceCount: "{count} places",
+  mapAvailableCities: "Available cities",
+  mapCityCount: "{count} cities",
   archiveFilterTitle: "Archive filters",
-  archiveFilterSide: "Filters can be combined; the URL uses query parameters.",
   archiveResultsTitle: "Results",
-  archiveResultsSide: "Level is the main grouping; theme is a sub-layer in each row.",
   archiveLevel: "Level",
   archiveTheme: "Theme",
   archivePartner: "Partner",
@@ -326,16 +314,13 @@ const en: UiCopy = {
   allRegions: "All regions",
   regionGroup: "Region groups",
   recordedPlacesGroup: "Recorded places",
-  filterNoteHtml: "Filters use query parameters (<code>?level=L3&amp;tema=pendidikan-dream-school</code>), can be combined, and do not create new page URLs.",
   archiveShowing: "Showing {shown} of {total} programmes · {summary}",
   archiveAllPrefix: "all",
   archiveClear: "Clear filters",
-  archiveFoot: "Level and partner in each row are sample layout placements, not official foundation classifications; theme, year, and region follow the published post.",
   archiveEmptyDefault: "No programmes match this filter combination.",
   archiveEmptyLevel: "No programmes are in {level} for this filter combination yet. The level stays available in the filters; active filters are not changed automatically.",
   archiveEmptyHint: "View selected programmes →",
   archivePaginationAria: "Archive pages",
-  archivePerPage: "20 programmes per page · newest first.",
   before2023: "Before 2023",
   archivePartnerLocal: "Local partner",
   archivePartnerCoalition: "Community coalition",
@@ -360,7 +345,6 @@ const en: UiCopy = {
 
 const es: UiCopy = {
   breadcrumbAria: "Ruta de navegación",
-  closingTag: "Siguiente paso",
   seeAll: "Ver todo",
   photoCredit: "Foto: Yayasan Nurani Dunia",
   articleAria: "Contenido del artículo",
@@ -412,9 +396,8 @@ const es: UiCopy = {
   bankRupiah: "Rupia indonesia",
   bankUsd: "Dólar estadounidense",
   bankHolder: "Titular",
-  supportQrAlt: "Ilustración de QR: no es un código de pago",
-  supportQrCaptionAvailable: "Diseño de QR de ejemplo, no un código de pago. Utilice la cuenta bancaria adjunta.",
-  supportQrCaptionMissing: "El QRIS oficial aún no está disponible. Utilice la cuenta bancaria adjunta.",
+  supportQrAlt: "Código QR de donación oficial",
+  supportQrCaption: "Escanea el código QR para donar.",
   mapDefaultTitle: "Mapa de la zona de trabajo de Yayasan Nurani Dunia",
   mapDefaultDescription: "Mapa de Indonesia con puntos para los lugares registrados en los programas de la fundación, de Banda Aceh a Nabire.",
   mapDescriptionFocus: "Mapa esquemático de Indonesia que marca {places}. No representa límites administrativos.",
@@ -428,10 +411,10 @@ const es: UiCopy = {
   mapOtherRegions: "Otras zonas de trabajo",
   mapRecordedPlaces: "Lugares registrados",
   mapPlaceCount: "{count} lugares",
+  mapAvailableCities: "Ciudades disponibles",
+  mapCityCount: "{count} ciudades",
   archiveFilterTitle: "Filtros del archivo",
-  archiveFilterSide: "Los filtros se pueden combinar; la URL usa parámetros de consulta.",
   archiveResultsTitle: "Resultados",
-  archiveResultsSide: "El nivel es la agrupación principal; el tema es una subcapa en cada fila.",
   archiveLevel: "Nivel",
   archiveTheme: "Tema",
   archivePartner: "Socio",
@@ -444,16 +427,13 @@ const es: UiCopy = {
   allRegions: "Todas las regiones",
   regionGroup: "Grupos regionales",
   recordedPlacesGroup: "Lugares registrados",
-  filterNoteHtml: "Los filtros usan parámetros de consulta (<code>?level=L3&amp;tema=pendidikan-dream-school</code>), se pueden combinar y no crean nuevas URL de página.",
   archiveShowing: "Mostrando {shown} de {total} programas · {summary}",
   archiveAllPrefix: "todos",
   archiveClear: "Borrar filtros",
-  archiveFoot: "El nivel y el socio de cada fila son ejemplos de diseño, no clasificaciones oficiales de la fundación; el tema, el año y la región siguen la entrada publicada.",
   archiveEmptyDefault: "Ningún programa coincide con esta combinación de filtros.",
   archiveEmptyLevel: "Aún no hay programas en {level} para esta combinación de filtros. El nivel sigue disponible en los filtros; los filtros activos no cambian automáticamente.",
   archiveEmptyHint: "Ver programas seleccionados →",
   archivePaginationAria: "Páginas del archivo",
-  archivePerPage: "20 programas por página · más recientes primero.",
   before2023: "Antes de 2023",
   archivePartnerLocal: "Socio local",
   archivePartnerCoalition: "Coalición comunitaria",
@@ -478,7 +458,6 @@ const es: UiCopy = {
 
 const zh: UiCopy = {
   breadcrumbAria: "面包屑导航",
-  closingTag: "下一步",
   seeAll: "查看全部",
   photoCredit: "摄影：Yayasan Nurani Dunia",
   articleAria: "文章内容",
@@ -530,9 +509,8 @@ const zh: UiCopy = {
   bankRupiah: "印尼盾",
   bankUsd: "美元",
   bankHolder: "户名",
-  supportQrAlt: "二维码示意图——并非付款码",
-  supportQrCaptionAvailable: "二维码版式示例，并非付款码。请使用旁边的银行账户。",
-  supportQrCaptionMissing: "官方 QRIS 尚未提供。请使用旁边的银行账户。",
+  supportQrAlt: "官方捐赠二维码",
+  supportQrCaption: "扫描二维码进行捐赠。",
   mapDefaultTitle: "Yayasan Nurani Dunia 项目区域地图",
   mapDefaultDescription: "印度尼西亚地图，圆点标示基金会项目中记录的地点，从班达亚齐到纳比雷。",
   mapDescriptionFocus: "印度尼西亚示意图，标示 {places}。并非行政边界。",
@@ -546,10 +524,10 @@ const zh: UiCopy = {
   mapOtherRegions: "其他工作地区",
   mapRecordedPlaces: "记录地点",
   mapPlaceCount: "{count} 个地点",
+  mapAvailableCities: "可用城市",
+  mapCityCount: "{count} 座城市",
   archiveFilterTitle: "档案筛选",
-  archiveFilterSide: "筛选条件可组合使用；网址采用查询参数。",
   archiveResultsTitle: "结果",
-  archiveResultsSide: "层级是主要分组；主题是每行的子层。",
   archiveLevel: "层级",
   archiveTheme: "主题",
   archivePartner: "合作伙伴",
@@ -562,16 +540,13 @@ const zh: UiCopy = {
   allRegions: "所有地区",
   regionGroup: "区域组",
   recordedPlacesGroup: "记录地点",
-  filterNoteHtml: "筛选使用查询参数（<code>?level=L3&amp;tema=pendidikan-dream-school</code>），可以组合，不会生成新的页面网址。",
   archiveShowing: "显示 {shown} / {total} 个项目 · {summary}",
   archiveAllPrefix: "全部",
   archiveClear: "清除筛选",
-  archiveFoot: "每行的层级和合作伙伴为版式示例，并非基金会官方分类；主题、年份和地区依据已发布文章。",
   archiveEmptyDefault: "没有符合此筛选组合的项目。",
   archiveEmptyLevel: "{level} 暂无符合此筛选组合的项目。该层级仍保留在筛选中；当前生效的筛选不会自动更改。",
   archiveEmptyHint: "查看精选项目 →",
   archivePaginationAria: "档案分页",
-  archivePerPage: "每页 20 个项目 · 按最新排序。",
   before2023: "2023 年之前",
   archivePartnerLocal: "本地合作伙伴",
   archivePartnerCoalition: "社区联盟",

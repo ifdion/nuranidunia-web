@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
-  <!-- Survey dots 2 — Bold. Original 24 px layout at 1.5x scale in a 36 x 36 tile. Tokens: home-blue, home-cyan. -->
-  <circle cx="9" cy="9" r="2.4" fill="#00679f" fill-opacity=".3"/>
-  <circle cx="27" cy="27" r="2.4" fill="#00679f" fill-opacity=".3"/>
-  <circle cx="27" cy="9" r="1.8" fill="#09bce7" fill-opacity=".72"/>
-  <circle cx="9" cy="27" r="1.8" fill="#09bce7" fill-opacity=".72"/>
-</svg>

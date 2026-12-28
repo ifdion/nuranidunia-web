@@ -33,8 +33,6 @@ export interface CardItem {
   alt?: string;
   /** ProgramStack: URL of the programme sheet link. */
   href?: string;
-  /** Levels: short role badge under the title. */
-  role?: string;
 }
 
 /** ContactGrid content; detail and form note support trusted HTML. */
@@ -89,8 +87,6 @@ export interface NewsItem {
   linkLabel?: string;
   date?: string;
   dateLabel?: string;
-  /** Compact: lead deck or card summary. */
-  deck?: string;
   /** Compact: short mono meta line (place · date). */
   meta?: string;
 }

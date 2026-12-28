@@ -1,0 +1,419 @@
+---
+/**
+ * Redesign 3 for the ProgramsSection "Hero" variant — "Catatan Lapangan",
+ * polished. Route: /dev/components/programs-section/hero/3/
+ *
+ * Same world, copy, links, and field-note data as hero/1; hero/1 stays
+ * untouched. This variant clears the caption card from the carousel controls
+ * at every width, sets real italic/mid weights from the bundled Spectral
+ * cut, raises micro type and control contrast, sizes touch targets, and adds
+ * a pause/resume control for autoplay.
+ */
+import "../../../../../../styles/site.css";
+import "../../../../../../styles/hero-redesign-3.css";
+
+import spectral400 from "../../../../../../fonts/spectral-400-latin.woff2?url";
+import spectral500 from "../../../../../../fonts/spectral-500-latin.woff2?url";
+import spectral400Italic from "../../../../../../fonts/spectral-400-italic-latin.woff2?url";
+import manrope from "../../../../../../fonts/manrope-var-latin.woff2?url";
+
+import { fill, getHomeCopy } from "../../../../../../data/home-i18n";
+
+const hero = getHomeCopy("id").hero;
+const total = hero.fieldNotes.length;
+
+const words = hero.title.trim().split(/\s+/);
+const splitAt = Math.ceil(words.length / 2);
+const titleLines = [words.slice(0, splitAt).join(" "), words.slice(splitAt).join(" ")];
+
+const slides = hero.fieldNotes.map((item, index) => ({
+  ...item,
+  index,
+  number: String(index + 1).padStart(2, "0"),
+  position: fill(hero.slidePosition, { n: index + 1, total }),
+  dotLabel: fill(hero.dotAria, { n: index + 1, title: item.title }),
+  openLabel: fill(hero.openNote, { title: item.title }),
+}));
+
+const totalLabel = String(total).padStart(2, "0");
+
+const ctas = [
+  { href: "/program/", label: hero.primaryCta, kind: "primary" },
+  { href: "/kabar/", label: hero.secondaryCta, kind: "ghost" },
+];
+
+const toggleLabels = {
+  pause: "Jeda putaran otomatis",
+  resume: "Lanjutkan putaran otomatis",
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProgramsSection · Hero 3 — Catatan Lapangan — Yayasan Nurani Dunia</title>
+    <meta
+      name="description"
+      content="Varian ketiga Hero ProgramsSection: arah Catatan Lapangan yang dipoles — foto dokumenter berwarna penuh, catatan lapangan yang menyatu pada foto, kontrol carousel yang tidak bertabrakan, dan tombol jeda."
+    />
+    <meta name="theme-color" content="#f3eee4" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href={slides[0].visual} as="image" fetchpriority="high" />
+    <link rel="preload" href={spectral400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spectral400Italic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spectral500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+  </head>
+
+  <body class="hr-page">
+    <a class="hr-skip" href="#hr-main">Lewati ke konten</a>
+
+    <main id="hr-main">
+      <section
+        class="hr-hero hero:primary"
+        aria-labelledby="home-title"
+        aria-roledescription="carousel"
+        aria-label={hero.notesAria}
+        data-hr-carousel
+      >
+        <div class="hr-inner">
+          <div class="hr-copy">
+            <div class="hr-copy-main">
+              <h1 id="home-title" class="hr-title hr-enter" lang="en">
+                {titleLines.map((line, index) => (
+                  <span class="hr-title-line">
+                    {line}{index === titleLines.length - 1 && <span class="hr-title-stop" aria-hidden="true">.</span>}
+                  </span>
+                ))}
+              </h1>
+
+              <p class="hr-deck hr-enter hr-enter--1" set:html={hero.deck} />
+
+              <div class="hr-actions hr-enter hr-enter--2">
+                {ctas.map((cta) => (
+                  <a class:list={["hr-btn", `hr-btn--${cta.kind}`]} href={cta.href}>
+                    <span>{cta.label}</span>
+                    {cta.kind === "primary" ? (
+                      <span class="hr-btn-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                      </span>
+                    ) : (
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div class="hr-note-nav hr-enter hr-enter--3">
+              <div class="hr-note-head">
+                <span class="hr-note-label">{hero.fieldNotePill}</span>
+                <span class="hr-note-count" aria-live="off" aria-atomic="true" data-hr-count>
+                  <strong data-hr-current>01</strong><span class="hr-note-sep">/</span>{totalLabel}
+                </span>
+              </div>
+              <div class="hr-note-row">
+                <div
+                  class="hr-thumbs"
+                  role="group"
+                  aria-label={hero.dotsAria}
+                  data-hr-pause
+                >
+                  {slides.map((slide) => (
+                    <button
+                      type="button"
+                      class:list={["hr-thumb", { "is-active": slide.index === 0 }]}
+                      data-hr-to={slide.index}
+                      aria-label={slide.dotLabel}
+                      aria-current={slide.index === 0 ? "true" : undefined}
+                    >
+                      <img
+                        src={slide.image}
+                        alt=""
+                        width="160"
+                        height="110"
+                        loading={slide.index === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                      />
+                      <span class="hr-thumb-progress" aria-hidden="true"></span>
+                    </button>
+                  ))}
+                </div>
+                <div class="hr-nav-buttons">
+                  <button
+                    type="button"
+                    class="hr-round hr-toggle"
+                    data-hr-toggle
+                    data-pause-label={toggleLabels.pause}
+                    data-resume-label={toggleLabels.resume}
+                    aria-label={toggleLabels.pause}
+                  >
+                    <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+                    <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 17.5 12 9 17.5Z" /></svg>
+                  </button>
+                  <button type="button" class="hr-round" data-hr-prev aria-label={hero.prevAria}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+                  </button>
+                  <button type="button" class="hr-round hr-round--solid" data-hr-next aria-label={hero.nextAria}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hr-stage hr-enter hr-enter--2" data-hr-pause>
+            <div class="hr-visuals" aria-hidden="true">
+              {slides.map((slide) => (
+                <img
+                  class:list={["hr-visual", { "is-active": slide.index === 0 }]}
+                  src={slide.visual}
+                  alt=""
+                  width="1600"
+                  height="1199"
+                  loading={slide.index === 0 ? "eager" : "lazy"}
+                  fetchpriority={slide.index === 0 ? "high" : undefined}
+                  decoding={slide.index === 0 ? "sync" : "async"}
+                  data-hr-visual={slide.index}
+                />
+              ))}
+            </div>
+
+            <div class="hr-caption">
+              {slides.map((slide) => (
+                <article
+                  class:list={["hr-slide", { "is-active": slide.index === 0 }]}
+                  data-hr-slide
+                  aria-roledescription="slide"
+                  aria-label={slide.position}
+                  aria-hidden={slide.index === 0 ? undefined : "true"}
+                  inert={slide.index === 0 ? undefined : true}
+                >
+                  <div class="hr-slide-top">
+                    <span class="hr-slide-pill">{hero.fieldNotePill}</span>
+                    <a class="hr-slide-arrow" href={slide.href} aria-label={slide.openLabel}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                    </a>
+                  </div>
+                  <div class="hr-slide-body">
+                    <img
+                      class="hr-slide-thumb"
+                      src={slide.image}
+                      alt={slide.alt}
+                      width="108"
+                      height="128"
+                      loading={slide.index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                    <div class="hr-slide-text">
+                      <h2><a href={slide.href}>{slide.title}</a></h2>
+                      <p>{slide.note}</p>
+                      <span class="hr-slide-meta">{slide.meta}</span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const carousel = document.querySelector<HTMLElement>("[data-hr-carousel]");
+        if (!carousel) return;
+        const hero: HTMLElement = carousel;
+
+        const slides = Array.from(hero.querySelectorAll<HTMLElement>("[data-hr-slide]"));
+        const visuals = Array.from(hero.querySelectorAll<HTMLElement>("[data-hr-visual]"));
+        const thumbs = Array.from(hero.querySelectorAll<HTMLButtonElement>("[data-hr-to]"));
+        const prev = hero.querySelector<HTMLButtonElement>("[data-hr-prev]");
+        const next = hero.querySelector<HTMLButtonElement>("[data-hr-next]");
+        const toggle = hero.querySelector<HTMLButtonElement>("[data-hr-toggle]");
+        const current = hero.querySelector<HTMLElement>("[data-hr-current]");
+        const count = hero.querySelector<HTMLElement>("[data-hr-count]");
+        const pauseZones = Array.from(hero.querySelectorAll<HTMLElement>("[data-hr-pause]"));
+        const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        if (slides.length === 0 || slides.length !== visuals.length) return;
+
+        const DURATION = 8000;
+        const pad = (value: number) => String(value + 1).padStart(2, "0");
+
+        const state = {
+          index: 0,
+          remaining: DURATION,
+          startedAt: 0,
+          timer: undefined as number | undefined,
+          hovering: false,
+          focusWithin: false,
+          userPaused: false,
+        };
+
+        const isPaused = () =>
+          state.userPaused || state.hovering || state.focusWithin || motionQuery.matches;
+
+        const clearTimer = () => {
+          if (state.timer === undefined) return;
+          window.clearTimeout(state.timer);
+          state.timer = undefined;
+        };
+
+        const hold = () => {
+          if (state.timer === undefined) return;
+          window.clearTimeout(state.timer);
+          state.timer = undefined;
+          state.remaining = Math.max(0, state.remaining - (performance.now() - state.startedAt));
+        };
+
+        const start = () => {
+          if (state.timer !== undefined || document.hidden || isPaused()) return;
+          state.startedAt = performance.now();
+          state.timer = window.setTimeout(() => {
+            state.timer = undefined;
+            show(state.index + 1, false);
+          }, Math.max(state.remaining, 250));
+        };
+
+        const updateToggle = () => {
+          hero.classList.toggle("is-user-paused", state.userPaused);
+          if (!toggle) return;
+          const label = state.userPaused
+            ? (toggle.dataset.resumeLabel ?? "")
+            : (toggle.dataset.pauseLabel ?? "");
+          if (label) {
+            toggle.setAttribute("aria-label", label);
+            toggle.setAttribute("title", label);
+          }
+        };
+
+        const sync = () => {
+          const paused = isPaused();
+          hero.classList.toggle("is-paused", paused);
+          updateToggle();
+          if (count) {
+            // Announce slide changes only when rotation is stopped, so screen
+            // readers are not interrupted every few seconds.
+            count.setAttribute("aria-live", state.userPaused || motionQuery.matches ? "polite" : "off");
+          }
+          if (paused) hold();
+          else start();
+        };
+
+        const markThumb = (thumb: HTMLButtonElement, active: boolean, restart: boolean) => {
+          if (active) {
+            if (restart && thumb.classList.contains("is-active")) {
+              thumb.classList.remove("is-active");
+              void thumb.offsetWidth;
+            }
+            thumb.classList.add("is-active");
+            thumb.setAttribute("aria-current", "true");
+          } else {
+            thumb.classList.remove("is-active");
+            thumb.removeAttribute("aria-current");
+          }
+        };
+
+        function show(nextIndex: number, manual: boolean) {
+          state.index = (nextIndex + slides.length) % slides.length;
+
+          slides.forEach((slide, i) => {
+            const active = i === state.index;
+            slide.classList.toggle("is-active", active);
+            slide.toggleAttribute("inert", !active);
+            if (active) slide.removeAttribute("aria-hidden");
+            else slide.setAttribute("aria-hidden", "true");
+          });
+
+          visuals.forEach((visual, i) => {
+            visual.classList.toggle("is-active", i === state.index);
+          });
+
+          thumbs.forEach((thumb, i) => {
+            markThumb(thumb, i === state.index, true);
+          });
+
+          if (current) current.textContent = pad(state.index);
+
+          // A manual choice stops autoplay; the toggle resumes it.
+          if (manual) state.userPaused = true;
+          state.remaining = DURATION;
+          clearTimer();
+          sync();
+        }
+
+        thumbs.forEach((thumb) => {
+          thumb.addEventListener("click", () => {
+            const target = Number(thumb.dataset.hrTo);
+            show(Number.isFinite(target) ? target : 0, true);
+          });
+        });
+
+        prev?.addEventListener("click", () => show(state.index - 1, true));
+        next?.addEventListener("click", () => show(state.index + 1, true));
+
+        toggle?.addEventListener("click", () => {
+          state.userPaused = !state.userPaused;
+          if (!state.userPaused) {
+            // Resume immediately, even though the pointer or keyboard focus is
+            // still on the toggle button inside the hero.
+            state.hovering = false;
+            state.focusWithin = false;
+          }
+          sync();
+        });
+
+        pauseZones.forEach((zone) => {
+          zone.addEventListener("pointerenter", (event) => {
+            if (event.pointerType === "touch") return;
+            state.hovering = true;
+            sync();
+          });
+          zone.addEventListener("pointerleave", () => {
+            state.hovering = false;
+            sync();
+          });
+        });
+
+        hero.addEventListener("focusin", (event) => {
+          const target = event.target;
+          // Only keyboard focus pauses rotation; a mouse click on a control keeps
+          // the carousel playing unless the visitor pauses it explicitly.
+          state.focusWithin = target instanceof Element && target.matches(":focus-visible");
+          sync();
+        });
+
+        hero.addEventListener("focusout", (event) => {
+          const nextTarget = event.relatedTarget;
+          if (nextTarget instanceof Node && hero.contains(nextTarget)) return;
+          state.focusWithin = false;
+          sync();
+        });
+
+        hero.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            show(state.index - 1, true);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            show(state.index + 1, true);
+          }
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) hold();
+          else sync();
+        });
+
+        motionQuery.addEventListener("change", () => sync());
+
+        sync();
+      })();
+    </script>
+  </body>
+</html>

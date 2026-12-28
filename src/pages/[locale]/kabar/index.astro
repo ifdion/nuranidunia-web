@@ -12,7 +12,6 @@ import { getLocalizedNotes, kabarHubCopy } from "../../../data/i18n/pages-data";
 const locale = localeFromPath(Astro.url.pathname);
 const d = kabarHubCopy[locale];
 const notes = getLocalizedNotes(locale);
-const support = d.highlightsSupport;
 ---
 
 <PageLayout
@@ -30,17 +29,14 @@ const support = d.highlightsSupport;
 
   <NewsSection
     variant="highlights"
-    items={[
-      { href: support.href, image: support.image, alt: support.alt, kicker: support.kicker, title: support.title, linkLabel: support.linkLabel },
-      ...notes.map((note) => ({
-        href: `/kabar/${note.slug}/`,
-        image: note.highlight.image,
-        alt: note.highlight.alt,
-        kicker: note.highlight.kicker,
-        title: note.title,
-        linkLabel: d.readStory,
-      })),
-    ]}
+    items={notes.map((note) => ({
+      href: `/kabar/${note.slug}/`,
+      image: note.highlight.image,
+      alt: note.highlight.alt,
+      kicker: note.highlight.kicker,
+      title: note.title,
+      linkLabel: d.readStory,
+    }))}
   />
 
   <NewsSection variant="feed" items={d.feedItems} />

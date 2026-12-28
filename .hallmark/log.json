@@ -1,0 +1,42 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "target": "ProgramsSection Hero variant (baseline /components/programs-section/hero/0/) rebuilt as the HeroPoster variant on /components/programs-section/hero/4/",
+  "shape": "single poster hero (section preview): full-bleed field photograph, blue headline plate, paper field-note docket",
+  "theme": "brand (dealt Garden 2/3 as material)",
+  "axes": "light/roman-serif/chromatic-blue · posture: full-palette",
+  "hero": "Poster",
+  "nav": "none (section preview)",
+  "footer": "none (section preview)",
+  "sections": [
+   "Poster hero: photograph + blue headline plate + paper field-note docket"
+  ],
+  "signature": "the field-note docket printed on paper across the foot of a full-bleed photograph",
+  "imagery": "photographs, the foundation's own three field notes in true colour",
+  "photos": [],
+  "entry": "full-bleed true-colour field photograph behind a brand-blue plate (Spectral 600 roman headline, one sentence, two actions) and a warm paper docket (active note title, note, place and date, 01-03 index with cyan timer, pause/prev/next); implemented as variant HeroPoster of ProgramsSection",
+  "fingerprint": "photo-lead/poster-plate/paper-docket/serif-roman/one-screen/left-anchored",
+  "waived": [],
+  "answered": [
+   "F3"
+  ],
+  "prompt": "redesign ProgramsSection Hero (hero/0 baseline) as a new component variant at hero/4 for Yayasan Nurani Dunia",
+  "before": "Floor 7 FAIL · Reflex 6",
+  "after": "Floor 0 FAIL · Reflex 0 · WARN 0",
+  "kept": "links 5/5 · headings 4/4 · figures 1/1",
+  "hero_review": "subagent ship · 3 findings · 2 resolved, 1 to owner",
+  "finish_review": "subagent fix · 3 findings · 2 fixed, 1 answered F3",
+  "files": [
+   "src/styles/hero-redesign-4.css",
+   "src/styles/hp4/tokens.css",
+   "src/pages/components/programs-section/hero/4/hero-4-page.css",
+   "src/pages/components/programs-section/hero/4/index.astro",
+   "src/components/shared/ProgramsSection.astro",
+   "src/data/component-catalog.ts",
+   "README.md"
+  ],
+  "date": "2026-12-25"
+ }
+]

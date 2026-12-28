@@ -34,7 +34,7 @@ const locale = localeFromPath(Astro.url.pathname);
     alt={leadImage.alt}
   />
 )}
-<header class="ds03-head">
+<header class:list={["ds03-head", "PageHead", "PageHead--Default"]}>
   {pills.length > 0 && (
     <div class="ds03-head-pills">
       {pills.map((pill) => <span class="home-meta-pill">{pill}</span>)}

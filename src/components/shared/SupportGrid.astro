@@ -13,10 +13,9 @@ interface Props {
   /** HTML paragraph under the heading. */
   intro: string;
   banks: Bank[];
-  qrSrc?: string;
 }
 
-const { title, intro, banks, qrSrc } = Astro.props;
+const { title, intro, banks } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const ui = getUi(locale);
 ---
@@ -30,14 +29,8 @@ const ui = getUi(locale);
   </div>
 
   <figure class="qr-figure">
-    {qrSrc ? (
-      <>
-        <img class="qr-image" src={qrSrc} alt={ui.supportQrAlt} loading="lazy" decoding="async" />
-        <figcaption>{ui.supportQrCaptionAvailable}</figcaption>
-      </>
-    ) : (
-      <figcaption>{ui.supportQrCaptionMissing}</figcaption>
-    )}
+    <img class="qr-image" src="/assets/img/qr-donate.png" alt={ui.supportQrAlt} loading="lazy" decoding="async" />
+    <figcaption>{ui.supportQrCaption}</figcaption>
   </figure>
 </div>
 

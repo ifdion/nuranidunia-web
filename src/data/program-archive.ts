@@ -13,6 +13,7 @@ import type { Post, Category } from "./programs";
 import { levels } from "./home";
 import type { Level } from "./home";
 import { placeRegion, placeRegions } from "./places";
+import { programs as rollingPrograms } from "./program-bergulir";
 
 export type ArchiveRow = {
   post: Post;
@@ -25,6 +26,10 @@ export type ArchiveRow = {
   region: string;
   categorySlug: string;
   categoryName: string;
+  /** Program Bergulir record: keeps its own article URL and filter metadata. */
+  programBergulir?: boolean;
+  /** Display place when it is more specific than the canonical `post.place` filter token. */
+  placeLabel?: string;
 };
 
 /** Sample level per category; L1 (mitra-led) and L5 (systemic) have no rows. */
@@ -47,7 +52,7 @@ const samplePartner: Record<string, string> = {
   "membangun-komunitas": "Pengelola unit",
 };
 
-export const archiveRows: ArchiveRow[] = [...posts]
+const postRows: ArchiveRow[] = [...posts]
   .sort((a, b) => (a.iso < b.iso ? 1 : -1))
   .map((post) => {
     const category = categories.find((item) => item.slug === post.category)!;
@@ -63,8 +68,67 @@ export const archiveRows: ArchiveRow[] = [...posts]
     };
   });
 
+const categorySlugFor = (name: string) => name
+  .toLowerCase()
+  .replace(/&/g, "")
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "");
+
+const rollingCategories: Category[] = [...new Set(rollingPrograms.map((program) => program.category))].map((name) => ({
+  slug: categorySlugFor(name),
+  name,
+  code: "PB",
+  description: "",
+}));
+
+const rollingMeta: Record<string, { level: string; partner: string }> = {
+  "kebun-pangan-perempuan": { level: "L4", partner: "Mitra lokal" },
+  "tobong-biomassa": { level: "L4", partner: "Mitra lokal" },
+  "kelas-literasi-digital": { level: "L3", partner: "Pengelola unit" },
+  "pusat-nutrisi": { level: "L3", partner: "Pengelola unit" },
+  "rumah-sprin-kampung-ilmu": { level: "L4", partner: "Mitra lokal" },
+  "kebun-vertikal": { level: "L4", partner: "Mitra lokal" },
+};
+
+const knownPlaces = [...new Set(posts.map((post) => post.place))];
+const rollingRows: ArchiveRow[] = rollingPrograms.map((program, index) => {
+  const categorySlug = categorySlugFor(program.category);
+  const meta = rollingMeta[program.slug] ?? { level: "L4", partner: "Mitra lokal" };
+  const canonicalPlace = knownPlaces
+    .filter((place) => program.place.includes(place))
+    .sort((a, b) => program.place.indexOf(a) - program.place.indexOf(b))[0] ?? "Purwakarta";
+  return {
+    post: {
+      id: -(index + 1),
+      slug: program.slug,
+      title: program.title,
+      date: "27 Desember 2026",
+      iso: "2026-12-27",
+      place: canonicalPlace,
+      category: categorySlug,
+      categories: [],
+      excerpt: program.summary,
+      paragraphs: [],
+      image: program.image,
+      alt: program.alt,
+    },
+    href: `/program-bergulir/${program.slug}/`,
+    level: meta.level,
+    partner: meta.partner,
+    year: "2026",
+    region: placeRegion[canonicalPlace] ?? "Jawa",
+    categorySlug,
+    categoryName: program.category,
+    programBergulir: true,
+    placeLabel: program.place,
+  };
+});
+
+export const archiveRows: ArchiveRow[] = [...rollingRows, ...postRows]
+  .sort((a, b) => (a.post.iso < b.post.iso ? 1 : -1));
+
 export const archiveLevels = levels;
-export const archiveCategories = categories;
+export const archiveCategories = [...categories, ...rollingCategories];
 export const archiveRegions = placeRegions;
 
 /** Year vocabulary from the wireframe; empty years explain themselves. */
@@ -88,7 +152,7 @@ export type ArchiveVocabulary = {
 
 export const archiveVocabulary: ArchiveVocabulary = {
   levels,
-  categories,
+  categories: archiveCategories,
   partners: archivePartners,
   years: archiveYears,
   regions: placeRegions.map(({ name, places }) => ({ name, places })),

@@ -17,14 +17,20 @@ export interface Focus {
   y: number;
 }
 
+export interface MapLabel extends Focus {
+  href?: string;
+}
+
 interface Props {
   variant?: "overview" | "program" | "home" | "ds03";
   title?: string;
   description?: string;
   focus?: Focus | Focus[] | null;
+  /** Home: places drawn as clickable labels on the map. */
+  labels?: MapLabel[];
 }
 
-const { variant = "overview", title, description, focus = null } = Astro.props;
+const { variant = "overview", title, description, focus = null, labels = [] } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const ui = getUi(locale);
 
@@ -39,9 +45,10 @@ if (variant === "program") {
 
 if (variant === "home") {
   svg = svg.replace("<svg ", '<svg class="map-svg map-svg--home" ');
+  svg = svg.replace('viewBox="0 0 1000 420"', 'viewBox="0 0 972 460"');
   svg = svg.replace(
     "<style>",
-    '<defs><pattern id="home-map-dots" width="8.6" height="8.6" patternUnits="userSpaceOnUse"><circle cx="4.3" cy="4.3" r="3.4" fill="#00679f"/></pattern></defs><style>',
+    '<defs><pattern id="home-map-dots" width="8.6" height="8.6" patternUnits="userSpaceOnUse"><circle cx="4.3" cy="4.3" r="3.4" fill="#00679f" fill-opacity="0.58"/></pattern></defs><style>',
   );
 }
 
@@ -66,7 +73,7 @@ svg = svg.replace(/(<desc id="map-desc">)[\s\S]*?(<\/desc>)/, (_match, open, clo
 
 // Focused maps show only caller-supplied locations, never reference cities
 // or the editorial region groups embedded in the source asset.
-if (focus || variant === "ds03") {
+if (focus || variant === "ds03" || variant === "home") {
   svg = svg.replace(/<g><text class="region-label"[\s\S]*?<\/g>/, "");
   svg = svg.replace(/<g><circle class="halo"[\s\S]*?<\/g>/, "");
 }
@@ -99,6 +106,145 @@ for (const location of locations) {
       "</g>";
   }
   svg = svg.replace("</svg>", `${marker}</svg>`);
+}
+
+/** Home map labels: pill callouts placed around each dot without collisions. */
+type PlacedLabel = {
+  label: MapLabel;
+  w: number;
+  cx: number;
+  cy: number;
+  dist: number;
+  pref: number;
+};
+
+const LABEL_HEIGHT = 20;
+const LABEL_CHAR_WIDTH = 5.65;
+const LABEL_PADDING_X = 18;
+const MAP_WIDTH = 1000;
+const MAP_HEIGHT = 460;
+const MAP_PAD = 4;
+const LABEL_GAP = 3;
+
+function labelWidth(name: string): number {
+  return Math.ceil(name.length * LABEL_CHAR_WIDTH + LABEL_PADDING_X);
+}
+
+function boxesOverlap(a: PlacedLabel, b: PlacedLabel, gap = LABEL_GAP): boolean {
+  return !(
+    a.cx + a.w / 2 + gap <= b.cx - b.w / 2 ||
+    b.cx + b.w / 2 + gap <= a.cx - a.w / 2 ||
+    a.cy + LABEL_HEIGHT / 2 + gap <= b.cy - LABEL_HEIGHT / 2 ||
+    b.cy + LABEL_HEIGHT / 2 + gap <= a.cy - LABEL_HEIGHT / 2
+  );
+}
+
+function cross(ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number {
+  return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+}
+
+function segmentsIntersect(a: { x: number; y: number }, b: { x: number; y: number }, c: { x: number; y: number }, d: { x: number; y: number }): boolean {
+  const d1 = cross(c.x, c.y, d.x, d.y, a.x, a.y);
+  const d2 = cross(c.x, c.y, d.x, d.y, b.x, b.y);
+  const d3 = cross(a.x, a.y, b.x, b.y, c.x, c.y);
+  const d4 = cross(a.x, a.y, b.x, b.y, d.x, d.y);
+  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+}
+
+function layoutLabels(labels: MapLabel[]): PlacedLabel[] {
+  const placed: PlacedLabel[] = [];
+  const directions: [number, number, number][] = [
+    [1, 0, 0], [0, -1, 1], [0, 1, 2], [-1, 0, 3],
+    [1, -1, 4], [-1, -1, 5], [1, 1, 6], [-1, 1, 7],
+    [1, -0.4, 8], [-1, 0.4, 9], [1, 0.55, 10], [-1, -0.55, 11],
+  ];
+  const distances = [14, 22, 32, 44, 58, 74, 92, 112, 136, 162, 192, 225];
+
+  for (const label of labels) {
+    const w = labelWidth(label.name);
+    const candidates: PlacedLabel[] = [];
+    for (const dist of distances) {
+      for (const [sx, sy, pref] of directions) {
+        let cx: number;
+        let cy: number;
+        if (sx === 1) cx = label.x + dist + w / 2;
+        else if (sx === -1) cx = label.x - dist - w / 2;
+        else cx = label.x;
+        if (sy === 1) cy = label.y + dist + LABEL_HEIGHT / 2;
+        else if (sy === -1) cy = label.y - dist - LABEL_HEIGHT / 2;
+        else cy = label.y;
+        if (sx !== 0 && sy !== 0) {
+          cx = label.x + sx * (dist + (w / 2) * 0.4);
+          cy = label.y + sy * (dist * 0.7 + LABEL_HEIGHT / 2);
+        }
+        const box: PlacedLabel = { label, w, cx, cy, dist, pref };
+        if (
+          cx - w / 2 < MAP_PAD ||
+          cx + w / 2 > MAP_WIDTH - MAP_PAD ||
+          cy - LABEL_HEIGHT / 2 < MAP_PAD ||
+          cy + LABEL_HEIGHT / 2 > MAP_HEIGHT - MAP_PAD
+        ) continue;
+        candidates.push(box);
+      }
+    }
+    candidates.sort((a, b) => a.dist + a.pref * 4 - (b.dist + b.pref * 4));
+
+    let chosen: PlacedLabel | undefined;
+    for (const box of candidates) {
+      if (placed.some((p) => boxesOverlap(box, p))) continue;
+      const coversDot = labels.some((other) =>
+        other !== label &&
+        other.x > box.cx - box.w / 2 - 3 &&
+        other.x < box.cx + box.w / 2 + 3 &&
+        other.y > box.cy - LABEL_HEIGHT / 2 - 3 &&
+        other.y < box.cy + LABEL_HEIGHT / 2 + 3,
+      );
+      if (coversDot && box.dist < 90) continue;
+      const anchor = { x: label.x, y: label.y };
+      const center = { x: box.cx, y: box.cy };
+      let crossings = 0;
+      for (const p of placed) {
+        if (segmentsIntersect(anchor, center, { x: p.label.x, y: p.label.y }, { x: p.cx, y: p.cy })) crossings += 1;
+      }
+      if (crossings > 0 && box.dist < 80) continue;
+      chosen = box;
+      break;
+    }
+
+    if (!chosen) {
+      search: for (let cy = MAP_PAD + LABEL_HEIGHT / 2; cy < MAP_HEIGHT - MAP_PAD; cy += 8) {
+        for (let cx = MAP_PAD + w / 2; cx < MAP_WIDTH - MAP_PAD; cx += 8) {
+          const box: PlacedLabel = { label, w, cx, cy, dist: 999, pref: 99 };
+          if (!placed.some((p) => boxesOverlap(box, p))) {
+            chosen = box;
+            break search;
+          }
+        }
+      }
+    }
+    if (chosen) placed.push(chosen);
+  }
+  return placed;
+}
+
+if (variant === "home" && labels.length > 0) {
+  for (const box of layoutLabels(labels)) {
+    const edgeX = Math.max(box.cx - box.w / 2, Math.min(box.label.x, box.cx + box.w / 2));
+    const edgeY = Math.max(box.cy - LABEL_HEIGHT / 2, Math.min(box.label.y, box.cy + LABEL_HEIGHT / 2));
+    const text = escapeHtml(box.label.name);
+    const inner =
+      `<rect x="${(box.cx - box.w / 2).toFixed(1)}" y="${(box.cy - LABEL_HEIGHT / 2).toFixed(1)}" width="${box.w.toFixed(1)}" height="${LABEL_HEIGHT}" rx="10"/>` +
+      `<text x="${box.cx.toFixed(1)}" y="${(box.cy + 0.5).toFixed(1)}">${text}</text>`;
+    const content = box.label.href ? `<a href="${escapeHtml(box.label.href)}">${inner}</a>` : inner;
+    const markup =
+      '<g class="home-map-label">' +
+      `<line x1="${box.label.x}" y1="${box.label.y}" x2="${edgeX.toFixed(1)}" y2="${edgeY.toFixed(1)}"/>` +
+      `<circle class="home-map-halo" cx="${box.label.x}" cy="${box.label.y}" r="3.6"/>` +
+      `<circle class="home-map-dot" cx="${box.label.x}" cy="${box.label.y}" r="2.3"/>` +
+      content +
+      "</g>";
+    svg = svg.replace("</svg>", `${markup}</svg>`);
+  }
 }
 ---
 

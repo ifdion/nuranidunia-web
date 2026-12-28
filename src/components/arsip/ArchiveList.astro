@@ -43,7 +43,7 @@ const programHref = localeHref(locale, "/program/");
         <span class="ds03-archive-cell" data-label={ui.archiveTheme}>{row.categoryName}</span>
         <span class="ds03-archive-cell" data-label={ui.archivePartner}>{row.partner}</span>
         <span class="ds03-archive-cell" data-label={ui.archiveYear}>{row.year}</span>
-        <span class="ds03-archive-cell" data-label={ui.archiveRegion}>{row.post.place}</span>
+        <span class="ds03-archive-cell" data-label={ui.archiveRegion}>{row.placeLabel ?? row.post.place}</span>
       </article>
     ))
   }
@@ -57,7 +57,6 @@ const programHref = localeHref(locale, "/program/");
   </div>
 </div>
 <nav class="ds03-pagination" aria-label={ui.archivePaginationAria}>
-  <span class="meta">{ui.archivePerPage}</span>
   <div class="ds03-page-controls" data-archive-pages>
     <span class="ds03-page-step is-disabled" aria-disabled="true">{ui.prevPage}</span>
     <a class="ds03-page-number is-current" href={localeHref(locale, "/arsip-program/?halaman=1")} aria-current="page">1</a>
@@ -65,6 +64,3 @@ const programHref = localeHref(locale, "/program/");
     <a class="ds03-page-step" href={localeHref(locale, "/arsip-program/?halaman=2")}>{ui.nextPage}</a>
   </div>
 </nav>
-<p class="meta ds03-archive-foot">
-  {ui.archiveFoot}
-</p>

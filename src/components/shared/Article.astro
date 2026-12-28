@@ -19,14 +19,16 @@ export type { ArticleBlock, ArticleRail };
 interface Props {
   body: ArticleBlock[];
   rail: ArticleRail;
+  /** Extra classes on the article root (e.g. ProgramArticle identity). */
+  class?: string;
 }
 
-const { body, rail } = Astro.props;
+const { body, rail, class: className } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const ui = getUi(locale);
 ---
 
-<div class="ds03-article">
+<div class:list={["ds03-article", "Article", "Article--Default", className]}>
   <article class="ds03-prose" aria-label={ui.articleAria}>
     {
       body.map((block) => {

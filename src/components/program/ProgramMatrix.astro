@@ -5,21 +5,17 @@
  */
 import Section from "../shared/Section.astro";
 import { localeFromPath } from "../../lib/i18n";
-import { programMatrixCopy, type ProgramMatrixCopy } from "../../data/i18n/program-model";
-
-interface Props {
-  copy?: ProgramMatrixCopy;
-}
+import { programMatrixCopy } from "../../data/i18n/program-model";
 
 const locale = localeFromPath(Astro.url.pathname);
-const { copy: copyProp } = Astro.props;
-const copy = copyProp ?? programMatrixCopy[locale];
+const copy = programMatrixCopy[locale];
 const cellCodes = ["1", "2", "3"];
 ---
 
 <Section
   title={copy.title}
   side={copy.side}
+  class="ProgramMatrix ProgramMatrix--Default"
   variant="paper"
   id="matriks"
 >

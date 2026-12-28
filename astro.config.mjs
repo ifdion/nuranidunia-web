@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 
 /**
  * Static builds keep strict trailing slashes. In dev, accept page URLs with or
- * without the slash so preview links like /components/programs-section/hero/2
+ * without the slash so preview links like /dev/components/programs-section/hero/2
  * open directly instead of hitting the dev server's 404.
  */
 const devPreviewUrls = {
@@ -23,6 +23,9 @@ export default defineConfig({
   trailingSlash: "always",
   build: {
     format: "directory",
+  },
+  redirects: {
+    "/program-bergulir/": "/arsip-program/",
   },
   // Allow sharing local previews through quick tunnels (Cloudflare / opentunnel).
   // Without allowedHosts, Vite blocks any host other than localhost (HTTP 403).

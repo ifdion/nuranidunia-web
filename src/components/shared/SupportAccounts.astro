@@ -2,7 +2,7 @@
 /**
  * Support section: the default variant wraps SupportGrid with official accounts
  * for the support page; the Compact variant renders the homepage support block
- * (first bank with copy buttons, QR illustration).
+ * (first bank with copy buttons, donation QR image).
  */
 import SupportGrid from "./SupportGrid.astro";
 import type { Bank } from "./BankAccounts.astro";
@@ -16,46 +16,34 @@ interface Props {
   /** HTML paragraph under the heading. */
   intro?: string;
   banks?: Bank[];
-  /** URL of the official QR payment image, when available. */
-  qrSrc?: string;
   /** Compact: language for the homepage support copy. */
   locale?: Locale;
   /** Compact: optional homepage copy override. */
   copy?: HomeCopy;
 }
 
+const QR_IMAGE = "/assets/img/qr-donate.png";
 const props = Astro.props;
 const {
   variant = "Default",
   title = "",
   intro = "",
-  qrSrc,
   copy: copyProp,
 } = props;
 const locale = props.locale ?? localeFromPath(Astro.url.pathname);
 const banks = props.banks ?? realBanks;
 const support = (copyProp ?? getHomeCopy(locale)).support;
-
-const qrCells: { x: number; y: number }[] = [];
-const inFinder = (x: number, y: number) =>
-  (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
-for (let y = 0; y < 29; y += 1) {
-  for (let x = 0; x < 29; x += 1) {
-    if (!inFinder(x, y) && ((x * 3 + y * 5 + x * y) % 11 < 5) && (x + y) % 7 !== 0) qrCells.push({ x, y });
-  }
-}
 ---
 
 {variant === "Compact" ? (
-  <section class="home-support support:compact" id="dukung" aria-labelledby="support-title">
-    <div class="wrap home-support-grid">
-      <div class="home-support-copy">
-        <div class="home-heading-with-tag">
-          <h2 id="support-title">{support.title}</h2>
-          <span class="home-tag">{support.tag}</span>
-        </div>
+  <section class="home-support support:compact SupportAccounts SupportAccounts--Compact" id="dukung" aria-labelledby="support-title">
+    <div class="wrap">
+      <div class="home-support-head">
+        <h2 id="support-title">{support.title}</h2>
         <p>{support.intro}</p>
+      </div>
 
+      <div class="home-support-grid">
         {banks.slice(0, 1).map((bank) => (
           <article class="home-bank">
             <header><h3>{bank.name}</h3><span>{bank.holder}</span></header>
@@ -83,26 +71,18 @@ for (let y = 0; y < 29; y += 1) {
             </div>
           </article>
         ))}
-      </div>
 
-      <figure class="home-qr">
-        <div class="home-qr-frame">
-          <svg viewBox="-1 -1 31 31" role="img" aria-label={support.qrAria}>
-            <rect x="-1" y="-1" width="31" height="31" fill="#fff" />
-            <g fill="currentColor">{qrCells.map((cell) => <rect x={cell.x} y={cell.y} width="1" height="1" />)}</g>
-            {[{ x: 0, y: 0 }, { x: 22, y: 0 }, { x: 0, y: 22 }].map((finder) => (
-              <g transform={`translate(${finder.x} ${finder.y})`}>
-                <rect width="7" height="7" fill="currentColor" /><rect x="1" y="1" width="5" height="5" fill="#fff" /><rect x="2" y="2" width="3" height="3" fill="currentColor" />
-              </g>
-            ))}
-          </svg>
-        </div>
-        <figcaption>{support.qrCaption}</figcaption>
-      </figure>
+        <figure class="home-qr">
+          <div class="home-qr-frame">
+            <img src={QR_IMAGE} alt={support.qrAria} loading="lazy" decoding="async" width="860" height="860" />
+          </div>
+          <figcaption>{support.qrCaption}</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 ) : (
-  <section class="support support:compact" aria-labelledby="support-title">
-    <SupportGrid title={title} intro={intro} banks={banks} qrSrc={qrSrc} />
+  <section class="support support:compact SupportAccounts SupportAccounts--Default" aria-labelledby="support-title">
+    <SupportGrid title={title} intro={intro} banks={banks} />
   </section>
 )}

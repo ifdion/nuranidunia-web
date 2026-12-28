@@ -2,10 +2,20 @@
 /**
  * DS03 content band: paper or white full-bleed section with an uppercase
  * serif title over a hairline rule, an optional outline action on the right,
- * the block body, and an optional two-part mono source note.
+ * an optional design-system illustration, the block body, and an optional
+ * two-part mono source note.
  */
 import { localeFromPath, localeHref } from "../../lib/i18n";
 import { getUi } from "../../data/i18n/ui";
+import Illustration, { type IllustrationName } from "./Illustration.astro";
+
+/** Design-system pattern utilities from design-imagery.css. */
+export type BandPattern = "contours" | "contours-2";
+
+const patternClass: Record<BandPattern, string> = {
+  contours: "backdrop-contours-1",
+  "contours-2": "backdrop-contours-2",
+};
 
 /** Section chrome shared by the specialised *Section wrappers. */
 export type SectionChrome = {
@@ -15,6 +25,10 @@ export type SectionChrome = {
   variant?: "paper";
   id?: string;
   brush?: boolean;
+  /** Optional design-system illustration shown beside the band head. */
+  art?: IllustrationName;
+  /** Optional design-system pattern tile/backdrop behind the band. */
+  pattern?: BandPattern;
 };
 
 interface Props {
@@ -28,6 +42,12 @@ interface Props {
   foot?: [string, string];
   /** Cyan brush rule above the band head (DS03 interior). */
   brush?: boolean;
+  /** Optional illustration card in the band head. */
+  art?: IllustrationName;
+  /** Optional pattern utility from design-imagery.css. */
+  pattern?: BandPattern;
+  /** Extra classes on the band root (component identity, page hooks). */
+  class?: string;
 }
 
 const {
@@ -39,6 +59,9 @@ const {
   id,
   foot,
   brush,
+  art,
+  pattern,
+  class: className,
 } = Astro.props;
 const paper = variant === "paper";
 const locale = localeFromPath(Astro.url.pathname);
@@ -46,22 +69,47 @@ const ui = getUi(locale);
 ---
 
 <section
-  class:list={["ds03-band", "ds03-bleed", paper && "ds03-band--paper"]}
+  class:list={[
+    "ds03-band",
+    "ds03-bleed",
+    paper && "ds03-band--paper",
+    art && "ds03-band--art",
+    pattern && patternClass[pattern],
+    className,
+  ]}
   id={id}
   aria-label={title}
 >
   <div class="wrap">
     {brush && <hr class="ds03-brush" />}
-    <header class="ds03-band-head">
-      <h2 class="ds03-title">{title}</h2>
-      {side && <span class="ds03-band-side">{side}</span>}
-      {moreHref && (
-        <a class="home-button home-button--outline" href={localeHref(locale, moreHref)}>
-          {moreLabel ?? ui.seeAll}
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
-        </a>
-      )}
-    </header>
+    {art ? (
+      <div class="ds03-band-headrow">
+        <div class="ds03-band-top">
+          <header class="ds03-band-head">
+            <h2 class="ds03-title">{title}</h2>
+            {side && <span class="ds03-band-side">{side}</span>}
+            {moreHref && (
+              <a class="home-button home-button--outline" href={localeHref(locale, moreHref)}>
+                {moreLabel ?? ui.seeAll}
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+              </a>
+            )}
+          </header>
+        </div>
+        <Illustration name={art} />
+      </div>
+    ) : (
+      <header class="ds03-band-head">
+        <h2 class="ds03-title">{title}</h2>
+        {side && <span class="ds03-band-side">{side}</span>}
+        {moreHref && (
+          <a class="home-button home-button--outline" href={localeHref(locale, moreHref)}>
+            {moreLabel ?? ui.seeAll}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+          </a>
+        )}
+      </header>
+    )}
     <div class="ds03-band-body">
       <slot />
     </div>

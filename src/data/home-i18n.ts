@@ -94,7 +94,7 @@ export type HomeCopy = {
   description: string;
   skip: string;
   nav: {
-    links: { href: string; label: string; dropdown?: boolean }[];
+    links: { href: string; label: string }[];
     brandAria: string;
     menuLabel: string;
     menuCloseLabel: string;
@@ -193,12 +193,9 @@ export type HomeCopy = {
   };
   map: {
     title: string;
-    tag: string;
     intro: string;
-    caption: string;
     mapTitle: string;
     mapDescription: string;
-    placeCount: string;
     regions: Region[];
   };
   publications: {
@@ -211,7 +208,6 @@ export type HomeCopy = {
   };
   support: {
     title: string;
-    tag: string;
     intro: string;
     accountNames: { idr: string; usd: string };
     swiftLine: string;
@@ -269,9 +265,9 @@ const indonesian: HomeCopy = {
   nav: {
     links: [
       { href: "/", label: "Beranda" },
-      { href: "/tentang/", label: "Tentang Kami", dropdown: true },
-      { href: "/program/", label: "Program", dropdown: true },
-      { href: "/kabar/", label: "Berita & Publikasi", dropdown: true },
+      { href: "/tentang/", label: "Tentang Kami" },
+      { href: "/program/", label: "Program" },
+      { href: "/kabar/", label: "Berita & Publikasi" },
       { href: "/wilayah/", label: "Wilayah" },
       { href: "/mitra/", label: "Mitra" },
     ],
@@ -296,10 +292,10 @@ const indonesian: HomeCopy = {
     items: idSearch,
   },
   hero: {
-    title: "People to people aid",
+    title: "People to People Aid",
     deck: "<strong>Yayasan Nurani Dunia</strong> adalah lembaga sosial nirlaba dan nonpartisan yang bekerja bersama warga di daerah bencana dan konflik — membangun kembali sekolah, air bersih, rumah, dan usaha yang menghidupkan kehidupan.",
-    primaryCta: "Telusuri Program",
-    secondaryCta: "Kabar terbaru yayasan",
+    primaryCta: "Program Bergulir",
+    secondaryCta: "Tulisan Terbaru Imam Prasodjo",
     notesAria: "Catatan dari lapangan",
     fieldNotePill: "Catatan lapangan",
     slidePosition: "{n} dari {total}",
@@ -396,14 +392,11 @@ const indonesian: HomeCopy = {
   },
   map: {
     title: "Dari Aceh sampai Nabire",
-    tag: "Sebaran program",
     intro:
       "Peta skematis 33 tempat yang tercatat dalam data program yayasan; bukan batas administratif.",
-    caption: "Titik tempat mengikuti catatan program yang tersedia.",
     mapTitle: "Peta wilayah kerja Yayasan Nurani Dunia",
     mapDescription:
       "Peta Indonesia dengan titik-titik tempat yang tercatat dalam program yayasan, dari Banda Aceh sampai Nabire.",
-    placeCount: "{count} tempat",
     regions: [
       {
         name: "Sumatra & Kalimantan",
@@ -440,7 +433,6 @@ const indonesian: HomeCopy = {
   },
   support: {
     title: "Dukung lewat rekening resmi",
-    tag: "Donasi",
     intro:
       "Nomor di bawah adalah contoh rekening untuk kebutuhan mockup, dalam rupiah dan dolar AS. Gunakan kanal resmi yayasan sebelum melakukan transfer.",
     accountNames: { idr: "Rupiah", usd: "Dolar AS" },
@@ -448,8 +440,8 @@ const indonesian: HomeCopy = {
     copy: "Salin nomor",
     copied: "Nomor rekening disalin.",
     copyManual: "Salin manual: {value}",
-    qrAria: "Ilustrasi QR, belum terhubung ke kanal pembayaran",
-    qrCaption: "Ilustrasi QR — kanal pembayaran menyusul.",
+    qrAria: "Kode QR donasi resmi",
+    qrCaption: "Pindai kode QR untuk berdonasi.",
   },
   footer: {
     columns: [
@@ -502,9 +494,9 @@ const english: HomeCopy = {
   nav: {
     links: [
       { href: "/en/", label: "Home" },
-      { href: "/tentang/", label: "About Us", dropdown: true },
-      { href: "/program/", label: "Programmes", dropdown: true },
-      { href: "/kabar/", label: "News & Publications", dropdown: true },
+      { href: "/tentang/", label: "About Us" },
+      { href: "/program/", label: "Programmes" },
+      { href: "/kabar/", label: "News & Publications" },
       { href: "/wilayah/", label: "Regions" },
       { href: "/mitra/", label: "Partners" },
     ],
@@ -562,7 +554,7 @@ const english: HomeCopy = {
     ),
   },
   hero: {
-    title: "People to people aid",
+    title: "People to People Aid",
     deck: "<strong>Yayasan Nurani Dunia</strong> is a non-profit, non-partisan social foundation working alongside communities in disaster- and conflict-affected areas — rebuilding schools, clean water, homes, and enterprises that sustain life.",
     primaryCta: "Explore Programmes",
     secondaryCta: "Latest foundation news",
@@ -827,14 +819,11 @@ const english: HomeCopy = {
   },
   map: {
     title: "From Aceh to Nabire",
-    tag: "Programme footprint",
     intro:
       "A schematic map of 33 places recorded in the foundation's programme data; not administrative boundaries.",
-    caption: "Place markers follow the programme records available.",
     mapTitle: "Yayasan Nurani Dunia programme area map",
     mapDescription:
       "Map of Indonesia with dots for places recorded in the foundation's programmes, from Banda Aceh to Nabire.",
-    placeCount: "{count} places",
     regions: [
       {
         name: "Sumatra & Kalimantan",
@@ -887,7 +876,6 @@ const english: HomeCopy = {
   },
   support: {
     title: "Support through official accounts",
-    tag: "Donation",
     intro:
       "The numbers below are sample accounts for mockup purposes, in Indonesian rupiah and US dollars. Use the foundation's official channels before making a transfer.",
     accountNames: { idr: "Indonesian rupiah", usd: "US dollar" },
@@ -895,8 +883,8 @@ const english: HomeCopy = {
     copy: "Copy number",
     copied: "Account number copied.",
     copyManual: "Copy manually: {value}",
-    qrAria: "QR illustration, not yet connected to a payment channel",
-    qrCaption: "QR illustration — payment channel coming soon.",
+    qrAria: "Official donation QR code",
+    qrCaption: "Scan the QR code to donate.",
   },
   footer: {
     columns: [
@@ -949,9 +937,9 @@ const spanish: HomeCopy = {
   nav: {
     links: [
       { href: "/es/", label: "Inicio" },
-      { href: "/tentang/", label: "Sobre nosotros", dropdown: true },
-      { href: "/program/", label: "Programas", dropdown: true },
-      { href: "/kabar/", label: "Noticias y publicaciones", dropdown: true },
+      { href: "/tentang/", label: "Sobre nosotros" },
+      { href: "/program/", label: "Programas" },
+      { href: "/kabar/", label: "Noticias y publicaciones" },
       { href: "/wilayah/", label: "Regiones" },
       { href: "/mitra/", label: "Socios" },
     ],
@@ -1274,14 +1262,11 @@ const spanish: HomeCopy = {
   },
   map: {
     title: "De Aceh a Nabire",
-    tag: "Alcance de los programas",
     intro:
       "Mapa esquemático de los 33 lugares registrados en los datos de programas de la fundación; no representa límites administrativos.",
-    caption: "Los puntos de los lugares siguen los registros de programas disponibles.",
     mapTitle: "Mapa de la zona de trabajo de Yayasan Nurani Dunia",
     mapDescription:
       "Mapa de Indonesia con puntos para los lugares registrados en los programas de la fundación, de Banda Aceh a Nabire.",
-    placeCount: "{count} lugares",
     regions: [
       {
         name: "Sumatra y Kalimantan",
@@ -1334,7 +1319,6 @@ const spanish: HomeCopy = {
   },
   support: {
     title: "Apoya mediante cuentas oficiales",
-    tag: "Donación",
     intro:
       "Los números siguientes son cuentas de ejemplo para esta maqueta, en rupias indonesias y dólares estadounidenses. Utilice los canales oficiales de la fundación antes de transferir.",
     accountNames: { idr: "Rupia indonesia", usd: "Dólar estadounidense" },
@@ -1342,8 +1326,8 @@ const spanish: HomeCopy = {
     copy: "Copiar número",
     copied: "Número de cuenta copiado.",
     copyManual: "Copiar manualmente: {value}",
-    qrAria: "Ilustración de QR, aún no conectada a un canal de pago",
-    qrCaption: "Ilustración de QR: canal de pago próximamente.",
+    qrAria: "Código QR de donación oficial",
+    qrCaption: "Escanea el código QR para donar.",
   },
   footer: {
     columns: [
@@ -1396,9 +1380,9 @@ const chinese: HomeCopy = {
   nav: {
     links: [
       { href: "/zh/", label: "首页" },
-      { href: "/tentang/", label: "关于我们", dropdown: true },
-      { href: "/program/", label: "项目", dropdown: true },
-      { href: "/kabar/", label: "新闻与出版物", dropdown: true },
+      { href: "/tentang/", label: "关于我们" },
+      { href: "/program/", label: "项目" },
+      { href: "/kabar/", label: "新闻与出版物" },
       { href: "/wilayah/", label: "地区" },
       { href: "/mitra/", label: "合作伙伴" },
     ],
@@ -1717,12 +1701,9 @@ const chinese: HomeCopy = {
   },
   map: {
     title: "从亚齐到纳比雷",
-    tag: "项目分布",
     intro: "记录在基金会项目数据中的 33 个地点的示意图；并非行政边界。",
-    caption: "地点标记依据现有项目记录。",
     mapTitle: "Yayasan Nurani Dunia 项目区域地图",
     mapDescription: "印度尼西亚地图，圆点标示基金会项目中记录的地点，从班达亚齐到纳比雷。",
-    placeCount: "{count} 个地点",
     regions: [
       {
         name: "苏门答腊与加里曼丹",
@@ -1775,7 +1756,6 @@ const chinese: HomeCopy = {
   },
   support: {
     title: "通过官方账户支持我们",
-    tag: "捐赠",
     intro:
       "以下号码为模型演示用的示例账户，包含印尼盾和美元。转账前请使用基金会的官方渠道。",
     accountNames: { idr: "印尼盾", usd: "美元" },
@@ -1783,8 +1763,8 @@ const chinese: HomeCopy = {
     copy: "复制号码",
     copied: "已复制账户号码。",
     copyManual: "请手动复制：{value}",
-    qrAria: "二维码示意图，尚未连接支付渠道",
-    qrCaption: "二维码示意图——支付渠道即将上线。",
+    qrAria: "官方捐赠二维码",
+    qrCaption: "扫描二维码进行捐赠。",
   },
   footer: {
     columns: [
@@ -1848,7 +1828,6 @@ export function homeNewsItems(copy: HomeCopy): NewsItem[] {
       alt: news.leadImageAlt,
       kicker: news.pill,
       title: news.lead.title,
-      deck: news.lead.deck,
       meta: news.leadMeta,
     },
     ...news.fieldNotes.map((item) => ({
@@ -1857,7 +1836,6 @@ export function homeNewsItems(copy: HomeCopy): NewsItem[] {
       alt: item.alt,
       kicker: news.pill,
       title: item.title,
-      deck: item.note,
       meta: item.meta,
     })),
   ];
@@ -1877,7 +1855,6 @@ export function homeLevelItems(copy: HomeCopy): CardItem[] {
   return copy.levels.items.map((level) => ({
     title: level.title,
     subTitle: level.meta,
-    role: level.role,
     body: level.body.map((paragraph) => `<p>${paragraph}</p>`).join(""),
   }));
 }

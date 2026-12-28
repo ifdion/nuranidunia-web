@@ -9,7 +9,7 @@
 
    In the live page the --home-* layer is declared on body.home-page. They
    are collected on :root here so any surface (including the preview page
-   at /design-token/) can consume them. Preview styles live alongside in
+   at /dev/design-token/) can consume them. Preview styles live alongside in
    design-token-preview.css.
    ========================================================================== */
 

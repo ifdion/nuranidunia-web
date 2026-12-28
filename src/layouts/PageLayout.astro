@@ -6,6 +6,7 @@
  */
 import HomeHeader from "../components/home/HomeHeader.astro";
 import HomeFooter from "../components/home/HomeFooter.astro";
+import SearchDialog from "../components/SearchDialog.astro";
 import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
 import type { Crumb } from "../components/shared/Breadcrumbs.astro";
 import type { Section } from "../lib/types";
@@ -72,6 +73,7 @@ const canonicalPath = stripLocale(Astro.url.pathname);
     </main>
 
     <HomeFooter locale={locale} />
+    <SearchDialog locale={locale} />
 
     <script>
       import "../scripts/site.js";

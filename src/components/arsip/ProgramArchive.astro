@@ -21,14 +21,14 @@ const locale = localeFromPath(Astro.url.pathname);
 const ui = getUi(locale);
 ---
 
-<Section title={ui.archiveFilterTitle} side={ui.archiveFilterSide}>
+<Section title={ui.archiveFilterTitle} class="ProgramArchive ProgramArchive--Default">
   <ArchiveFilters vocabulary={vocabulary} />
 </Section>
 
 <Section
   title={ui.archiveResultsTitle}
+  class="ProgramArchive ProgramArchive--Default"
   variant="paper"
-  side={ui.archiveResultsSide}
 >
   <ArchiveList rows={rows} />
 </Section>

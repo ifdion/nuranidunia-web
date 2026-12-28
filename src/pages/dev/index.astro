@@ -1,0 +1,103 @@
+---
+/**
+ * Developer hub: entry point for the development surfaces under /dev/ —
+ * design tokens and top-level components.
+ * Route: /dev/
+ */
+import "../../styles/design-tokens.css";
+import "../../styles/design-imagery.css";
+import "../../styles/dev-index.css";
+import DevNav from "../../layouts/DevNav.astro";
+import { catalog } from "../../data/component-catalog";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dev — Yayasan Nurani Dunia</title>
+    <meta
+      name="description"
+      content="Ruang pengembang Yayasan Nurani Dunia: token desain dan komponen."
+    />
+    <meta name="theme-color" content="#00679f" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body class="dev-page">
+    <a class="dev-skip" href="#main">Lewati ke pintu masuk</a>
+
+    <DevNav />
+
+    <main id="main">
+      <header class="dev-head">
+        <div class="dev-shell">
+          <p class="dev-eyebrow">Ruang kerja internal</p>
+          <h1>Ruang pengembang<span>.</span></h1>
+        </div>
+      </header>
+
+      <section class="dev-grid-wrap" aria-label="Pintu masuk pengembang">
+        <div class="dev-shell dev-grid">
+          <a class="dev-card" href="/dev/design-token/">
+            <span class="dev-art wash-paper" aria-hidden="true">
+              <span class="dev-swatches">
+                <i style="background: var(--home-blue)"></i>
+                <i style="background: var(--home-deep)"></i>
+                <i style="background: var(--home-cyan)"></i>
+                <i style="background: var(--home-paper); border-color: var(--home-line-strong)"></i>
+              </span>
+              <span class="dev-aa">Aa</span>
+            </span>
+            <div class="dev-card-body">
+              <span class="dev-num">01 · Sistem</span>
+              <h2>Token desain</h2>
+              <p>
+                Warna, tipografi, skala tipe, spasi, bentuk, bayangan, gerak, serta kit pola
+                dan ilustrasi — semuanya sebagai token CSS yang bisa dipakai ulang.
+              </p>
+              <span class="dev-action">
+                Buka token desain
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="dev-card" href="/dev/components/top-level/">
+            <span class="dev-art wash-paper-2" aria-hidden="true">
+              <span class="dev-sheets">
+                <i></i><i></i><i></i>
+              </span>
+              <span class="dev-sheet-caption">Hero · Levels · Timeline</span>
+            </span>
+            <div class="dev-card-body">
+              <span class="dev-num">02 · Komponen</span>
+              <h2>Komponen top-level</h2>
+              <p>
+                Semua komponen tingkat halaman — dari hero beranda sampai blok halaman dalam —
+                lengkap dengan demo, props, contoh pemakaian, dan halaman yang memakainya.
+              </p>
+              <span class="dev-action">
+                Buka komponen top-level
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="dev-foot">
+      <div class="dev-shell dev-foot-row">
+        <p>Ruang pengembang · tidak diindeks · tidak ditautkan dari navigasi situs.</p>
+        <p>
+          <a href="/dev/components/">Semua komponen ({catalog.length})</a>
+          <span aria-hidden="true"> · </span>
+          <a href="/">Kembali ke situs</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="empowerment-title">
+  <title id="empowerment-title">Pemberdayaan — a hand-drawn watering can nurturing a growing plant</title>
+  <!-- Pemberdayaan (empowerment) — doodle style: ink line in home-text (#292d30), loose watercolour fills mixed from home-blue (#00679f) and home-cyan (#09bce7). -->
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="33" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".026 .036" numOctaves="2" seed="41" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45"/>
+    </filter>
+  </defs>
+  <g filter="url(#paint)">
+    <path d="M26 162 C 58 150 94 164 124 158 C 156 150 190 154 216 162 C 206 182 168 190 120 190 C 72 190 36 182 26 162 Z" fill="#3f9fd6" opacity=".86"/>
+    <path d="M42 116 C 58 108 82 108 98 116 C 102 132 100 150 94 160 C 78 164 58 162 44 156 C 40 142 40 128 42 116 Z" fill="#3f9fd6" opacity=".82"/>
+    <path d="M56 118 C 68 114 82 114 90 118 C 92 130 92 142 88 150 C 78 154 64 152 54 148 C 52 138 52 126 56 118 Z" fill="#8dcdf1" opacity=".45"/>
+    <path d="M178 124 C 164 122 152 114 148 100 C 164 96 176 106 180 120 Z" fill="#8dcdf1" opacity=".65"/>
+    <path d="M180 110 C 182 92 194 80 210 78 C 210 94 198 106 182 112 Z" fill="#3f9fd6" opacity=".75"/>
+    <path d="M146 124 C 140 132 138 138 140 144 C 148 142 152 134 146 124 Z" fill="#8dcdf1" opacity=".7"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#292d30" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 112 C 60 106 82 106 98 112 C 102 130 100 148 94 158 C 78 164 58 162 44 156 C 40 140 40 126 44 112 Z"/>
+    <path d="M54 108 C 62 102 78 102 88 106"/>
+    <path d="M44 120 C 26 118 22 148 42 148"/>
+    <path d="M96 122 C 110 112 122 104 134 98"/>
+    <path d="M92 136 C 108 126 122 116 138 108"/>
+    <path d="M134 92 C 140 96 142 106 136 112 C 130 110 127 100 134 92 Z"/>
+    <path d="M135 98 l-2 2 M139 103 l-2 2 M135 107 l-2 2 M140 99 l-2 2 M138 108 l-2 2"/>
+    <path d="M144 118 C 140 126 138 132 140 136 C 148 134 152 126 144 118 Z" fill="#8dcdf1"/>
+    <path d="M154 132 C 150 140 148 146 150 150 C 158 148 162 140 154 132 Z" fill="#8dcdf1"/>
+    <path d="M164 144 C 160 152 158 158 160 162 C 168 160 172 152 164 144 Z" fill="#8dcdf1"/>
+    <path d="M162 158 C 170 150 188 150 196 158"/>
+    <path d="M178 158 C 176 134 176 110 178 86"/>
+    <path d="M178 124 C 162 122 150 112 148 98 C 164 96 176 106 178 120"/>
+    <path d="M180 110 C 182 92 194 80 210 78 C 210 94 198 106 182 112"/>
+    <path d="M178 86 C 174 80 176 72 182 68 C 188 74 186 82 178 86 Z"/>
+    <path d="M170 158 q8 -6 16 0 M166 166 q12 -8 24 0"/>
+    <path d="M60 80 q7 -8 13 0 M72 81 q7 -8 13 0"/>
+  </g>
+</svg>

@@ -19,7 +19,7 @@ const href = localeHref(locale, `/program/${post.category}/${post.slug}/`);
 
 <article class="program">
   <div>
-    <h3><a href={href}>{post.title}</a></h3>
+    <h3><a class="program-card-link" href={href}>{post.title}</a></h3>
     <p>{post.excerpt}</p>
   </div>
   <p class="place">{post.place}<br /><span class="meta">{ui.publishedPrefix} {post.date}</span></p>
