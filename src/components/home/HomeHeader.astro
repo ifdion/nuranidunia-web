@@ -44,14 +44,10 @@ const current = active ? activeHref[active] : variant === "home" ? localizedPath
       })}
       <div class="home-menu-extra">
         <a class="home-donate home-donate--menu" href={localeHref(locale, "/dukung/")}>{copy.nav.donate}</a>
-        <LanguagePicker class="home-lang home-lang--menu" locale={locale} copy={copy} translated={variant === "home" || variant === "interior"} />
       </div>
     </nav>
 
     <div class="home-nav-tools">
-      <button class="search-open home-search" type="button" aria-haspopup="dialog" aria-label={copy.nav.searchAria}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4.5 4.5" /></svg>
-      </button>
       <a class="home-donate home-donate--bar" href={localeHref(locale, "/dukung/")}>{copy.nav.donate}</a>
       <LanguagePicker class="home-lang home-lang--bar" locale={locale} copy={copy} translated={variant === "home" || variant === "interior"} />
       <button
@@ -59,9 +55,13 @@ const current = active ? activeHref[active] : variant === "home" ? localizedPath
         type="button"
         aria-expanded="false"
         aria-controls="site-menu"
+        aria-label={copy.nav.menuLabel}
         data-menu-open-label={copy.nav.menuLabel}
         data-menu-close-label={copy.nav.menuCloseLabel}
-      >{copy.nav.menuLabel}</button>
+      >
+        <svg class="home-menu-icon home-menu-icon--open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="home-menu-icon home-menu-icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
     </div>
   </div>
 </header>

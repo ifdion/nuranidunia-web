@@ -11,17 +11,19 @@
   var menuCloseLabel = (menuButton && menuButton.getAttribute("data-menu-close-label")) || "Tutup";
 
   if (menuButton && navPanel) {
+    function setMenuOpen(open) {
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? menuCloseLabel : menuOpenLabel);
+      navPanel.setAttribute("data-open", String(open));
+    }
+
     function closeMenu() {
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.textContent = menuOpenLabel;
-      navPanel.setAttribute("data-open", "false");
+      setMenuOpen(false);
     }
 
     menuButton.addEventListener("click", function () {
       var open = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!open));
-      menuButton.textContent = open ? menuOpenLabel : menuCloseLabel;
-      navPanel.setAttribute("data-open", String(!open));
+      setMenuOpen(!open);
     });
 
     navPanel.querySelectorAll("a").forEach(function (link) {
