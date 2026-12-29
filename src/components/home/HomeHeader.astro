@@ -48,8 +48,8 @@ const current = active ? activeHref[active] : variant === "home" ? localizedPath
     </nav>
 
     <div class="home-nav-tools">
-      <a class="home-donate home-donate--bar" href={localeHref(locale, "/dukung/")}>{copy.nav.donate}</a>
       <LanguagePicker class="home-lang home-lang--bar" locale={locale} copy={copy} translated={variant === "home" || variant === "interior"} />
+      <a class="home-donate home-donate--bar" href={localeHref(locale, "/dukung/")}>{copy.nav.donate}</a>
       <button
         class="menu-toggle home-menu-toggle"
         type="button"

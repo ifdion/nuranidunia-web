@@ -1,6 +1,7 @@
 ---
 import { getHomeCopy, type HomeCopy } from "../data/home-i18n";
 import {
+  htmlLang,
   localeFromPath,
   localizedPath,
   localeLabels,
@@ -25,38 +26,79 @@ const canonicalPath = stripLocale(Astro.url.pathname);
 const hrefFor = (item: Locale) => localizedPath(item, canonicalPath);
 ---
 
-<span class:list={["language-picker", className]}>
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
-    <circle cx="12" cy="12" r="9" />
-    <ellipse cx="12" cy="12" rx="4" ry="9" />
-    <path d="M3 12h18" />
-  </svg>
-  {translated ? (
-    <select
+<span class:list={["language-picker", className]} data-language-picker>
+  <details class="language-picker-menu" data-language-menu>
+    <summary
+      class="language-picker-trigger"
       aria-label={copy.language.aria}
-      name="language"
       title={copy.language.availableTitle}
-      data-language-select
     >
-      {locales.map((item) => (
-        <option value={hrefFor(item)} selected={item === locale}>
-          {localeLabels[item]}
-        </option>
-      ))}
-    </select>
-  ) : (
-    <select
-      aria-label="Pilih bahasa"
-      name="language"
-      title="Terjemahan belum tersedia"
-      data-language-select
-    >
-      <option value="" selected>Bahasa Indonesia</option>
-      <option value="" disabled>English — belum tersedia</option>
-      <option value="" disabled>Español — belum tersedia</option>
-      <option value="" disabled>中文 — belum tersedia</option>
-    </select>
-  )}
+      <svg class="language-picker-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </svg>
+      <span class="language-picker-code" data-language-code aria-hidden="true">
+        <span class="language-picker-code-text" data-language-code-text>{locale.toUpperCase()}</span>
+      </span>
+      <svg class="language-picker-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </summary>
+
+    <ul class="language-picker-list" role="list">
+      {translated ? (
+        locales.map((item) => (
+          <li>
+            <a
+              class="language-picker-option"
+              href={hrefFor(item)}
+              lang={htmlLang[item]}
+              hreflang={htmlLang[item]}
+              aria-current={item === locale ? "true" : undefined}
+              data-language-option
+            >
+              <span>{localeLabels[item]}</span>
+              {item === locale && (
+                <svg class="language-picker-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 12 4.5 4.5L19 7" />
+                </svg>
+              )}
+            </a>
+          </li>
+        ))
+      ) : (
+        <>
+          <li>
+            <span class="language-picker-option" aria-current="true">
+              <span>Bahasa Indonesia</span>
+              <svg class="language-picker-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+            </span>
+          </li>
+          <li>
+            <span class="language-picker-option language-picker-option--disabled" aria-disabled="true">
+              <span>English</span>
+              <small>Belum tersedia</small>
+            </span>
+          </li>
+          <li>
+            <span class="language-picker-option language-picker-option--disabled" aria-disabled="true">
+              <span>Español</span>
+              <small>Belum tersedia</small>
+            </span>
+          </li>
+          <li>
+            <span class="language-picker-option language-picker-option--disabled" aria-disabled="true">
+              <span>中文</span>
+              <small>Belum tersedia</small>
+            </span>
+          </li>
+        </>
+      )}
+    </ul>
+  </details>
 </span>
 
 <style>
@@ -64,26 +106,182 @@ const hrefFor = (item: Locale) => localizedPath(item, canonicalPath);
     position: relative;
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
+    color: var(--home-text);
+  }
+
+  .language-picker-menu {
+    position: relative;
+  }
+
+  .language-picker-trigger {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    gap: 5px;
+    min-height: 40px;
+    padding: var(--space-2) 6px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--dur-quick) var(--ease-ui);
+  }
+  .language-picker-trigger::-webkit-details-marker {
+    display: none;
+  }
+  .language-picker-trigger::marker {
+    content: "";
+  }
+  .language-picker-trigger:hover,
+  .language-picker-trigger:focus-visible,
+  .language-picker-menu[open] .language-picker-trigger {
+    color: var(--home-blue);
+  }
+  .language-picker-trigger:focus-visible {
+    outline: 2px solid var(--home-cyan);
+    outline-offset: 3px;
+  }
+
+  .language-picker-globe {
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
   }
-  svg {
-    width: 20px;
-    height: 20px;
-    pointer-events: none;
+
+  .language-picker-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2ch;
+    height: 1em;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: var(--type-meta);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--track-meta);
+    line-height: 1;
   }
-  select {
+  .language-picker-code-text {
+    display: block;
+  }
+  .language-picker-code-text.is-leaving {
+    animation: language-picker-code-out var(--dur-quick) var(--ease-ui) forwards;
+  }
+  .language-picker-code-text.is-entering {
+    animation: language-picker-code-in var(--dur-quick) var(--ease-ui);
+  }
+  @keyframes language-picker-code-out {
+    to {
+      opacity: 0;
+      transform: translateY(-0.9em);
+    }
+  }
+  @keyframes language-picker-code-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.9em);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .language-picker-chevron {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    transition: transform var(--dur-quick) var(--ease-ui);
+  }
+  .language-picker-menu[open] .language-picker-chevron {
+    transform: rotate(180deg);
+  }
+
+  .language-picker-list {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    z-index: 20;
+    min-width: 220px;
+    margin: 0;
+    padding: var(--space-1);
+    border: 1px solid var(--home-line);
+    border-radius: var(--radius-menu);
+    background: var(--home-white);
+    box-shadow: var(--shadow-menu);
+    list-style: none;
+    animation: language-picker-in var(--dur-quick) var(--ease-ui);
   }
-  .language-picker:focus-within {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
+
+  .language-picker-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 9px var(--space-3);
+    border-radius: var(--radius-soft);
+    color: var(--home-text);
+    font-family: var(--sans);
+    font-size: var(--type-copy);
+    line-height: var(--leading-meta);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-micro) var(--ease-ui),
+      color var(--dur-micro) var(--ease-ui);
+  }
+  a.language-picker-option:hover {
+    background: var(--home-paper);
+    color: var(--home-blue);
+  }
+  a.language-picker-option:focus-visible {
+    outline: 2px solid var(--home-cyan);
+    outline-offset: -2px;
+  }
+  .language-picker-option[aria-current="true"] {
+    font-weight: var(--weight-semibold);
+  }
+  .language-picker-option--disabled {
+    color: var(--home-muted);
+  }
+  .language-picker-option small {
+    font-family: var(--mono);
+    font-size: var(--type-tag);
+    letter-spacing: var(--track-meta);
+    text-transform: uppercase;
+    color: var(--home-faint);
+  }
+
+  .language-picker-check {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  @keyframes language-picker-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .language-picker-trigger,
+    .language-picker-chevron,
+    .language-picker-option {
+      transition: none;
+    }
+    .language-picker-list,
+    .language-picker-code-text {
+      animation: none;
+    }
   }
 </style>

@@ -1443,7 +1443,7 @@ export const catalog: ComponentEntry[] = [
     props: [
       { name: "class", type: "string", description: "Opsional. Kelas tampilan dari header: home-lang atau lang." },
       { name: "locale", type: '"id" | "en" | "es" | "zh"', default: '"id"', description: "Opsional. Bahasa halaman saat ini; menentukan opsi terpilih dan label aksesibilitas." },
-      { name: "translated", type: "boolean", default: "true", description: "Opsional. true pada halaman konten yang memiliki edisi di semua bahasa; opsi lain aktif dan bernavigasi lewat site.js." },
+      { name: "translated", type: "boolean", default: "true", description: "Opsional. true pada halaman konten yang memiliki edisi di semua bahasa; opsi lain berupa tautan ke edisi bahasa yang sama." },
       { name: "copy", type: "HomeCopy", description: "Opsional. Salinan beranda pengganti; default dari locale." },
     ],
     demos: [

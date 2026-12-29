@@ -125,7 +125,7 @@
 .home-nav-tools { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
 .home-donate { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 22px; border-radius: var(--radius-pill); background: var(--home-blue); color: var(--home-white); font-size: 13px; text-decoration: none; }
 .home-donate:hover { background: var(--home-deep); color: var(--home-white); }
-.home-lang { min-height: 40px; padding: 8px; border: 1px solid var(--home-line-strong); border-radius: var(--radius-pill); background: var(--home-white); color: var(--home-text); font-family: inherit; font-size: 12px; cursor: pointer; }
+.home-lang { color: var(--home-text); }
 .home-menu-toggle { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-color: var(--home-blue); border-radius: var(--radius-pill); color: var(--home-blue); }
 .home-menu-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .home-menu-icon--close { display: none; }

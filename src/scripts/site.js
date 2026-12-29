@@ -326,10 +326,117 @@
     }
   }
 
-  document.querySelectorAll("[data-language-select]").forEach(function (select) {
-    select.addEventListener("change", function () {
-      if (select.value) window.location.href = select.value;
+  var languagePickers = Array.prototype.slice.call(document.querySelectorAll("[data-language-picker]"));
+
+  languagePickers.forEach(function (picker) {
+    var menu = picker.querySelector("[data-language-menu]");
+    var trigger = picker.querySelector(".language-picker-trigger");
+    var options = Array.prototype.slice.call(picker.querySelectorAll("[data-language-option]"));
+    if (!menu || !trigger) return;
+
+    function setOpen(open) {
+      if (open) {
+        languagePickers.forEach(function (other) {
+          if (other !== picker) {
+            var otherMenu = other.querySelector("[data-language-menu]");
+            if (otherMenu) otherMenu.removeAttribute("open");
+          }
+        });
+        menu.setAttribute("open", "");
+      } else {
+        menu.removeAttribute("open");
+      }
+    }
+
+    trigger.addEventListener("click", function (event) {
+      event.preventDefault();
+      setOpen(!menu.hasAttribute("open"));
     });
+
+    options.forEach(function (option) {
+      option.addEventListener("click", function () {
+        setOpen(false);
+      });
+    });
+
+    trigger.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      setOpen(true);
+      var target = event.key === "ArrowUp" ? options[options.length - 1] : options[0];
+      if (target) target.focus();
+    });
+
+    menu.addEventListener("keydown", function (event) {
+      var index = options.indexOf(document.activeElement);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        trigger.focus();
+        return;
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        if (!options.length) return;
+        event.preventDefault();
+        var step = event.key === "ArrowDown" ? 1 : -1;
+        var next = index === -1 ? (step === 1 ? 0 : options.length - 1) : (index + step + options.length) % options.length;
+        options[next].focus();
+      } else if (event.key === "Home" || event.key === "End") {
+        if (!options.length) return;
+        event.preventDefault();
+        options[event.key === "Home" ? 0 : options.length - 1].focus();
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (menu.hasAttribute("open") && !picker.contains(event.target)) setOpen(false);
+    });
+    picker.addEventListener("focusout", function (event) {
+      if (menu.hasAttribute("open") && event.relatedTarget && !picker.contains(event.relatedTarget)) {
+        setOpen(false);
+      }
+    });
+  });
+
+  var languageCodes = ["ID", "EN", "ES", "ZH"];
+  document.querySelectorAll("[data-language-code-text]").forEach(function (code) {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var active = code.textContent.trim().toUpperCase();
+    var activeIndex = languageCodes.indexOf(active);
+    var order = activeIndex === -1
+      ? languageCodes.slice()
+      : languageCodes.slice(activeIndex).concat(languageCodes.slice(0, activeIndex));
+    var step = 0;
+
+    function swap(next, done) {
+      if (reduceMotion) {
+        code.textContent = next;
+        done();
+        return;
+      }
+      code.classList.remove("is-entering");
+      code.classList.add("is-leaving");
+      window.setTimeout(function () {
+        code.textContent = next;
+        code.classList.remove("is-leaving");
+        code.classList.add("is-entering");
+        window.setTimeout(function () {
+          code.classList.remove("is-entering");
+        }, 200);
+        done();
+      }, 180);
+    }
+
+    function schedule() {
+      var transition = reduceMotion ? 0 : 180;
+      var delay = Math.max(0, (step % order.length === 0 ? 10000 : 1000) - transition);
+      window.setTimeout(function () {
+        step += 1;
+        swap(order[step % order.length], schedule);
+      }, delay);
+    }
+
+    schedule();
   });
 
   document.querySelectorAll(".account-copy").forEach(function (button) {
