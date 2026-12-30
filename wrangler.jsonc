@@ -1,0 +1,13 @@
+{
+  "name": "nurani-mockup-1-1",
+  "compatibility_date": "2026-11-21",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "nuranidunia.ddo.my.id",
+      "custom_domain": true
+    }
+  ]
+}
